@@ -526,32 +526,32 @@
             <label for="leftToeRodLength">
               左長さ
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >39.900 mm</output
+                >38.600 mm</output
               >
             </label>
             <input
               id="leftToeRodLength"
               type="range"
-              min="39"
-              max="42"
+              min="37"
+              max="41"
               step="any"
-              value="39.9"
+              value="38.6"
             />
           </div>
           <div>
             <label for="rightToeRodLength">
               右長さ
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >39.900 mm</output
+                >38.600 mm</output
               >
             </label>
             <input
               id="rightToeRodLength"
               type="range"
-              min="39"
-              max="42"
+              min="37"
+              max="41"
               step="any"
-              value="39.9"
+              value="38.6"
             />
           </div>
         </div>
@@ -1137,6 +1137,7 @@
         const up = vector(0, 1, 0);
         const rear = vector(0, 0, 1);
         const toeEndBaseDepth = 18;
+        const toeEndBaseHeight = 6;
         const upperJointBaseHeight = 14;
         const upperJointRearOffset = 3;
         const knuckleBasis = new THREE.Matrix4();
@@ -2273,8 +2274,9 @@
               rack.localToWorld(pinCenter.setY(rackEnd.y + rackForkHalfGap)),
               1.2 * rackForkScale,
             );
-            side.toeEndHeight = Number(side.toeEndHeightInput.value);
-            side.toeEndHeightValue.value = `${side.toeEndHeight.toFixed(1)} mm`;
+            const toeEndHeightOffset = Number(side.toeEndHeightInput.value);
+            side.toeEndHeight = toeEndBaseHeight + toeEndHeightOffset;
+            side.toeEndHeightValue.value = `${toeEndHeightOffset.toFixed(1)} mm`;
             const toeEndProjection = Number(side.toeEndProjectionInput.value);
             side.toeEndProjectionValue.value = `${toeEndProjection.toFixed(1)} mm`;
             side.toeEndDepth = toeEndBaseDepth + toeEndProjection;
