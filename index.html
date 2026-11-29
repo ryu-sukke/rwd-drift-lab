@@ -31,35 +31,38 @@
       nav p {
         margin: 0.5rem 0 0;
       }
+      .install-note {
+        margin-block-start: 2rem;
+      }
       a {
+        color: #146451;
+      }
+      nav a {
         display: grid;
         grid-template-columns: 48px minmax(0, 1fr);
         width: fit-content;
         align-items: center;
         gap: 0.75rem;
-        color: #146451;
       }
       img {
         border-radius: 8px;
+      }
+      #author-setup {
+        margin-block-start: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid #d6dfd9;
+      }
+      #author-setup h2 {
+        margin: 0;
+        font-size: 1.125rem;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>RWD Drift Lab</h1>
-      <p>RC二駆ドリフト向けの3Dシミュレーター</p>
+      <p>RC二駆ドリフト（ラジドリ）向けのツールです</p>
       <nav aria-label="シミュレーター">
-        <section>
-          <h2>
-            <a href="./AArmSim/AArmSim.html">
-              <img src="./AArmSim/icon-192.png" width="48" height="48" alt="" />
-              <span>AArmSim</span>
-            </a>
-          </h2>
-          <p>
-            リアAアーム式サスペンションの動きを確認できます。サスペンションの上下動に伴うキャンバー・トー・キャスターの変化や、ロールセンターを表示します。
-          </p>
-        </section>
         <section>
           <h2>
             <a href="./AckermanSim/AckermanSim.html">
@@ -73,17 +76,47 @@
             </a>
           </h2>
           <p>
-            フロントのスライドラック式ステアリングとサスペンションの動きを確認できます。操舵量や車高を変えながら左右のタイヤの角度を比較でき、タイロッドやサスマウントの寸法も調整できます。
+            フロントのスライドラック式ステアリングとサスペンションの動きを確認できます。操舵量やサスペンションの上下動に伴うアングル（簡易アッカーマン）・キャンバー・キャスターの変化を表示します。タイロッドやサスマウントの寸法なども調整できます。
+          </p>
+        </section>
+        <section>
+          <h2>
+            <a href="./AArmSim/AArmSim.html">
+              <img src="./AArmSim/icon-192.png" width="48" height="48" alt="" />
+              <span>AArmSim</span>
+            </a>
+          </h2>
+          <p>
+            リアAアーム式サスペンションの動きを確認できます。サスペンションの上下動に伴うキャンバー・トー・キャスターの変化や、ロールセンターを表示します。トーロッドやサスマウントの寸法なども調整できます。
           </p>
         </section>
       </nav>
-      <p>
+      <p class="install-note">
         スマホでは、各シミュレーターのページを開き、ブラウザーのメニューからホーム画面に追加できます。追加したアイコンからアプリのように起動できますが、オフライン起動には対応していません。
       </p>
       <p>
-        どちらも作者自身のセットアップを基準にした簡易モデルです。RCカーの寸法やタイヤの接地状態を厳密に再現するものではありません。
+        どちらも作者自身のセットアップ<a
+          href="#author-setup"
+          aria-label="作者自身のセットアップの注記へ"
+          >※</a
+        >を基準にした簡易モデルです。RCカーの寸法やタイヤの接地状態を厳密に再現するものではありません。
         表示される数値は目安です。調整前後を比較することで、キャンバーやトーなどがどの方向に変わるか、ジオメトリ調整の傾向をつかめます。
       </p>
+      <section id="author-setup" aria-labelledby="author-setup-title">
+        <h2 id="author-setup-title">※ 作者自身のセットアップ</h2>
+        <ul>
+          <li>
+            フロント: 「ヨコモ ラウンドリィ ステアリング
+            スライドラック／バルクヘッド セット (Y2-202SRS)」＋「ヨコモ ナックル
+            (Y2-415CPFA)」
+          </li>
+          <li>
+            リア: 「ヨコモ　YD-2シリーズ用 リヤ“A”アーム SP サスペンション
+            キット (Y2-RAC)」＋「Reve D アルミ製 サスマウント（RFタイプ）
+            (RD-300RF2)」 を組み合わせたオリジナル
+          </li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>

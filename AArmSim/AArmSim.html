@@ -101,6 +101,11 @@
         padding: 12px clamp(16px, 4%, 48px);
         border-block-start: 1px solid var(--edge);
       }
+      footer,
+      .adjustments {
+        -webkit-user-select: none;
+        user-select: none;
+      }
       .adjustments summary {
         padding-block: 4px;
         cursor: pointer;
@@ -155,6 +160,12 @@
       input[type="range"] {
         width: 100%;
         margin: 5px 0 0;
+        touch-action: pan-y pinch-zoom;
+      }
+      @media (any-pointer: coarse) {
+        input[type="range"] {
+          min-height: 44px;
+        }
       }
       input {
         accent-color: #147d85;
