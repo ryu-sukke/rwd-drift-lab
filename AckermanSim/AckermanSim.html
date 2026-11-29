@@ -492,7 +492,7 @@
             <label for="leftToeProjection">
               左起点突き出し
               <output id="leftToeProjectionValue" for="leftToeProjection"
-                >3.0 mm</output
+                >4.0 mm</output
               >
             </label>
             <input
@@ -501,14 +501,14 @@
               min="-2"
               max="8"
               step="0.1"
-              value="3"
+              value="4"
             />
           </div>
           <div>
             <label for="rightToeProjection">
               右起点突き出し
               <output id="rightToeProjectionValue" for="rightToeProjection"
-                >3.0 mm</output
+                >4.0 mm</output
               >
             </label>
             <input
@@ -517,7 +517,7 @@
               min="-2"
               max="8"
               step="0.1"
-              value="3"
+              value="4"
             />
           </div>
         </div>
@@ -526,7 +526,7 @@
             <label for="leftToeRodLength">
               左長さ
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >38.400 mm</output
+                >38.300 mm</output
               >
             </label>
             <input
@@ -535,14 +535,14 @@
               min="34"
               max="44"
               step="any"
-              value="38.4"
+              value="38.3"
             />
           </div>
           <div>
             <label for="rightToeRodLength">
               右長さ
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >38.400 mm</output
+                >38.300 mm</output
               >
             </label>
             <input
@@ -551,7 +551,7 @@
               min="34"
               max="44"
               step="any"
-              value="38.4"
+              value="38.3"
             />
           </div>
         </div>
@@ -1138,6 +1138,7 @@
         const rear = vector(0, 0, 1);
         const toeEndBaseDepth = 18;
         const toeEndBaseHeight = 7;
+        const toePivotForwardOffset = 1;
         const upperJointBaseHeight = 14;
         const upperJointRearOffset = 3;
         const knuckleBasis = new THREE.Matrix4();
@@ -2263,7 +2264,7 @@
             rack.localToWorld(
               side.toePivot.copy(rackEnd).add(vector(0, 0, rackForkProjection)),
             );
-            side.toePivot.z -= toeProjectionOffset;
+            side.toePivot.z -= toeProjectionOffset + toePivotForwardOffset;
             side.toePivot.y += toeHeightOffset;
             const pinCenter = rack.worldToLocal(side.toePivot.clone());
             segment(
