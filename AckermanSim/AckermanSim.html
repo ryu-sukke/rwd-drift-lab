@@ -19,7 +19,10 @@
       }
       body {
         margin: 0;
-        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        overflow: hidden;
         color: var(--ink);
         background: var(--paper);
         font:
@@ -29,6 +32,8 @@
       main {
         position: relative;
         height: 30dvh;
+        min-height: 0;
+        overflow: hidden;
         background: #edf2ef;
       }
       #scene {
@@ -120,14 +125,19 @@
         outline-offset: -2px;
       }
       footer {
+        flex: none;
         display: grid;
-        padding: 12px clamp(16px, 4%, 48px);
+        padding: 4px clamp(16px, 4%, 48px);
         border-block-start: 1px solid var(--edge);
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
         align-items: center;
-        gap: 12px clamp(8px, 2vw, 24px);
+        gap: 4px clamp(8px, 2vw, 24px);
       }
       .adjustments {
+        flex: 1 0 0;
+        min-height: min(120px, 20dvh);
+        overflow: auto;
+        overscroll-behavior-y: contain;
         padding: 12px clamp(16px, 4%, 48px);
         border-block-start: 1px solid var(--edge);
       }
@@ -178,8 +188,7 @@
       }
       .angles {
         display: grid;
-        gap: 4px;
-        margin-top: 4px;
+        gap: 2px;
       }
       .angles span {
         display: flex;
@@ -195,9 +204,19 @@
         margin: 5px 0 0;
         touch-action: pan-y pinch-zoom;
       }
+      footer input[type="range"] {
+        display: block;
+        margin: 0;
+      }
       @media (any-pointer: coarse) {
         input[type="range"] {
           min-height: 44px;
+        }
+        .adjustments input[type="range"] {
+          min-height: 36px;
+        }
+        .buttons {
+          --control-button-height: 24px;
         }
       }
       input {
@@ -228,6 +247,10 @@
         min-height: 36px;
         padding: 4px 10px;
         cursor: pointer;
+      }
+      .buttons > button {
+        min-height: var(--control-button-height, 22px);
+        padding-block: 0;
       }
       button[aria-pressed="true"] {
         background: #deeeea;
@@ -314,15 +337,15 @@
     </main>
     <footer>
       <div>
-        <label for="left">左車高 <output id="leftValue">10.0 mm</output></label
+        <label for="left">左車高 <output id="leftValue">12.0 mm</output></label
         ><input
           id="left"
           type="range"
           min="-12"
           max="12"
           step="0.5"
-          value="0"
-          aria-valuetext="10.0 mm"
+          value="2"
+          aria-valuetext="12.0 mm"
         />
         <div class="angles" role="group" aria-label="左ナックルの角度">
           <span
@@ -397,15 +420,15 @@
       </button>
       <div>
         <label for="right"
-          >右車高 <output id="rightValue">10.0 mm</output></label
+          >右車高 <output id="rightValue">12.0 mm</output></label
         ><input
           id="right"
           type="range"
           min="-12"
           max="12"
           step="0.5"
-          value="0"
-          aria-valuetext="10.0 mm"
+          value="2"
+          aria-valuetext="12.0 mm"
         />
         <div class="angles" role="group" aria-label="右ナックルの角度">
           <span
@@ -454,14 +477,14 @@
         <input
           id="rackTravel"
           type="range"
-          min="-17"
-          max="17"
+          min="-17.5"
+          max="17.5"
           step="0.1"
           value="0"
         />
       </div>
     </footer>
-    <section class="adjustments" aria-label="調整">
+    <section class="adjustments" aria-label="調整" tabindex="0">
       <details>
         <summary>タイロッド</summary>
         <div class="adjustment-control">
@@ -1086,18 +1109,38 @@
       const maxDrawingHeight = Number(
         drawingResize.getAttribute("aria-valuemax"),
       );
+      const controls = document.querySelector("footer");
+      const adjustments = document.querySelector(".adjustments");
       let drawingHeight = Number(drawingResize.getAttribute("aria-valuenow"));
       let drawingDrag = null;
 
       function updateDrawingHeight(value) {
-        drawingHeight = Math.min(
-          maxDrawingHeight,
-          Math.max(minDrawingHeight, Math.round(value)),
+        const viewportHeight = document.body.getBoundingClientRect().height;
+        const availableHeight =
+          viewportHeight -
+          controls.getBoundingClientRect().height -
+          parseFloat(getComputedStyle(adjustments).minHeight);
+        const maximum = Math.max(
+          0,
+          Math.min(
+            maxDrawingHeight,
+            Math.floor((100 * availableHeight) / viewportHeight),
+          ),
         );
+        const minimum = Math.min(minDrawingHeight, maximum);
+        drawingHeight = Math.min(maximum, Math.max(minimum, Math.round(value)));
         drawingArea.style.height = `${drawingHeight}dvh`;
+        drawingResize.setAttribute("aria-valuemin", minimum);
+        drawingResize.setAttribute("aria-valuemax", maximum);
         drawingResize.setAttribute("aria-valuenow", drawingHeight);
         drawingResize.setAttribute("aria-valuetext", `${drawingHeight}%`);
       }
+
+      const drawingLayoutObserver = new ResizeObserver(() =>
+        updateDrawingHeight(drawingHeight),
+      );
+      drawingLayoutObserver.observe(document.body);
+      drawingLayoutObserver.observe(controls);
 
       drawingResize.addEventListener("pointerdown", (event) => {
         if (!event.isPrimary || event.button !== 0 || drawingDrag) return;
@@ -1148,7 +1191,7 @@
         const up = vector(0, 1, 0);
         const rear = vector(0, 0, 1);
         const toeEndBaseDepth = 18;
-        const toeEndBaseHeight = 7;
+        const toeEndBaseHeight = 8;
         const toePivotForwardOffset = 1;
         const upperJointBaseHeight = 14;
         const upperJointRearOffset = 3;
