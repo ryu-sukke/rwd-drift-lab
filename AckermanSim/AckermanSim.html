@@ -238,6 +238,12 @@
         flex-wrap: wrap;
         gap: 6px;
       }
+      .adjustment-actions {
+        flex: none;
+        align-items: center;
+        padding: 4px clamp(16px, 4%, 48px) max(4px, env(safe-area-inset-bottom));
+        border-block-start: 1px solid var(--edge);
+      }
       button {
         font: inherit;
         color: inherit;
@@ -1092,11 +1098,13 @@
           </div>
         </div>
       </details>
+    </section>
+    <div class="buttons adjustment-actions">
       <button id="resetSliders" type="button">リセット</button>
       <button id="saveSliders" type="button">保存</button>
       <button id="initializeSliders" type="button">初期化</button>
       <span id="sliderSaveStatus" role="status"></span>
-    </section>
+    </div>
     <script src="./three.min.js"></script>
     <script>
       const canvas = document.getElementById("scene");
@@ -1111,6 +1119,7 @@
       );
       const controls = document.querySelector("footer");
       const adjustments = document.querySelector(".adjustments");
+      const adjustmentActions = document.querySelector(".adjustment-actions");
       let drawingHeight = Number(drawingResize.getAttribute("aria-valuenow"));
       let drawingDrag = null;
 
@@ -1119,6 +1128,7 @@
         const availableHeight =
           viewportHeight -
           controls.getBoundingClientRect().height -
+          adjustmentActions.getBoundingClientRect().height -
           parseFloat(getComputedStyle(adjustments).minHeight);
         const maximum = Math.max(
           0,
@@ -1141,6 +1151,7 @@
       );
       drawingLayoutObserver.observe(document.body);
       drawingLayoutObserver.observe(controls);
+      drawingLayoutObserver.observe(adjustmentActions);
 
       drawingResize.addEventListener("pointerdown", (event) => {
         if (!event.isPrimary || event.button !== 0 || drawingDrag) return;
