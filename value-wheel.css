@@ -1,0 +1,54 @@
+.value-wheel {
+  display: inline-grid;
+  place-items: center end;
+  align-self: center;
+  box-sizing: border-box;
+  flex: none;
+  block-size: 24px;
+  cursor: ns-resize;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+button.stroke-sync {
+  min-height: 24px;
+}
+
+.value-wheel[data-dragging] > output {
+  position: relative;
+  text-decoration: underline;
+}
+
+.value-wheel[data-dragging] > output::after {
+  position: absolute;
+  inset-inline-start: calc(100% + 0.25em);
+  content: "<";
+}
+
+.value-wheel[data-dragging] {
+  z-index: 1;
+}
+
+.value-wheel-candidate {
+  position: fixed;
+  top: calc(var(--candidate-y) + var(--candidate-offset) * 1.25em);
+  left: var(--candidate-x);
+  transform: translate(-100%, -50%);
+  padding-inline-start: 3px;
+  color: #536462;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.value-wheel:not([data-dragging]) .value-wheel-candidate,
+.value-wheel-candidate:empty {
+  display: none;
+}
+
+.value-wheel:focus-visible {
+  outline: 2px solid #147d85;
+  outline-offset: 1px;
+}

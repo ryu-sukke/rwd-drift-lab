@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="../value-wheel.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -155,7 +156,7 @@
         font-weight: 600;
       }
       .adjustments details {
-        margin-block-end: 8px;
+        margin-block-end: 4px;
       }
       .adjustment-control {
         display: grid;
@@ -200,21 +201,13 @@
         text-align: end;
       }
       input[type="range"] {
+        display: block;
         width: 100%;
-        margin: 5px 0 0;
+        min-height: 24px;
+        margin: 0;
         touch-action: pan-y pinch-zoom;
       }
-      footer input[type="range"] {
-        display: block;
-        margin: 0;
-      }
       @media (any-pointer: coarse) {
-        input[type="range"] {
-          min-height: 44px;
-        }
-        .adjustments input[type="range"] {
-          min-height: 36px;
-        }
         .buttons {
           --control-button-height: 24px;
         }
@@ -1106,6 +1099,7 @@
       <span id="sliderSaveStatus" role="status"></span>
     </div>
     <script src="./three.min.js"></script>
+    <script src="../value-wheel.js"></script>
     <script>
       const canvas = document.getElementById("scene");
       const status = document.getElementById("status");
@@ -2319,7 +2313,7 @@
             side.upperArmLengthValue.value = `${side.upperLength.toFixed(1)} mm`;
             const rackEnd = rackEndPoint(side.sign);
             const toeHeightOffset = Number(side.toeHeight.value);
-            side.toeHeightValue.value = `${Number(toeHeightOffset.toFixed(2))} mm`;
+            side.toeHeightValue.value = `${toeHeightOffset.toFixed(1)} mm`;
             const toeProjectionOffset = Number(side.toeProjection.value);
             side.toeProjectionValue.value = `${toeProjectionOffset.toFixed(1)} mm`;
             side.toeProjection.setAttribute(
@@ -2431,6 +2425,7 @@
           }
           poseWarning.textContent = warnings.join(" / ");
           poseWarning.hidden = warnings.length === 0;
+          refreshValueWheels();
           renderer.render(scene, camera);
         }
 
@@ -2492,6 +2487,7 @@
         const sliders = Array.from(
           document.querySelectorAll('input[type="range"][id]'),
         );
+        const refreshValueWheels = createValueWheels(sliders);
         const sliderStorageKey = "AckermanSim.sliderValues";
         const sliderSaveStatus = document.getElementById("sliderSaveStatus");
         const adjustmentLinks = [];
