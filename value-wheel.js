@@ -72,9 +72,8 @@ function createValueWheels(sliders) {
       drag = {
         id: event.pointerId,
         y: event.clientY,
-        touchX: event.pointerType === "touch" ? event.clientX : null,
       };
-      if (drag.touchX === null) showDragValues(event.clientX);
+      showDragValues(event.clientX);
     });
 
     function showDragValues(pointerX) {
@@ -97,10 +96,6 @@ function createValueWheels(sliders) {
       if (drag?.id !== event.pointerId) return;
       const steps = Math.trunc((drag.y - event.clientY) / pixelsPerStep);
       if (steps) {
-        if (drag.touchX !== null) {
-          showDragValues(drag.touchX);
-          drag.touchX = null;
-        }
         drag.y -= steps * pixelsPerStep;
         adjust(steps);
       }
@@ -137,7 +132,7 @@ function createValueWheels(sliders) {
           wheel.setAttribute("aria-valuenow", input.value);
         if (wheel.getAttribute("aria-valuetext") !== output.value)
           wheel.setAttribute("aria-valuetext", output.value);
-        if (drag && drag.touchX === null) updateCandidates();
+        if (drag) updateCandidates();
       },
     ];
   });
