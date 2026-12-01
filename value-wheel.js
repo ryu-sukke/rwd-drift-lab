@@ -19,17 +19,23 @@ function createValueWheels(sliders) {
     const step = input.step === "any" ? 0.001 : Number(input.step || 1);
     const precision = String(step).split(".")[1]?.length ?? 0;
     const format = (value) => `${value.toFixed(precision)} mm`;
-    const candidates = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map((offset) => {
-      const option = document.createElement("span");
-      option.className = "value-wheel-candidate";
-      option.setAttribute("aria-hidden", "true");
-      option.style.setProperty("--candidate-offset", offset);
-      wheel.append(option);
-      return { offset, option };
-    });
+    const list = document.createElement("span");
+    list.className = "value-wheel-candidates";
+    list.setAttribute("aria-hidden", "true");
+    output.before(list);
+    const candidates = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].flatMap(
+      (offset) => {
+        const option = document.createElement("span");
+        list.append(option);
+        if (offset === 0) return [];
+        option.className = "value-wheel-candidate";
+        return [{ offset, option }];
+      },
+    );
 
     function updateCandidates() {
       const shown = Number.parseFloat(output.value);
+      let above = 0;
       for (const { offset, option } of candidates) {
         const proposed = Number(
           (input.valueAsNumber + offset * step).toFixed(precision),
@@ -38,7 +44,9 @@ function createValueWheels(sliders) {
           proposed < Number(input.min) || proposed > Number(input.max)
             ? ""
             : format(Number((shown + offset * step).toFixed(precision)));
+        if (offset < 0 && option.textContent) above += 1;
       }
+      list.style.setProperty("--candidate-above", above);
     }
 
     function adjust(steps) {
@@ -61,20 +69,38 @@ function createValueWheels(sliders) {
       event.preventDefault();
       wheel.focus({ preventScroll: true });
       wheel.setPointerCapture(event.pointerId);
-      drag = { id: event.pointerId, y: event.clientY };
+      drag = {
+        id: event.pointerId,
+        y: event.clientY,
+        touchX: event.pointerType === "touch" ? event.clientX : null,
+      };
+      if (drag.touchX === null) showDragValues(event.clientX);
+    });
+
+    function showDragValues(pointerX) {
       updateCandidates();
       const bounds = output.getBoundingClientRect();
-      wheel.style.setProperty("--candidate-x", `${bounds.right}px`);
-      wheel.style.setProperty(
-        "--candidate-y",
-        `${bounds.top + bounds.height / 2}px`,
+      const candidateX = Math.min(
+        bounds.right,
+        Math.max(bounds.width + 12, pointerX - 44),
       );
+      let candidateY = bounds.top + bounds.height / 2;
+      if (candidateX > pointerX - 36) {
+        candidateY += candidateY > window.innerHeight / 2 ? -112 : 112;
+      }
+      wheel.style.setProperty("--drag-width", `${bounds.width}px`);
+      wheel.style.setProperty("--candidate-x", `${candidateX}px`);
+      wheel.style.setProperty("--candidate-y", `${candidateY}px`);
       wheel.setAttribute("data-dragging", "");
-    });
+    }
     wheel.addEventListener("pointermove", (event) => {
       if (drag?.id !== event.pointerId) return;
       const steps = Math.trunc((drag.y - event.clientY) / pixelsPerStep);
       if (steps) {
+        if (drag.touchX !== null) {
+          showDragValues(drag.touchX);
+          drag.touchX = null;
+        }
         drag.y -= steps * pixelsPerStep;
         adjust(steps);
       }
@@ -83,6 +109,7 @@ function createValueWheels(sliders) {
       if (drag?.id !== event.pointerId) return;
       drag = null;
       wheel.removeAttribute("data-dragging");
+      wheel.style.removeProperty("--drag-width");
     }
     wheel.addEventListener("pointerup", endDrag);
     wheel.addEventListener("pointercancel", endDrag);
@@ -110,7 +137,7 @@ function createValueWheels(sliders) {
           wheel.setAttribute("aria-valuenow", input.value);
         if (wheel.getAttribute("aria-valuetext") !== output.value)
           wheel.setAttribute("aria-valuetext", output.value);
-        if (drag) updateCandidates();
+        if (drag && drag.touchX === null) updateCandidates();
       },
     ];
   });

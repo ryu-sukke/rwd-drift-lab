@@ -18,7 +18,11 @@ button.stroke-sync {
 }
 
 .value-wheel[data-dragging] > output {
-  position: relative;
+  position: fixed;
+  top: var(--candidate-y);
+  left: var(--candidate-x);
+  transform: translate(-100%, -50%);
+  pointer-events: none;
   text-decoration: underline;
 }
 
@@ -30,25 +34,34 @@ button.stroke-sync {
 
 .value-wheel[data-dragging] {
   z-index: 1;
+  min-width: var(--drag-width);
 }
 
-.value-wheel-candidate {
+.value-wheel-candidates {
   position: fixed;
-  top: calc(var(--candidate-y) + var(--candidate-offset) * 1.25em);
+  top: calc(var(--candidate-y) - (var(--candidate-above) + 0.5) * 1.25em);
   left: var(--candidate-x);
-  transform: translate(-100%, -50%);
+  transform: translateX(-100%);
+  display: grid;
+  grid-auto-rows: 1.25em;
+  place-items: center end;
+  min-width: calc(var(--drag-width) + 3px);
   padding-inline-start: 3px;
+  background-color: rgb(255 255 255 / 75%);
   color: #536462;
   line-height: 1;
   pointer-events: none;
 }
 
-.value-wheel:not([data-dragging]) .value-wheel-candidate,
+.value-wheel:not([data-dragging]) .value-wheel-candidates,
 .value-wheel-candidate:empty {
   display: none;
 }
 
-.value-wheel:focus-visible {
-  outline: 2px solid #147d85;
-  outline-offset: 1px;
+.value-wheel:focus {
+  outline: none;
+}
+
+.value-wheel:focus-visible > output {
+  text-decoration: underline;
 }
