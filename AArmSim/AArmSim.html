@@ -943,6 +943,8 @@
           frame: 0x647572,
         };
         const scene = new THREE.Scene();
+        const vehicle = new THREE.Group();
+        scene.add(vehicle);
         scene.background = new THREE.Color(0xedf2ef);
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
         const camera = new THREE.OrthographicCamera();
@@ -954,7 +956,7 @@
         const toeMountStraightLength = 10;
         const toeMountBendAngle = MathUtils.degToRad(20);
         const knuckleBasis = new THREE.Matrix4();
-        const frameCenter = vector(0, -2, -10);
+        const frameCenter = vector(0, 20, -10);
         const lineGeometry = new THREE.CylinderGeometry(1, 1, 1, 10);
         const jointGeometry = new THREE.SphereGeometry(1, 12, 8);
         const barrelProfile = [
@@ -988,7 +990,7 @@
 
         function mesh(geometry, part) {
           const object = new THREE.Mesh(geometry, materials[part]);
-          scene.add(object);
+          vehicle.add(object);
           return object;
         }
 
@@ -1139,7 +1141,7 @@
             toeMountBent,
             toeEndSpacer,
           );
-          scene.add(knuckle);
+          vehicle.add(knuckle);
           const joints = [
             "lower",
             "lower",
@@ -1489,7 +1491,6 @@
             high,
             hub,
             axle,
-            displayAxle,
             reachable,
             strokeLimited,
           };
@@ -1497,9 +1498,8 @@
 
         function projectedArmDirection(outer, front, back) {
           const hinge = back.clone().sub(front).normalize();
-          const radial = outer.clone().sub(front);
-          radial.addScaledVector(hinge, -radial.dot(hinge));
-          return new THREE.Vector2(radial.x, radial.y).normalize();
+          const velocity = hinge.cross(outer.clone().sub(front));
+          return new THREE.Vector2(velocity.y, -velocity.x).normalize();
         }
 
         function intersectGuides(
@@ -1517,7 +1517,7 @@
 
         function makeRollCenterDiagram() {
           const group = new THREE.Group();
-          scene.add(group);
+          vehicle.add(group);
           const armMaterial = new THREE.LineDashedMaterial({
             color: 0x657b79,
             dashSize: 3,
@@ -1603,7 +1603,7 @@
               outline.position.y = edge;
               tire.add(outline);
             }
-            scene.add(tire);
+            vehicle.add(tire);
             return tire;
           });
           const readout = document.getElementById("rollCenterHeight");
@@ -1621,11 +1621,9 @@
             group.visible = showRollCenter.checked && visible;
             readout.parentElement.hidden = !showRollCenter.checked;
             tireMaterial.opacity = showRollCenter.checked ? 0.22 : 0.19;
-            poses.forEach(({ hub, displayAxle }, index) => {
-              tires[index].position
-                .copy(hub)
-                .addScaledVector(displayAxle, tireCenterOffset);
-              tires[index].quaternion.setFromUnitVectors(up, displayAxle);
+            poses.forEach(({ tireCenter, axle }, index) => {
+              tires[index].position.copy(tireCenter);
+              tires[index].quaternion.setFromUnitVectors(up, axle);
             });
             if (!showRollCenter.checked) return 0;
             let extent = 0;
@@ -1786,6 +1784,8 @@
         }
 
         function render() {
+          vehicle.position.set(0, 0, 0);
+          vehicle.rotation.z = 0;
           const width = canvas.clientWidth;
           const height = canvas.clientHeight;
           const aspect = width / Math.max(height, 1);
@@ -1887,12 +1887,12 @@
             ({ contact }) => contact,
           );
           const roadDirection = new THREE.Vector2(roadNormal.y, -roadNormal.x);
-          grid.position.set(
-            (leftContact.x + rightContact.x) / 2,
-            (leftContact.y + rightContact.y) / 2,
-            0,
-          );
-          grid.rotation.z = Math.atan2(roadDirection.y, roadDirection.x);
+          vehicle.rotation.z = Math.atan2(roadNormal.x, roadNormal.y);
+          vehicle.position.y =
+            -(
+              roadNormal.x * (leftContact.x + rightContact.x) +
+              roadNormal.y * (leftContact.y + rightContact.y)
+            ) / 2;
           const guideExtent = drawRollCenter(
             poses,
             roadDirection,
@@ -1901,10 +1901,11 @@
           if (yaw === 0 && elevation === 0 && guideExtent > 0) {
             const framedHeight =
               Math.max(72, (guideExtent + 16) / aspect, 115 / aspect) / zoom;
+            const frameOffset = frameCenter.y * (framedHeight / halfHeight - 1);
             camera.left = -framedHeight * aspect;
             camera.right = framedHeight * aspect;
-            camera.top = framedHeight;
-            camera.bottom = -framedHeight;
+            camera.top = framedHeight + frameOffset;
+            camera.bottom = -framedHeight + frameOffset;
             camera.updateProjectionMatrix();
           }
           const [left, right] = sides;
