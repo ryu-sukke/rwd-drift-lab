@@ -67,14 +67,23 @@
         pointer-events: none;
       }
       .toe-history {
+        --toe-history-top: 10px;
+        --toe-history-right: 12px;
         position: absolute;
         z-index: 2;
-        inset: 10px 12px auto auto;
-        width: min(312.5px, 52.5vw);
+        inset: var(--toe-history-top) var(--toe-history-right) auto auto;
+        box-sizing: border-box;
+        width: var(--toe-history-width, min(312.5px, 52.5vw));
+        max-width: calc(100% - var(--toe-history-right) - 8px);
+        max-height: calc(100% - var(--toe-history-top) - 8px);
         padding: 6px 8px;
         border: 1px solid var(--edge);
         border-radius: 4px;
         background: rgb(248 250 247 / 94%);
+      }
+      .toe-history:not([hidden]) {
+        display: flex;
+        flex-direction: column;
       }
       .toe-history-title {
         margin: 0;
@@ -84,13 +93,30 @@
       #toeHistoryCanvas {
         display: block;
         width: 100%;
-        height: 115px;
+        height: var(--toe-history-height, 115px);
+        min-height: 0;
       }
-      .toe-history button {
+      #clearToeHistory {
         display: block;
         min-height: 28px;
         margin-inline-start: auto;
         padding: 2px 8px;
+      }
+      .toe-history-resize {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 28px;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #536462;
+        cursor: nesw-resize;
+        touch-action: none;
       }
       .drawing-toggles {
         position: absolute;
@@ -263,12 +289,13 @@
           grid-column: 1 / -1;
         }
         .toe-history {
-          inset: 8px 8px auto auto;
-          width: min(262.5px, 60vw);
+          --toe-history-top: 8px;
+          --toe-history-right: 8px;
+          width: var(--toe-history-width, min(262.5px, 60vw));
           padding: 5px 6px;
         }
         #toeHistoryCanvas {
-          height: 102.5px;
+          height: var(--toe-history-height, 102.5px);
         }
       }
       @media (max-width: 520px) {
@@ -296,6 +323,15 @@
           aria-label="横軸は操舵量 mm、縦軸は左右トー角の合計 度"
         ></canvas>
         <button id="clearToeHistory" type="button">クリア</button>
+        <button
+          id="toeHistoryResize"
+          class="toe-history-resize"
+          type="button"
+          aria-label="グラフのサイズを変更"
+          title="グラフのサイズを変更"
+        >
+          <span aria-hidden="true">&#8599;</span>
+        </button>
       </section>
       <p id="status" role="status">3D描画を準備中</p>
       <p id="poseWarning" role="status" hidden>
@@ -2087,8 +2123,12 @@
         const toeHistoryPanel = document.getElementById("toeHistoryPanel");
         const toeHistoryCanvas = document.getElementById("toeHistoryCanvas");
         const toeHistoryContext = toeHistoryCanvas.getContext("2d");
+        const toeHistoryResize = document.getElementById("toeHistoryResize");
         const clearToeHistory = document.getElementById("clearToeHistory");
         const toeHistory = [];
+        let lastToeSettings;
+        let toeHistoryHue = 184;
+        let toeHistoryColor = "#147d85";
         let currentToeSum = null;
         let [yaw, elevation] = views.oblique;
         let zoom = 1;
@@ -2118,11 +2158,11 @@
           const plotWidth = bounds.width - plot.left - plot.right;
           const plotHeight = bounds.height - plot.top - plot.bottom;
           if (plotWidth <= 0 || plotHeight <= 0) return;
-          let maxAbsToe = 0.5;
+          let maxAbsToe = 4;
           toeHistory.forEach((point) => {
             if (point) maxAbsToe = Math.max(maxAbsToe, Math.abs(point.toe));
           });
-          const toeLimit = Math.ceil(maxAbsToe * 2) / 2;
+          const toeLimit = Math.min(10, Math.ceil(maxAbsToe * 2) / 2);
           const steeringMin = Number(rackTravel.min);
           const steeringMax = Number(rackTravel.max);
           const steeringSpan = steeringMax - steeringMin;
@@ -2130,6 +2170,19 @@
             plot.left + ((steering - steeringMin) / steeringSpan) * plotWidth;
           const yPosition = (toe) =>
             plot.top + ((toeLimit - toe) / (toeLimit * 2)) * plotHeight;
+
+          context.strokeStyle = "#cbd7d3";
+          context.setLineDash([1, 3]);
+          context.beginPath();
+          for (let step = 2; step < toeLimit; step += 2) {
+            for (const toe of [-step, step]) {
+              const y = yPosition(toe);
+              context.moveTo(plot.left, y);
+              context.lineTo(bounds.width - plot.right, y);
+            }
+          }
+          context.stroke();
+          context.setLineDash([]);
 
           context.font = "10px 'Yu Gothic UI', sans-serif";
           context.textAlign = "right";
@@ -2161,14 +2214,14 @@
             );
           });
 
-          context.fillStyle = "#147d85";
           toeHistory.forEach((point) => {
-            if (!point) return;
+            if (!point || Math.abs(point.toe) > toeLimit) return;
+            context.fillStyle = point.color;
             context.beginPath();
             context.arc(
               xPosition(point.steering),
               yPosition(point.toe),
-              2,
+              1,
               0,
               Math.PI * 2,
             );
@@ -2178,9 +2231,18 @@
 
         function recordToeHistory() {
           if (Number.isFinite(currentToeSum)) {
+            const settings = toeSettingsSliders.map((input) => input.value);
+            if (
+              lastToeSettings?.some((value, index) => value !== settings[index])
+            ) {
+              toeHistoryHue = (toeHistoryHue + 137) % 360;
+              toeHistoryColor = `hsl(${toeHistoryHue}, 70%, 38%)`;
+            }
+            lastToeSettings = settings;
             toeHistory.push({
               steering: Number(rackTravel.value),
               toe: currentToeSum,
+              color: toeHistoryColor,
             });
           } else {
             toeHistory.push(null);
@@ -2487,6 +2549,9 @@
         const sliders = Array.from(
           document.querySelectorAll('input[type="range"][id]'),
         );
+        const toeSettingsSliders = sliders.filter(
+          (input) => input !== rackTravel,
+        );
         const refreshValueWheels = createValueWheels(sliders);
         const sliderStorageKey = "AckermanSim.sliderValues";
         const sliderSaveStatus = document.getElementById("sliderSaveStatus");
@@ -2610,11 +2675,64 @@
         });
         clearToeHistory.addEventListener("click", () => {
           toeHistory.length = 0;
+          lastToeSettings = undefined;
+          toeHistoryHue = 184;
+          toeHistoryColor = "#147d85";
           drawToeHistory();
         });
         showAckermann.addEventListener("change", () => {
           toeHistoryPanel.hidden = !showAckermann.checked;
-          if (showAckermann.checked) drawToeHistory();
+        });
+        new ResizeObserver(drawToeHistory).observe(toeHistoryCanvas);
+
+        function resizeToeHistory(width, height) {
+          toeHistoryPanel.style.setProperty(
+            "--toe-history-width",
+            `${Math.max(150, width)}px`,
+          );
+          toeHistoryPanel.style.setProperty(
+            "--toe-history-height",
+            `${Math.max(48, height)}px`,
+          );
+        }
+
+        let toeHistoryDrag;
+        toeHistoryResize.addEventListener("pointerdown", (event) => {
+          if (!event.isPrimary || event.button !== 0 || toeHistoryDrag) return;
+          toeHistoryDrag = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            width: toeHistoryPanel.getBoundingClientRect().width,
+            height: toeHistoryCanvas.getBoundingClientRect().height,
+          };
+          toeHistoryResize.setPointerCapture(event.pointerId);
+        });
+        toeHistoryResize.addEventListener("pointermove", (event) => {
+          if (event.pointerId !== toeHistoryDrag?.id) return;
+          resizeToeHistory(
+            toeHistoryDrag.width + toeHistoryDrag.x - event.clientX,
+            toeHistoryDrag.height + event.clientY - toeHistoryDrag.y,
+          );
+        });
+        toeHistoryResize.addEventListener("lostpointercapture", (event) => {
+          if (event.pointerId === toeHistoryDrag?.id)
+            toeHistoryDrag = undefined;
+        });
+        toeHistoryResize.addEventListener("keydown", (event) => {
+          const offsets = {
+            ArrowLeft: [8, 0],
+            ArrowRight: [-8, 0],
+            ArrowUp: [0, -8],
+            ArrowDown: [0, 8],
+          };
+          if (!Object.hasOwn(offsets, event.key)) return;
+          event.preventDefault();
+          const [width, height] = offsets[event.key];
+          resizeToeHistory(
+            toeHistoryPanel.getBoundingClientRect().width + width,
+            toeHistoryCanvas.getBoundingClientRect().height + height,
+          );
         });
         showRollCenter.addEventListener("change", render);
         strokeSync.addEventListener("click", () => {
