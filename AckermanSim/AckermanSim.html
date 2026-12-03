@@ -378,7 +378,7 @@
           type="range"
           min="-12"
           max="12"
-          step="0.5"
+          step="0.1"
           value="2"
           aria-valuetext="12.0 mm"
         />
@@ -461,7 +461,7 @@
           type="range"
           min="-12"
           max="12"
-          step="0.5"
+          step="0.1"
           value="2"
           aria-valuetext="12.0 mm"
         />
@@ -1300,6 +1300,11 @@
           readout: document.getElementById(end + "LowerWidthValue"),
           bar: mesh(lineGeometry, "frame"),
         }));
+        const rideHeightDatumY = lowerArmMount.height - 5;
+        const rideHeightDatumHalfWidth =
+          Number(widthControls[0].input.defaultValue) / 2;
+        const rideHeightBase = 10;
+        const rideHeightTolerance = 1e-5;
         function lowerArmPivots(sign, widths, heightOffsets = [0, 0]) {
           return widthControls.map(({ depth }, index) =>
             vector(
@@ -1804,11 +1809,7 @@
           segment(parts[2], tip, outerJoint, 1.5);
         }
 
-        function drawSide(side, rideHeightOffset, pivots, mounts) {
-          const rideHeight = `${(10 + rideHeightOffset).toFixed(1)} mm`;
-          side.readout.value = rideHeight;
-          side.input.setAttribute("aria-valuetext", rideHeight);
-          const pose = solve(side, -rideHeightOffset, pivots);
+        function drawSide(side, pose, pivots, mounts) {
           if (!pose) {
             side.camberReadout.value = "--";
             side.toeReadout.value = "--";
@@ -2280,6 +2281,51 @@
             : { offset: 0, radius: tireRadius, reach: centerReach };
         }
 
+        function solveRideHeight(side, height, pivots, normal) {
+          const datumProjection =
+            normal.x * side.sign * rideHeightDatumHalfWidth +
+            normal.y * rideHeightDatumY;
+          function sample(offset) {
+            const pose = solve(side, -offset, pivots);
+            if (!pose) return null;
+            const tireCenter = pose.hub
+              .clone()
+              .addScaledVector(pose.axle, tireCenterOffset);
+            const reach = tireSupport(pose.axle.dot(normal)).reach;
+            const error =
+              datumProjection - tireCenter.dot(normal) + reach - height;
+            return { offset, error, pose: { ...pose, tireCenter } };
+          }
+          const nominal = sample(height - rideHeightBase);
+          if (!nominal) return null;
+          let best = nominal;
+          let near = nominal;
+          for (let distance = 1; distance <= 64; distance *= 2) {
+            if (Math.abs(best.error) <= rideHeightTolerance) break;
+            const far = sample(
+              nominal.offset - Math.sign(nominal.error) * distance,
+            );
+            if (!far) break;
+            if (Math.abs(far.error) < Math.abs(best.error)) best = far;
+            if (Math.sign(far.error) !== Math.sign(near.error)) {
+              let opposite = far;
+              for (let iteration = 0; iteration < 22; iteration++) {
+                if (Math.abs(best.error) <= rideHeightTolerance) break;
+                const middle = sample((near.offset + opposite.offset) / 2);
+                if (!middle) break;
+                if (Math.abs(middle.error) < Math.abs(best.error))
+                  best = middle;
+                if (Math.sign(middle.error) === Math.sign(near.error))
+                  near = middle;
+                else opposite = middle;
+              }
+              break;
+            }
+            near = far;
+          }
+          return best.pose;
+        }
+
         function tireRoadNormal([left, right]) {
           const centerDelta = right.tireCenter.clone().sub(left.tireCenter);
           const normal = new THREE.Vector3();
@@ -2378,7 +2424,21 @@
             .applyQuaternion(rack.quaternion)
             .add(rackCenter);
           rackGuide.updateMatrixWorld(true);
-          const poses = sides.map((side) => {
+          const targetHeights = sides.map(({ input, readout }) => {
+            const height = rideHeightBase + Number(input.value);
+            readout.value = `${height.toFixed(1)} mm`;
+            input.setAttribute("aria-valuetext", readout.value);
+            return height;
+          });
+          const targetNormalX =
+            (targetHeights[1] - targetHeights[0]) /
+            (2 * rideHeightDatumHalfWidth);
+          const targetNormal = vector(
+            targetNormalX,
+            Math.sqrt(1 - targetNormalX ** 2),
+            0,
+          );
+          const poses = sides.map((side, index) => {
             [side.lowerKnuckleHeight, side.upperKnuckleHeight] =
               side.knuckleHeights.map(({ input, readout }) => {
                 const offset = Number(input.value);
@@ -2443,19 +2503,17 @@
                 .clone()
                 .addScaledVector(hinge, side.lowerArmDepthOffset / hinge.z),
             );
-            const pose = drawSide(
+            const pose = solveRideHeight(
               side,
-              Number(side.input.value),
+              targetHeights[index],
               pivots,
-              mounts,
+              targetNormal,
             );
-            if (!pose) return null;
-            const tireCenter = pose.hub
-              .clone()
-              .addScaledVector(pose.axle, tireCenterOffset);
+            const drawn = drawSide(side, pose, pivots, mounts);
+            if (!drawn) return null;
             return {
-              ...pose,
-              tireCenter,
+              ...drawn,
+              tireCenter: pose.tireCenter,
               pivots,
               upperPivot: side.upperPivot,
             };
@@ -2489,6 +2547,13 @@
               roadNormal.x * (leftContact.x + rightContact.x) +
               roadNormal.y * (leftContact.y + rightContact.y)
             ) / 2;
+          const rideHeightLimited = sides.some(({ sign }, index) => {
+            const height =
+              vehicle.position.y +
+              roadNormal.x * sign * rideHeightDatumHalfWidth +
+              roadNormal.y * rideHeightDatumY;
+            return Math.abs(height - targetHeights[index]) > 0.05;
+          });
           const guideExtent = drawRollCenter(
             poses,
             roadDirection,
@@ -2511,6 +2576,9 @@
           bodyWidth.value = `${hubSpan.toFixed(1)} mm`;
           bodyWidthDisplay.hidden = false;
           const warnings = [];
+          if (rideHeightLimited) {
+            warnings.push("この設定では指定の車高に届きません");
+          }
           if (poses.some(({ strokeLimited }) => strokeLimited)) {
             warnings.push("アームが届く範囲までストロークを制限しています");
           }
