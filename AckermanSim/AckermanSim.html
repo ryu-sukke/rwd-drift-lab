@@ -512,8 +512,8 @@
         <input
           id="rackTravel"
           type="range"
-          min="-17.5"
-          max="17.5"
+          min="-18"
+          max="18"
           step="0.1"
           value="0"
         />
@@ -2378,6 +2378,42 @@
           return new THREE.Vector2(point.x, point.y);
         }
 
+        let lastReachableRackTravel = 0;
+
+        function limitRackTravel(requested, isReachable) {
+          const min = Number(rackTravel.min);
+          const step = Number(rackTravel.step);
+          const lastIndex = Math.round((Number(rackTravel.max) - min) / step);
+          const indexOf = (travel) => Math.round((travel - min) / step);
+          const travelAt = (index) => Number((min + index * step).toFixed(1));
+          const requestedIndex = indexOf(requested);
+          let reachable = indexOf(lastReachableRackTravel);
+          if (!isReachable(travelAt(reachable))) {
+            for (let distance = 1; distance <= lastIndex; distance++) {
+              for (const index of [
+                requestedIndex - distance,
+                requestedIndex + distance,
+              ]) {
+                if (
+                  index >= 0 &&
+                  index <= lastIndex &&
+                  isReachable(travelAt(index))
+                ) {
+                  return travelAt(index);
+                }
+              }
+            }
+            return requested;
+          }
+          let unreachable = requestedIndex;
+          while (Math.abs(unreachable - reachable) > 1) {
+            const middle = Math.floor((reachable + unreachable) / 2);
+            if (isReachable(travelAt(middle))) reachable = middle;
+            else unreachable = middle;
+          }
+          return travelAt(reachable);
+        }
+
         function render() {
           vehicle.position.set(0, 0, 0);
           vehicle.rotation.z = 0;
@@ -2425,9 +2461,7 @@
           widthControls.forEach(({ bar }, index) => {
             segment(bar, leftPivots[index], rightPivots[index], 2.1);
           });
-          const travel = Number(rackTravel.value);
-          rackTravelValue.value = `${travel.toFixed(1)} mm`;
-          const rackYaw = Math.asin(travel / rackChordDepth);
+          const requestedTravel = Number(rackTravel.value);
           const lowerArmBaseDepth = -4;
           sides.forEach((side) => {
             const offset = Number(side.lowerArmDepth.value);
@@ -2436,13 +2470,6 @@
           });
           rackGuide.position.set(0, rackBaseHeight, rackBaseDepth);
           rackGuide.quaternion.copy(rackPitch);
-          rack.quaternion.setFromAxisAngle(up, rackYaw);
-          rack.position
-            .set(0, 0, -rackBallProjection)
-            .sub(rackCenter)
-            .applyQuaternion(rack.quaternion)
-            .add(rackCenter);
-          rackGuide.updateMatrixWorld(true);
           const targetHeights = sides.map(({ input, readout }) => {
             const height = rideHeightBase + Number(input.value);
             readout.value = `${height.toFixed(1)} mm`;
@@ -2457,7 +2484,7 @@
             Math.sqrt(1 - targetNormalX ** 2),
             0,
           );
-          const poses = sides.map((side, index) => {
+          const sideSettings = sides.map((side) => {
             [side.lowerKnuckleHeight, side.upperKnuckleHeight] =
               side.knuckleHeights.map(({ input, readout }) => {
                 const offset = Number(input.value);
@@ -2470,7 +2497,6 @@
             side.upperLength = Number(side.upperArmLength.value);
             side.lowerArmLengthValue.value = `${side.lowerLength.toFixed(1)} mm`;
             side.upperArmLengthValue.value = `${side.upperLength.toFixed(1)} mm`;
-            const rackEnd = rackEndPoint(side.sign);
             const toeHeightOffset = Number(side.toeHeight.value);
             side.toeHeightValue.value = `${toeHeightOffset.toFixed(1)} mm`;
             const toeProjectionOffset = Number(side.toeProjection.value);
@@ -2478,20 +2504,6 @@
             side.toeProjection.setAttribute(
               "aria-valuetext",
               side.toeProjectionValue.value,
-            );
-            rack.localToWorld(
-              side.toePivot.copy(rackEnd).add(vector(0, 0, rackForkProjection)),
-            );
-            side.toePivot.z -= toeProjectionOffset + toePivotForwardOffset;
-            side.toePivot.y += toeHeightOffset;
-            const pinCenter = rack.worldToLocal(side.toePivot.clone());
-            segment(
-              side.rackBallPin,
-              rack.localToWorld(
-                pinCenter.clone().setY(rackEnd.y - rackForkHalfGap),
-              ),
-              rack.localToWorld(pinCenter.setY(rackEnd.y + rackForkHalfGap)),
-              1.2 * rackForkScale,
             );
             const toeEndHeightOffset = Number(side.toeEndHeightInput.value);
             side.toeEndHeight = toeEndBaseHeight + toeEndHeightOffset;
@@ -2522,12 +2534,71 @@
                 .clone()
                 .addScaledVector(hinge, side.lowerArmDepthOffset / hinge.z),
             );
-            const pose = solveRideHeight(
+            return {
               side,
-              targetHeights[index],
+              mounts,
               pivots,
-              targetNormal,
+              toeHeightOffset,
+              toeProjectionOffset,
+            };
+          });
+          function solveAtRackTravel(travel) {
+            rack.quaternion.setFromAxisAngle(
+              up,
+              Math.asin(travel / rackChordDepth),
             );
+            rack.position
+              .set(0, 0, -rackBallProjection)
+              .sub(rackCenter)
+              .applyQuaternion(rack.quaternion)
+              .add(rackCenter);
+            rackGuide.updateMatrixWorld(true);
+            return sideSettings.map(
+              (
+                { side, pivots, toeHeightOffset, toeProjectionOffset },
+                index,
+              ) => {
+                rack.localToWorld(
+                  side.toePivot
+                    .copy(rackEndPoint(side.sign))
+                    .add(vector(0, 0, rackForkProjection)),
+                );
+                side.toePivot.z -= toeProjectionOffset + toePivotForwardOffset;
+                side.toePivot.y += toeHeightOffset;
+                return solveRideHeight(
+                  side,
+                  targetHeights[index],
+                  pivots,
+                  targetNormal,
+                );
+              },
+            );
+          }
+          let travel = requestedTravel;
+          let solutions = solveAtRackTravel(travel);
+          const rodsReach = (poses) => poses.every((pose) => pose?.reachable);
+          if (solutions.every(Boolean) && !rodsReach(solutions)) {
+            travel = limitRackTravel(travel, (candidate) =>
+              rodsReach(solveAtRackTravel(candidate)),
+            );
+            rackTravel.value = travel;
+            travel = Number(rackTravel.value);
+            solutions = solveAtRackTravel(travel);
+          }
+          if (rodsReach(solutions)) lastReachableRackTravel = travel;
+          rackTravelValue.value = `${travel.toFixed(1)} mm`;
+          const poses = sideSettings.map(({ side, mounts, pivots }, index) => {
+            const rackEnd = rackEndPoint(side.sign);
+            const pinCenter = rack.worldToLocal(side.toePivot.clone());
+            segment(
+              side.rackBallPin,
+              rack.localToWorld(
+                pinCenter.clone().setY(rackEnd.y - rackForkHalfGap),
+              ),
+              rack.localToWorld(pinCenter.setY(rackEnd.y + rackForkHalfGap)),
+              1.2 * rackForkScale,
+            );
+            const pose = solutions[index];
             const drawn = drawSide(side, pose, pivots, mounts);
             if (!drawn) return null;
             return {
