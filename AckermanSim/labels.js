@@ -1,8 +1,8 @@
-const ACKERMAN_LABELS = (() => {
+const ACKERMANN_LABELS = (() => {
   const translations = {
     pageTitle: [
-      "AckermanSim | フロントスライドラック",
-      "AckermanSim | Front slide rack",
+      "AckermannSim | フロントスライドラック",
+      "AckermannSim | Front slide rack",
     ],
     scene: [
       "左右のフロントアーム、タイロッド、ナックルの3D機構図",

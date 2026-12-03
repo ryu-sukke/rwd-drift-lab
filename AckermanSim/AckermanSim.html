@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AckermanSim</title>
+    <title>AckermannSim</title>
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -2608,7 +2608,7 @@
             currentToeSum = null;
             bodyWidthDisplay.hidden = true;
             drawRollCenter([], null, false);
-            poseWarning.textContent = ACKERMAN_LABELS.cannotAssemble;
+            poseWarning.textContent = ACKERMANN_LABELS.cannotAssemble;
             poseWarning.hidden = false;
             refreshValueWheels();
             renderer.render(scene, camera);
@@ -2661,13 +2661,13 @@
           bodyWidthDisplay.hidden = false;
           const warnings = [];
           if (rideHeightLimited) {
-            warnings.push(ACKERMAN_LABELS.rideHeightUnreachable);
+            warnings.push(ACKERMANN_LABELS.rideHeightUnreachable);
           }
           if (poses.some(({ strokeLimited }) => strokeLimited)) {
-            warnings.push(ACKERMAN_LABELS.travelLimited);
+            warnings.push(ACKERMANN_LABELS.travelLimited);
           }
           if (poses.some(({ reachable }) => !reachable)) {
-            warnings.push(ACKERMAN_LABELS.toeUnreachable);
+            warnings.push(ACKERMANN_LABELS.toeUnreachable);
           }
           poseWarning.textContent = warnings.join(" / ");
           poseWarning.hidden = warnings.length === 0;
@@ -2679,8 +2679,8 @@
           animationStart = enabled ? performance.now() : null;
           animation.setAttribute("aria-pressed", enabled);
           animation.textContent = enabled
-            ? ACKERMAN_LABELS.stop
-            : ACKERMAN_LABELS.autoBump;
+            ? ACKERMANN_LABELS.stop
+            : ACKERMANN_LABELS.autoBump;
           scheduleAnimationFrame();
         }
 
@@ -2688,8 +2688,8 @@
           steeringAnimationStart = enabled ? performance.now() : null;
           autoSteering.setAttribute("aria-pressed", enabled);
           autoSteering.textContent = enabled
-            ? ACKERMAN_LABELS.stop
-            : ACKERMAN_LABELS.autoSteering;
+            ? ACKERMANN_LABELS.stop
+            : ACKERMANN_LABELS.autoSteering;
           scheduleAnimationFrame();
         }
 
@@ -2757,9 +2757,12 @@
           button.removeAttribute("id");
           const defaultPressed = String(!isWidthPair);
           button.setAttribute("aria-pressed", defaultPressed);
-          const label = ACKERMAN_LABELS.linkPair
-            .replace("{left}", ACKERMAN_LABELS[left.labels[0].dataset.label])
-            .replace("{right}", ACKERMAN_LABELS[right.labels[0].dataset.label]);
+          const label = ACKERMANN_LABELS.linkPair
+            .replace("{left}", ACKERMANN_LABELS[left.labels[0].dataset.label])
+            .replace(
+              "{right}",
+              ACKERMANN_LABELS[right.labels[0].dataset.label],
+            );
           button.setAttribute("aria-label", label);
           button.title = label;
           row.classList.add("linked-adjustment");
@@ -2824,10 +2827,10 @@
             );
             localStorage.setItem(sliderStorageKey, JSON.stringify(values));
             if (showStatus)
-              sliderSaveStatus.textContent = ACKERMAN_LABELS.saved;
+              sliderSaveStatus.textContent = ACKERMANN_LABELS.saved;
           } catch {
             if (showStatus)
-              sliderSaveStatus.textContent = ACKERMAN_LABELS.saveFailed;
+              sliderSaveStatus.textContent = ACKERMANN_LABELS.saveFailed;
           }
         }
 
@@ -3058,8 +3061,8 @@
       } catch (error) {
         status.textContent =
           typeof THREE === "undefined"
-            ? ACKERMAN_LABELS.threeUnavailable
-            : ACKERMAN_LABELS.webglUnavailable;
+            ? ACKERMANN_LABELS.threeUnavailable
+            : ACKERMANN_LABELS.webglUnavailable;
         console.error(error);
       }
     </script>

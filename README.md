@@ -14,7 +14,7 @@ The baseline geometry is based on my own setup. Use the readings to compare tren
 
 Bundled library: [Three.js license](AArmSim/THREE-LICENSE.txt)
 
-## AckermanSim
+## AckermannSim
 
 A 3D simulator for front slide-rack steering and suspension. Change steering input and ride height to see the camber, steering angle, and caster on each side. You can adjust tie rod and suspension mount dimensions, run automatic steering and bump cycles, and view an approximate Ackermann curve. The geometry is simplified.
 
@@ -45,7 +45,7 @@ RC二駆ドリフト向けのツール置き場です。
 
 同梱ライブラリ: [Three.jsのライセンス](AArmSim/THREE-LICENSE.txt)
 
-## AckermanSim
+## AckermannSim
 
 フロントのスライドラック式ステアリングとサスペンションの動きを3Dで確認するシミュレーターです。操舵量や車高を変えながら、左右のキャンバー・アングル・キャスターを確認できます。タイロッドやサスマウントの寸法調整、自動操舵・自動バンプ、簡易アッカーマン表示に対応しています。ジオメトリは簡略モデルです。
 

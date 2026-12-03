@@ -1,7 +1,7 @@
 {
   "id": "./AckermanSim.html",
-  "name": "AckermanSim",
-  "short_name": "AckermanSim",
+  "name": "AckermannSim",
+  "short_name": "AckermannSim",
   "start_url": "./AckermanSim.html",
   "scope": "./",
   "display": "standalone",
