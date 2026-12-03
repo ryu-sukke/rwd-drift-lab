@@ -1042,8 +1042,29 @@
         const tireWidth = 26;
         const tireHalfWidth = tireWidth / 2;
         const tireCenterOffset = tireHalfWidth + 3;
-        const tireEdgeRadius =
-          tireRadius - tireHalfWidth * Math.tan(MathUtils.degToRad(2));
+        const innerTireChamfer = 1.5;
+        const outerTireChamfer = 3;
+        const tireShoulderRadius = tireRadius - 0.25;
+        const tireTreadProfile = [
+          new THREE.Vector2(
+            tireShoulderRadius -
+              innerTireChamfer * Math.tan(MathUtils.degToRad(60)),
+            -tireHalfWidth,
+          ),
+          new THREE.Vector2(
+            tireShoulderRadius,
+            -tireHalfWidth + innerTireChamfer,
+          ),
+          new THREE.Vector2(tireRadius, 0),
+          new THREE.Vector2(
+            tireShoulderRadius,
+            tireHalfWidth - outerTireChamfer,
+          ),
+          new THREE.Vector2(
+            tireShoulderRadius - outerTireChamfer,
+            tireHalfWidth,
+          ),
+        ];
         const toePivotBaseHeight = 6;
         const toePivotOutwardOffset = 3;
         const grid = new THREE.GridHelper(280, 14, 0xd5dfd9, 0xd5dfd9);
@@ -1573,9 +1594,7 @@
           const tireGeometry = new THREE.LatheGeometry(
             [
               new THREE.Vector2(0, -tireHalfWidth),
-              new THREE.Vector2(tireEdgeRadius, -tireHalfWidth),
-              new THREE.Vector2(tireRadius, 0),
-              new THREE.Vector2(tireEdgeRadius, tireHalfWidth),
+              ...tireTreadProfile,
               new THREE.Vector2(0, tireHalfWidth),
             ],
             48,
@@ -1595,21 +1614,21 @@
           const tireOutlineGeometry = new THREE.BufferGeometry().setFromPoints(
             Array.from({ length: tireSegments }, (_, index) => {
               const angle = (index / tireSegments) * 2 * Math.PI;
-              return vector(
-                tireEdgeRadius * Math.sin(angle),
-                0,
-                tireEdgeRadius * Math.cos(angle),
-              );
+              return vector(Math.sin(angle), 0, Math.cos(angle));
             }),
           );
           const tires = corners.map(() => {
             const tire = new THREE.Mesh(tireGeometry, tireMaterial);
-            for (const edge of [-tireHalfWidth, tireHalfWidth]) {
+            for (const { x: radius, y: edge } of [
+              tireTreadProfile[0],
+              tireTreadProfile.at(-1),
+            ]) {
               const outline = new THREE.LineLoop(
                 tireOutlineGeometry,
                 tireOutlineMaterial,
               );
               outline.position.y = edge;
+              outline.scale.set(radius, 1, radius);
               tire.add(outline);
             }
             vehicle.add(tire);
@@ -1751,16 +1770,16 @@
 
         function tireSupport(axial) {
           const radial = Math.sqrt(Math.max(0, 1 - axial * axial));
-          const centerReach = tireRadius * radial;
-          const edgeReach =
-            tireHalfWidth * Math.abs(axial) + tireEdgeRadius * radial;
-          return edgeReach > centerReach
-            ? {
-                offset: -Math.sign(axial) * tireHalfWidth,
-                radius: tireEdgeRadius,
-                reach: edgeReach,
-              }
-            : { offset: 0, radius: tireRadius, reach: centerReach };
+          let support = {
+            offset: 0,
+            radius: tireRadius,
+            reach: tireRadius * radial,
+          };
+          for (const { x: radius, y: offset } of tireTreadProfile) {
+            const reach = radius * radial - offset * axial;
+            if (reach > support.reach) support = { offset, radius, reach };
+          }
+          return support;
         }
 
         function solveRideHeight(side, height, pivots, normal) {
