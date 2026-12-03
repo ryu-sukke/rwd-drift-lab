@@ -2386,6 +2386,10 @@
           const lastIndex = Math.round((Number(rackTravel.max) - min) / step);
           const indexOf = (travel) => Math.round((travel - min) / step);
           const travelAt = (index) => Number((min + index * step).toFixed(1));
+          const warningTravel = (reachable, unreachable) =>
+            isReachable(travelAt(unreachable)) === false
+              ? travelAt(unreachable)
+              : travelAt(reachable);
           const requestedIndex = indexOf(requested);
           let reachable = indexOf(lastReachableRackTravel);
           if (!isReachable(travelAt(reachable))) {
@@ -2399,7 +2403,10 @@
                   index <= lastIndex &&
                   isReachable(travelAt(index))
                 ) {
-                  return travelAt(index);
+                  return warningTravel(
+                    index,
+                    index + Math.sign(requestedIndex - index),
+                  );
                 }
               }
             }
@@ -2411,7 +2418,7 @@
             if (isReachable(travelAt(middle))) reachable = middle;
             else unreachable = middle;
           }
-          return travelAt(reachable);
+          return warningTravel(reachable, unreachable);
         }
 
         function render() {
@@ -2578,9 +2585,10 @@
           let solutions = solveAtRackTravel(travel);
           const rodsReach = (poses) => poses.every((pose) => pose?.reachable);
           if (solutions.every(Boolean) && !rodsReach(solutions)) {
-            travel = limitRackTravel(travel, (candidate) =>
-              rodsReach(solveAtRackTravel(candidate)),
-            );
+            travel = limitRackTravel(travel, (candidate) => {
+              const poses = solveAtRackTravel(candidate);
+              return poses.every(Boolean) ? rodsReach(poses) : null;
+            });
             rackTravel.value = travel;
             travel = Number(rackTravel.value);
             solutions = solveAtRackTravel(travel);
