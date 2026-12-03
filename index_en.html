@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RWD Drift Lab</title>
+    <link rel="icon" href="./AArmSim/icon-192.png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-heading">
+        <h1>RWD Drift Lab</h1>
+        <a href="./index.html" hreflang="ja">Japanese</a>
+      </header>
+      <p>Tools for rear-wheel-drive RC drifting.</p>
+      <nav aria-label="Simulators">
+        <section>
+          <h2>
+            <a href="./AckermanSim/AckermanSim.html">
+              <img
+                src="./AckermanSim/icon-192.png"
+                width="48"
+                height="48"
+                alt=""
+              />
+              <span>AckermanSim</span>
+            </a>
+          </h2>
+          <p>
+            Explore how front slide-rack steering interacts with the suspension.
+            See how steering angle (approximate Ackermann), camber, and caster
+            change with rack travel and suspension movement. You can also adjust
+            dimensions such as tie rod length and suspension mount positions.
+          </p>
+        </section>
+        <section>
+          <h2>
+            <a href="./AArmSim/AArmSim.html">
+              <img src="./AArmSim/icon-192.png" width="48" height="48" alt="" />
+              <span>AArmSim</span>
+            </a>
+          </h2>
+          <p>
+            Explore how rear A-arm suspension moves. See how camber, toe, and
+            caster change through suspension travel, and view the roll center.
+            You can also adjust dimensions such as toe rod length and suspension
+            mount positions.
+          </p>
+        </section>
+      </nav>
+      <p class="install-note">
+        On a smartphone, open either simulator and use your browser's menu to
+        add it to your home screen. You can launch it like an app from its icon,
+        but it won't launch offline.
+      </p>
+      <p>
+        Both use simplified models based on the author's own setup<a
+          href="#author-setup"
+          aria-label="See the author's setup note"
+          >*</a
+        >. They do not precisely reproduce an RC car's dimensions or how its
+        tires contact the ground. Treat the displayed values as estimates.
+        Compare before and after an adjustment to see which way camber, toe, and
+        other geometry measurements change.
+      </p>
+      <section id="author-setup" aria-labelledby="author-setup-title">
+        <h2 id="author-setup-title">* Author's setup</h2>
+        <ul>
+          <li>
+            Front: Yokomo Roundly Steering Slide Rack / Bulkhead Set (Y2-202SRS)
+            and Yokomo knuckles (Y2-415CPFA).
+          </li>
+          <li>
+            Rear: Custom combination of the Yokomo Rear A-arm SP Suspension Kit
+            for the YD-2 series (Y2-RAC) and the Reve D Aluminum Suspension
+            Mount (RF type, RD-300RF2).
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

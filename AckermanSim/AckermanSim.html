@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AckermanSim | フロントスライドラック</title>
+    <title>AckermanSim</title>
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -307,44 +307,40 @@
   </head>
   <body>
     <main id="drawingArea">
-      <canvas
-        id="scene"
-        aria-label="左右のリアアーム、トーリンク、ナックルの3D機構図"
-      ></canvas>
+      <canvas id="scene" data-label-aria="scene"></canvas>
       <section
         id="toeHistoryPanel"
         class="toe-history"
-        aria-label="操舵とトー差分のグラフ"
+        data-label-aria="toeHistory"
         hidden
       >
-        <p class="toe-history-title">操舵 (mm) × トー差分 (°)</p>
-        <canvas
-          id="toeHistoryCanvas"
-          aria-label="横軸は操舵量 mm、縦軸は左右トー角の合計 度"
-        ></canvas>
-        <button id="clearToeHistory" type="button">クリア</button>
+        <p class="toe-history-title" data-label="toeHistoryTitle"></p>
+        <canvas id="toeHistoryCanvas" data-label-aria="toeHistoryAxes"></canvas>
+        <button id="clearToeHistory" type="button" data-label="clear"></button>
         <button
           id="toeHistoryResize"
           class="toe-history-resize"
           type="button"
-          aria-label="グラフのサイズを変更"
-          title="グラフのサイズを変更"
+          data-label-aria="resizeGraph"
+          data-label-title="resizeGraph"
         >
           <span aria-hidden="true">&#8599;</span>
         </button>
       </section>
-      <p id="status" role="status">3D描画を準備中</p>
-      <p id="poseWarning" role="status" hidden>
-        この設定ではトーロッドが取付点に届きません
-      </p>
+      <p id="status" role="status" data-label="preparing"></p>
+      <p id="poseWarning" role="status" data-label="toeUnreachable" hidden></p>
       <div class="body-width" id="bodyWidthDisplay" hidden>
-        <div>ナックル間 <output id="bodyWidth">--</output></div>
-        <div>ロールセンター高 <output id="rollCenterHeight">--</output></div>
+        <div data-label="knuckleSpacing">
+          <output id="bodyWidth">--</output>
+        </div>
+        <div data-label="rollCenterHeight">
+          <output id="rollCenterHeight">--</output>
+        </div>
       </div>
       <div class="drawing-toggles">
         <label>
           <input id="showRollCenter" type="checkbox" autocomplete="off" />
-          ロールセンター
+          <span data-label="rollCenter"></span>
         </label>
         <label>
           <input
@@ -353,7 +349,7 @@
             autocomplete="off"
             aria-controls="toeHistoryPanel"
           />
-          アッカーマン（簡易）
+          <span data-label="ackermann"></span>
         </label>
       </div>
       <div
@@ -361,7 +357,7 @@
         class="drawing-resize"
         role="separator"
         tabindex="0"
-        aria-label="描画領域の高さ"
+        data-label-aria="sceneHeight"
         aria-controls="drawingArea"
         aria-orientation="horizontal"
         aria-valuemin="20"
@@ -372,7 +368,8 @@
     </main>
     <footer>
       <div>
-        <label for="left">左車高 <output id="leftValue">12.0 mm</output></label
+        <label for="left" data-label="leftRideHeight"
+          ><output id="leftValue">12.0 mm</output></label
         ><input
           id="left"
           type="range"
@@ -382,33 +379,30 @@
           value="2"
           aria-valuetext="12.0 mm"
         />
-        <div class="angles" role="group" aria-label="左ナックルの角度">
-          <span
-            >キャンバー
+        <div class="angles" role="group" data-label-aria="leftAngles">
+          <span data-label="camber">
             <output
               id="leftCamber"
               for="left"
-              aria-label="左キャンバー"
+              data-label-aria="leftCamber"
               aria-live="off"
               >--</output
             ></span
           >
-          <span
-            >アングル
+          <span data-label="angle">
             <output
               id="leftToe"
               for="left"
-              aria-label="左アングル（正はトーアウト）"
+              data-label-aria="leftAngle"
               aria-live="off"
               >--</output
             ></span
           >
-          <span
-            >キャスター
+          <span data-label="caster">
             <output
               id="leftCaster"
               for="left"
-              aria-label="左キャスター（正は上側が後方）"
+              data-label-aria="leftCaster"
               aria-live="off"
               >--</output
             ></span
@@ -420,8 +414,8 @@
         class="stroke-sync"
         type="button"
         aria-pressed="true"
-        aria-label="左右の車高を連結"
-        title="左右の車高を連結"
+        data-label-aria="linkRideHeight"
+        data-label-title="linkRideHeight"
       >
         <svg
           class="link-on"
@@ -454,8 +448,8 @@
         </svg>
       </button>
       <div>
-        <label for="right"
-          >右車高 <output id="rightValue">12.0 mm</output></label
+        <label for="right" data-label="rightRideHeight"
+          ><output id="rightValue">12.0 mm</output></label
         ><input
           id="right"
           type="range"
@@ -465,49 +459,62 @@
           value="2"
           aria-valuetext="12.0 mm"
         />
-        <div class="angles" role="group" aria-label="右ナックルの角度">
-          <span
-            >キャンバー
+        <div class="angles" role="group" data-label-aria="rightAngles">
+          <span data-label="camber">
             <output
               id="rightCamber"
               for="right"
-              aria-label="右キャンバー"
+              data-label-aria="rightCamber"
               aria-live="off"
               >--</output
             ></span
           >
-          <span
-            >アングル
+          <span data-label="angle">
             <output
               id="rightToe"
               for="right"
-              aria-label="右アングル（正はトーアウト）"
+              data-label-aria="rightAngle"
               aria-live="off"
               >--</output
             ></span
           >
-          <span
-            >キャスター
+          <span data-label="caster">
             <output
               id="rightCaster"
               for="right"
-              aria-label="右キャスター（正は上側が後方）"
+              data-label-aria="rightCaster"
               aria-live="off"
               >--</output
             ></span
           >
         </div>
       </div>
-      <div class="buttons" role="group" aria-label="視点と動作">
-        <button data-view="oblique" aria-pressed="true">斜め</button
-        ><button data-view="top" aria-pressed="false">上面</button
-        ><button data-view="rear" aria-pressed="false">後面</button
-        ><button id="animate" aria-pressed="false">自動バンプ</button
-        ><button id="autoSteering" aria-pressed="false">自動操舵</button>
+      <div class="buttons" role="group" data-label-aria="viewControls">
+        <button
+          data-view="oblique"
+          aria-pressed="true"
+          data-label="oblique"
+        ></button
+        ><button data-view="top" aria-pressed="false" data-label="top"></button
+        ><button
+          data-view="rear"
+          aria-pressed="false"
+          data-label="rear"
+        ></button
+        ><button
+          id="animate"
+          aria-pressed="false"
+          data-label="autoBump"
+        ></button
+        ><button
+          id="autoSteering"
+          aria-pressed="false"
+          data-label="autoSteering"
+        ></button>
       </div>
       <div class="steering-control">
-        <label for="rackTravel">
-          操舵 <output id="rackTravelValue" for="rackTravel">0.0 mm</output>
+        <label for="rackTravel" data-label="steering">
+          <output id="rackTravelValue" for="rackTravel">0.0 mm</output>
         </label>
         <input
           id="rackTravel"
@@ -519,13 +526,12 @@
         />
       </div>
     </footer>
-    <section class="adjustments" aria-label="調整" tabindex="0">
+    <section class="adjustments" data-label-aria="adjustments" tabindex="0">
       <details>
-        <summary>タイロッド</summary>
+        <summary data-label="tieRod"></summary>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeHeight">
-              左起点高さ
+            <label for="leftToeHeight" data-label="leftToeHeight">
               <output id="leftToeHeightValue" for="leftToeHeight">0 mm</output>
             </label>
             <input
@@ -539,8 +545,7 @@
             />
           </div>
           <div>
-            <label for="rightToeHeight">
-              右起点高さ
+            <label for="rightToeHeight" data-label="rightToeHeight">
               <output id="rightToeHeightValue" for="rightToeHeight"
                 >0 mm</output
               >
@@ -558,8 +563,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeProjection">
-              左起点突き出し
+            <label for="leftToeProjection" data-label="leftToeProjection">
               <output id="leftToeProjectionValue" for="leftToeProjection"
                 >4.0 mm</output
               >
@@ -574,8 +578,7 @@
             />
           </div>
           <div>
-            <label for="rightToeProjection">
-              右起点突き出し
+            <label for="rightToeProjection" data-label="rightToeProjection">
               <output id="rightToeProjectionValue" for="rightToeProjection"
                 >4.0 mm</output
               >
@@ -592,8 +595,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeRodLength">
-              左長さ
+            <label for="leftToeRodLength" data-label="leftToeLength">
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
                 >38.300 mm</output
               >
@@ -608,8 +610,7 @@
             />
           </div>
           <div>
-            <label for="rightToeRodLength">
-              右長さ
+            <label for="rightToeRodLength" data-label="rightToeLength">
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
                 >38.300 mm</output
               >
@@ -626,11 +627,10 @@
         </div>
       </details>
       <details>
-        <summary>サスマウント</summary>
+        <summary data-label="mounts"></summary>
         <div class="adjustment-control">
           <div>
-            <label for="frontLowerWidth">
-              前幅
+            <label for="frontLowerWidth" data-label="frontLowerWidth">
               <output id="frontLowerWidthValue" for="frontLowerWidth"
                 >47.6 mm</output
               >
@@ -645,8 +645,7 @@
             />
           </div>
           <div>
-            <label for="rearLowerWidth">
-              後幅
+            <label for="rearLowerWidth" data-label="rearLowerWidth">
               <output id="rearLowerWidthValue" for="rearLowerWidth"
                 >48.0 mm</output
               >
@@ -663,8 +662,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftFrontLowerHeight">
-              左前高さ
+            <label for="leftFrontLowerHeight" data-label="leftFrontHeight">
               <output id="leftFrontLowerHeightValue" for="leftFrontLowerHeight"
                 >0.0 mm</output
               >
@@ -679,8 +677,7 @@
             />
           </div>
           <div>
-            <label for="rightFrontLowerHeight">
-              右前高さ
+            <label for="rightFrontLowerHeight" data-label="rightFrontHeight">
               <output
                 id="rightFrontLowerHeightValue"
                 for="rightFrontLowerHeight"
@@ -699,8 +696,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftRearLowerHeight">
-              左後高さ
+            <label for="leftRearLowerHeight" data-label="leftRearHeight">
               <output id="leftRearLowerHeightValue" for="leftRearLowerHeight"
                 >0.0 mm</output
               >
@@ -715,8 +711,7 @@
             />
           </div>
           <div>
-            <label for="rightRearLowerHeight">
-              右後高さ
+            <label for="rightRearLowerHeight" data-label="rightRearHeight">
               <output id="rightRearLowerHeightValue" for="rightRearLowerHeight"
                 >0.0 mm</output
               >
@@ -733,11 +728,10 @@
         </div>
       </details>
       <details>
-        <summary>アッパーマウント</summary>
+        <summary data-label="upperMounts"></summary>
         <div class="adjustment-control">
           <div>
-            <label for="leftUpperMountWidth">
-              左幅
+            <label for="leftUpperMountWidth" data-label="leftUpperMountWidth">
               <output id="leftUpperMountWidthValue" for="leftUpperMountWidth"
                 >44.0 mm</output
               >
@@ -752,8 +746,7 @@
             />
           </div>
           <div>
-            <label for="rightUpperMountWidth">
-              右幅
+            <label for="rightUpperMountWidth" data-label="rightUpperMountWidth">
               <output id="rightUpperMountWidthValue" for="rightUpperMountWidth"
                 >44.0 mm</output
               >
@@ -770,8 +763,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftUpperMountHeight">
-              左高さ調整
+            <label for="leftUpperMountHeight" data-label="leftUpperMountHeight">
               <output id="leftUpperMountHeightValue" for="leftUpperMountHeight"
                 >0.0 mm</output
               >
@@ -786,8 +778,10 @@
             />
           </div>
           <div>
-            <label for="rightUpperMountHeight">
-              右高さ調整
+            <label
+              for="rightUpperMountHeight"
+              data-label="rightUpperMountHeight"
+            >
               <output
                 id="rightUpperMountHeightValue"
                 for="rightUpperMountHeight"
@@ -806,11 +800,10 @@
         </div>
       </details>
       <details>
-        <summary>アーム</summary>
+        <summary data-label="arms"></summary>
         <div class="adjustment-control">
           <div>
-            <label for="leftUpperArmLength">
-              左アッパー長さ
+            <label for="leftUpperArmLength" data-label="leftUpperLength">
               <output id="leftUpperArmLengthValue" for="leftUpperArmLength"
                 >52.0 mm</output
               >
@@ -825,8 +818,7 @@
             />
           </div>
           <div>
-            <label for="rightUpperArmLength">
-              右アッパー長さ
+            <label for="rightUpperArmLength" data-label="rightUpperLength">
               <output id="rightUpperArmLengthValue" for="rightUpperArmLength"
                 >52.0 mm</output
               >
@@ -843,8 +835,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftUpperArmDepth">
-              左アッパー前後
+            <label for="leftUpperArmDepth" data-label="leftUpperOffset">
               <output id="leftUpperArmDepthValue" for="leftUpperArmDepth"
                 >1.0 mm</output
               >
@@ -859,8 +850,7 @@
             />
           </div>
           <div>
-            <label for="rightUpperArmDepth">
-              右アッパー前後
+            <label for="rightUpperArmDepth" data-label="rightUpperOffset">
               <output id="rightUpperArmDepthValue" for="rightUpperArmDepth"
                 >1.0 mm</output
               >
@@ -877,8 +867,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftLowerArmLength">
-              左ロア長さ
+            <label for="leftLowerArmLength" data-label="leftLowerLength">
               <output id="leftLowerArmLengthValue" for="leftLowerArmLength"
                 >55.0 mm</output
               >
@@ -893,8 +882,7 @@
             />
           </div>
           <div>
-            <label for="rightLowerArmLength">
-              右ロア長さ
+            <label for="rightLowerArmLength" data-label="rightLowerLength">
               <output id="rightLowerArmLengthValue" for="rightLowerArmLength"
                 >55.0 mm</output
               >
@@ -911,8 +899,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftLowerArmDepth">
-              左ロア前後
+            <label for="leftLowerArmDepth" data-label="leftLowerOffset">
               <output id="leftLowerArmDepthValue" for="leftLowerArmDepth"
                 >0.0 mm</output
               >
@@ -927,8 +914,7 @@
             />
           </div>
           <div>
-            <label for="rightLowerArmDepth">
-              右ロア前後
+            <label for="rightLowerArmDepth" data-label="rightLowerOffset">
               <output id="rightLowerArmDepthValue" for="rightLowerArmDepth"
                 >0.0 mm</output
               >
@@ -945,11 +931,10 @@
         </div>
       </details>
       <details>
-        <summary>ナックル</summary>
+        <summary data-label="knuckles"></summary>
         <div class="adjustment-control">
           <div>
-            <label for="leftKnuckleUpperHeight">
-              左アッパー高さ
+            <label for="leftKnuckleUpperHeight" data-label="leftUpperHeight">
               <output
                 id="leftKnuckleUpperHeightValue"
                 for="leftKnuckleUpperHeight"
@@ -966,8 +951,7 @@
             />
           </div>
           <div>
-            <label for="rightKnuckleUpperHeight">
-              右アッパー高さ
+            <label for="rightKnuckleUpperHeight" data-label="rightUpperHeight">
               <output
                 id="rightKnuckleUpperHeightValue"
                 for="rightKnuckleUpperHeight"
@@ -986,8 +970,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftKnuckleLowerHeight">
-              左ロア高さ
+            <label for="leftKnuckleLowerHeight" data-label="leftLowerHeight">
               <output
                 id="leftKnuckleLowerHeightValue"
                 for="leftKnuckleLowerHeight"
@@ -1004,8 +987,7 @@
             />
           </div>
           <div>
-            <label for="rightKnuckleLowerHeight">
-              右ロア高さ
+            <label for="rightKnuckleLowerHeight" data-label="rightLowerHeight">
               <output
                 id="rightKnuckleLowerHeightValue"
                 for="rightKnuckleLowerHeight"
@@ -1024,8 +1006,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeEndHeight">
-              左トー高さ
+            <label for="leftToeEndHeight" data-label="leftKnuckleToeHeight">
               <output id="leftToeEndHeightValue" for="leftToeEndHeight"
                 >0.0 mm</output
               >
@@ -1040,8 +1021,7 @@
             />
           </div>
           <div>
-            <label for="rightToeEndHeight">
-              右トー高さ
+            <label for="rightToeEndHeight" data-label="rightKnuckleToeHeight">
               <output id="rightToeEndHeightValue" for="rightToeEndHeight"
                 >0.0 mm</output
               >
@@ -1058,8 +1038,10 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeEndProjection">
-              左トー突き出し
+            <label
+              for="leftToeEndProjection"
+              data-label="leftKnuckleToeProjection"
+            >
               <output id="leftToeEndProjectionValue" for="leftToeEndProjection"
                 >0.0 mm</output
               >
@@ -1074,8 +1056,10 @@
             />
           </div>
           <div>
-            <label for="rightToeEndProjection">
-              右トー突き出し
+            <label
+              for="rightToeEndProjection"
+              data-label="rightKnuckleToeProjection"
+            >
               <output
                 id="rightToeEndProjectionValue"
                 for="rightToeEndProjection"
@@ -1094,8 +1078,7 @@
         </div>
         <div class="adjustment-control">
           <div>
-            <label for="leftToeEndOffset">
-              左トーオフセット
+            <label for="leftToeEndOffset" data-label="leftKnuckleToeOffset">
               <output id="leftToeEndOffsetValue" for="leftToeEndOffset"
                 >0.2 mm</output
               >
@@ -1110,8 +1093,7 @@
             />
           </div>
           <div>
-            <label for="rightToeEndOffset">
-              右トーオフセット
+            <label for="rightToeEndOffset" data-label="rightKnuckleToeOffset">
               <output id="rightToeEndOffsetValue" for="rightToeEndOffset"
                 >0.2 mm</output
               >
@@ -1129,11 +1111,16 @@
       </details>
     </section>
     <div class="buttons adjustment-actions">
-      <button id="resetSliders" type="button">リセット</button>
-      <button id="saveSliders" type="button">保存</button>
-      <button id="initializeSliders" type="button">初期化</button>
+      <button id="resetSliders" type="button" data-label="reset"></button>
+      <button id="saveSliders" type="button" data-label="save"></button>
+      <button
+        id="initializeSliders"
+        type="button"
+        data-label="initialize"
+      ></button>
       <span id="sliderSaveStatus" role="status"></span>
     </div>
+    <script src="./labels.js"></script>
     <script src="./three.min.js"></script>
     <script src="../value-wheel.js"></script>
     <script>
@@ -2621,8 +2608,7 @@
             currentToeSum = null;
             bodyWidthDisplay.hidden = true;
             drawRollCenter([], null, false);
-            poseWarning.textContent =
-              "この設定と車高ではアームを組み付けられません";
+            poseWarning.textContent = ACKERMAN_LABELS.cannotAssemble;
             poseWarning.hidden = false;
             refreshValueWheels();
             renderer.render(scene, camera);
@@ -2675,13 +2661,13 @@
           bodyWidthDisplay.hidden = false;
           const warnings = [];
           if (rideHeightLimited) {
-            warnings.push("この設定では指定の車高に届きません");
+            warnings.push(ACKERMAN_LABELS.rideHeightUnreachable);
           }
           if (poses.some(({ strokeLimited }) => strokeLimited)) {
-            warnings.push("アームが届く範囲までストロークを制限しています");
+            warnings.push(ACKERMAN_LABELS.travelLimited);
           }
           if (poses.some(({ reachable }) => !reachable)) {
-            warnings.push("この設定ではトーロッドが取付点に届きません");
+            warnings.push(ACKERMAN_LABELS.toeUnreachable);
           }
           poseWarning.textContent = warnings.join(" / ");
           poseWarning.hidden = warnings.length === 0;
@@ -2692,14 +2678,18 @@
         function setAnimating(enabled) {
           animationStart = enabled ? performance.now() : null;
           animation.setAttribute("aria-pressed", enabled);
-          animation.textContent = enabled ? "停止" : "自動バンプ";
+          animation.textContent = enabled
+            ? ACKERMAN_LABELS.stop
+            : ACKERMAN_LABELS.autoBump;
           scheduleAnimationFrame();
         }
 
         function setSteeringAnimating(enabled) {
           steeringAnimationStart = enabled ? performance.now() : null;
           autoSteering.setAttribute("aria-pressed", enabled);
-          autoSteering.textContent = enabled ? "停止" : "自動操舵";
+          autoSteering.textContent = enabled
+            ? ACKERMAN_LABELS.stop
+            : ACKERMAN_LABELS.autoSteering;
           scheduleAnimationFrame();
         }
 
@@ -2767,9 +2757,9 @@
           button.removeAttribute("id");
           const defaultPressed = String(!isWidthPair);
           button.setAttribute("aria-pressed", defaultPressed);
-          const label = isWidthPair
-            ? "前幅と後幅を連結"
-            : `左右の${left.labels[0].firstChild.textContent.trim().slice(1)}を連結`;
+          const label = ACKERMAN_LABELS.linkPair
+            .replace("{left}", ACKERMAN_LABELS[left.labels[0].dataset.label])
+            .replace("{right}", ACKERMAN_LABELS[right.labels[0].dataset.label]);
           button.setAttribute("aria-label", label);
           button.title = label;
           row.classList.add("linked-adjustment");
@@ -2833,10 +2823,11 @@
               sliders.map((input) => [input.id, Number(input.value)]),
             );
             localStorage.setItem(sliderStorageKey, JSON.stringify(values));
-            if (showStatus) sliderSaveStatus.textContent = "保存しました";
+            if (showStatus)
+              sliderSaveStatus.textContent = ACKERMAN_LABELS.saved;
           } catch {
             if (showStatus)
-              sliderSaveStatus.textContent = "保存できませんでした";
+              sliderSaveStatus.textContent = ACKERMAN_LABELS.saveFailed;
           }
         }
 
@@ -3067,8 +3058,8 @@
       } catch (error) {
         status.textContent =
           typeof THREE === "undefined"
-            ? "Three.jsを読み込めません。ネット接続を確認してください。"
-            : "3D描画を開始できません。WebGLが有効なブラウザーで開いてください。";
+            ? ACKERMAN_LABELS.threeUnavailable
+            : ACKERMAN_LABELS.webglUnavailable;
         console.error(error);
       }
     </script>

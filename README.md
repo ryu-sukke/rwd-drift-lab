@@ -1,5 +1,35 @@
 # RWD Drift Lab
 
+Tools for rear-wheel-drive RC drifting.
+
+## AArmSim
+
+A 3D simulator for rear A-arm suspension. It shows how camber, toe, and caster change through suspension travel, and can display the roll center depending on the settings. Dimensions and tire contact are modeled in simplified form.
+
+The baseline geometry is based on my own setup. Use the readings to compare trends, not as exact values.
+
+- [Open in browser](https://ryu-sukke.github.io/rwd-drift-lab/AArmSim/AArmSim.html)
+- To run locally, download the `AArmSim` folder and open [AArmSim.html](AArmSim/AArmSim.html). Three.js is bundled, so no external CDN is needed.
+- On a smartphone, open the hosted page and add it to your home screen from the browser menu. The hosted page does not support offline launch.
+
+Bundled library: [Three.js license](AArmSim/THREE-LICENSE.txt)
+
+## AckermanSim
+
+A 3D simulator for front slide-rack steering and suspension. Change steering input and ride height to see the camber, steering angle, and caster on each side. You can adjust tie rod and suspension mount dimensions, run automatic steering and bump cycles, and view an approximate Ackermann curve. The geometry is simplified.
+
+The baseline geometry is based on my own setup. Use the readings to compare trends, not as exact values.
+
+- [Open in browser](https://ryu-sukke.github.io/rwd-drift-lab/AckermanSim/AckermanSim.html)
+- To run locally, download the `AckermanSim` folder and open [AckermanSim.html](AckermanSim/AckermanSim.html). Three.js is bundled, so no external CDN is needed.
+- On a smartphone, open the hosted page and add it to your home screen from the browser menu. The hosted page does not support offline launch.
+
+Bundled library: [Three.js license](AckermanSim/THREE-LICENSE.txt)
+
+---
+
+# RWD Drift Lab
+
 RC二駆ドリフト向けのツール置き場です。
 
 ## AArmSim
