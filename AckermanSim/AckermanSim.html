@@ -1229,14 +1229,18 @@
         const frameCenter = vector(0, 20, -10);
         const lineGeometry = new THREE.CylinderGeometry(1, 1, 1, 10);
         const jointGeometry = new THREE.SphereGeometry(1, 12, 8);
+        const barrelBoreRadius = 5;
+        const barrelOuterRadius = 7;
+        const barrelHalfWidth = 9.3 / 2;
+        const barrelShoulder = barrelHalfWidth - 1.5;
         const barrelProfile = [
-          [6.2, -7.5],
-          [8, -7.5],
-          [9.5, -6],
-          [9.5, 6],
-          [8, 7.5],
-          [6.2, 7.5],
-          [6.2, -7.5],
+          [barrelBoreRadius, -barrelHalfWidth],
+          [5.5, -barrelHalfWidth],
+          [barrelOuterRadius, -barrelShoulder],
+          [barrelOuterRadius, barrelShoulder],
+          [5.5, barrelHalfWidth],
+          [barrelBoreRadius, barrelHalfWidth],
+          [barrelBoreRadius, -barrelHalfWidth],
         ];
         const barrelGeometry = new THREE.LatheGeometry(
           barrelProfile.map(
@@ -1557,9 +1561,9 @@
           const toe = mesh(lineGeometry, "toe");
           const upperMount = mesh(lineGeometry, "hub");
           const lowerMount = mesh(lineGeometry, "hub");
-          const stub = mesh(lineGeometry, "hub");
           const knuckle = new THREE.Group();
           const toeMount = new THREE.Mesh(lineGeometry, materials.hub);
+          const toeEndOffsetLink = mesh(lineGeometry, "hub");
           const toeEndSpacer = mesh(lineGeometry, "hub");
           knuckle.add(new THREE.Mesh(barrelGeometry, barrelMaterial), toeMount);
           vehicle.add(knuckle);
@@ -1603,6 +1607,7 @@
             toeEndOffsetInput,
             toeEndOffsetValue,
             toeMount,
+            toeEndOffsetLink,
             toeEndSpacer,
             input,
             readout,
@@ -1614,7 +1619,6 @@
             toe,
             upperMount,
             lowerMount,
-            stub,
             knuckle,
             joints,
           };
@@ -1848,10 +1852,19 @@
           side.knuckle.position.copy(hub);
           side.knuckle.quaternion.setFromRotationMatrix(knuckleBasis);
           const mountEnd = side.knuckle.worldToLocal(toeMountTip.clone());
-          segment(side.toeMount, vector(0, 0, 0), mountEnd, 2.8);
-          side.toeEndSpacer.visible = side.toeEndHeight !== 0;
+          segment(side.toeMount, vector(barrelBoreRadius, 0, 0), mountEnd, 2.8);
+          const toeOffsetBase = toeEnd
+            .clone()
+            .sub(toeSpacerEnd)
+            .add(toeMountTip);
+          side.toeEndOffsetLink.visible =
+            toeEnd.distanceToSquared(toeSpacerEnd) > 0;
+          if (side.toeEndOffsetLink.visible)
+            segment(side.toeEndOffsetLink, toeMountTip, toeOffsetBase, 1.7);
+          side.toeEndSpacer.visible =
+            toeMountTip.distanceToSquared(toeSpacerEnd) > 0;
           if (side.toeEndSpacer.visible)
-            segment(side.toeEndSpacer, toeMountTip, toeSpacerEnd, 1.7);
+            segment(side.toeEndSpacer, toeOffsetBase, toeEnd, 1.7);
           const [frontLow, rearLow] = mounts;
           const frontHigh = side.upperPivot.clone().setZ(side.upperPivot.z - 9);
           const rearHigh = side.upperPivot.clone().setZ(side.upperPivot.z + 11);
@@ -1859,12 +1872,11 @@
           drawArm(side.upper, frontHigh, rearHigh, upperJoint);
           segment(side.toe, side.toePivot, toeEnd, 1.5);
           side.toe.visible = reachable;
-          const mountBaseDistance = side.uprightLength * 0.27;
           segment(
             side.upperMount,
             hub
               .clone()
-              .addScaledVector(uprightAxis, mountBaseDistance)
+              .addScaledVector(uprightAxis, barrelBoreRadius)
               .add(upperJointOffset),
             upperJoint,
             3.3,
@@ -1872,10 +1884,9 @@
           segment(
             side.lowerMount,
             low,
-            hub.clone().addScaledVector(uprightAxis, -mountBaseDistance),
+            hub.clone().addScaledVector(uprightAxis, -barrelBoreRadius),
             3.3,
           );
-          segment(side.stub, hub, hub.clone().addScaledVector(axle, 7.5), 1.7);
           [
             frontLow,
             rearLow,
