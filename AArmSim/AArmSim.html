@@ -950,14 +950,15 @@
         const frameCenter = vector(0, 20, -10);
         const lineGeometry = new THREE.CylinderGeometry(1, 1, 1, 10);
         const jointGeometry = new THREE.SphereGeometry(1, 12, 8);
+        const barrelBoreRadius = 6;
         const barrelProfile = [
-          [6.2, -7.5],
-          [8, -7.5],
-          [9.5, -6],
-          [9.5, 6],
-          [8, 7.5],
-          [6.2, 7.5],
-          [6.2, -7.5],
+          [barrelBoreRadius, -3],
+          [7.5, -3],
+          [9, -1.5],
+          [9, 6.5],
+          [7.5, 8],
+          [barrelBoreRadius, 8],
+          [barrelBoreRadius, -3],
         ];
         const barrelGeometry = new THREE.LatheGeometry(
           barrelProfile.map(
@@ -990,6 +991,20 @@
           object.position.copy(from).addScaledVector(delta, 0.5);
           object.scale.set(radius, delta.length(), radius);
           object.quaternion.setFromUnitVectors(up, delta.normalize());
+        }
+
+        const toeEndSpacerRadius = 1.7;
+
+        function drawKnuckleMount(base, tip, from, to, heightOffset) {
+          const length = from.distanceTo(to);
+          const tipLength = Math.min(length, Math.max(0, 4 + heightOffset));
+          base.visible = length > tipLength;
+          tip.visible = tipLength > 0;
+          const shoulder = base.visible
+            ? to.clone().lerp(from, tipLength / length)
+            : from;
+          if (base.visible) segment(base, from, shoulder, 3.3);
+          if (tip.visible) segment(tip, shoulder, to, toeEndSpacerRadius);
         }
 
         function fixedLine(from, to, radius = 1) {
@@ -1033,6 +1048,7 @@
         const tireWidth = 26;
         const tireHalfWidth = tireWidth / 2;
         const tireCenterOffset = tireHalfWidth + 3;
+        const tireOutwardShift = 3;
         const innerTireChamfer = 1.5;
         const outerTireChamfer = 3;
         const tireShoulderRadius = tireRadius - 0.25;
@@ -1147,8 +1163,9 @@
           const toe = mesh(lineGeometry, "toe");
           const upperMount = mesh(lineGeometry, "hub");
           const lowerMount = mesh(lineGeometry, "hub");
+          const upperMountTip = mesh(lineGeometry, "hub");
+          const lowerMountTip = mesh(lineGeometry, "hub");
           const shaft = mesh(lineGeometry, "frame");
-          const stub = mesh(lineGeometry, "hub");
           const knuckle = new THREE.Group();
           const toeMount = new THREE.Mesh(lineGeometry, materials.hub);
           const toeMountBent = new THREE.Mesh(lineGeometry, materials.hub);
@@ -1207,8 +1224,9 @@
             toe,
             upperMount,
             lowerMount,
+            upperMountTip,
+            lowerMountTip,
             shaft,
-            stub,
             knuckle,
             joints,
           };
@@ -1447,7 +1465,12 @@
           side.knuckle.position.copy(hub);
           side.knuckle.quaternion.setFromRotationMatrix(knuckleBasis);
           const localBend = vector(toeMountStraightLength, 0, 0);
-          segment(side.toeMount, vector(0, 0, 0), localBend, 2.8);
+          segment(
+            side.toeMount,
+            vector(barrelBoreRadius, 0, 0),
+            localBend,
+            2.8,
+          );
           segment(side.toeMountBent, localBend, localMountTip, 2.8);
           const localBall = localMountTip.clone();
           if (emphasis.checked) {
@@ -1457,7 +1480,12 @@
           }
           side.toeEndSpacer.visible = side.toeEndHeight !== 0;
           if (side.toeEndSpacer.visible)
-            segment(side.toeEndSpacer, localMountTip, localBall, 1.7);
+            segment(
+              side.toeEndSpacer,
+              localMountTip,
+              localBall,
+              toeEndSpacerRadius,
+            );
           const displayToeEnd = emphasis.checked
             ? side.knuckle.localToWorld(localBall)
             : toeEnd;
@@ -1470,25 +1498,22 @@
           side.toe.visible = reachable;
           const uprightAxis = high.clone().sub(low).normalize();
           const mountBaseDistance = side.uprightLength * 0.27;
-          segment(
+          const [lowerHeight, upperHeight] = side.knuckleHeights;
+          drawKnuckleMount(
             side.upperMount,
+            side.upperMountTip,
             hub.clone().addScaledVector(uprightAxis, mountBaseDistance),
             high,
-            3.3,
+            side.upperKnuckleHeight - Number(upperHeight.input.defaultValue),
           );
-          segment(
+          drawKnuckleMount(
             side.lowerMount,
-            low,
+            side.lowerMountTip,
             hub.clone().addScaledVector(uprightAxis, -mountBaseDistance),
-            3.3,
+            low,
+            side.lowerKnuckleHeight - Number(lowerHeight.input.defaultValue),
           );
           segment(side.shaft, vector(side.sign * 28, 0, 0), hub, 1.2);
-          segment(
-            side.stub,
-            hub,
-            hub.clone().addScaledVector(displayAxle, 7.5),
-            1.7,
-          );
           [
             frontLow,
             rearLow,
@@ -1782,6 +1807,7 @@
             const tireCenter = pose.hub
               .clone()
               .addScaledVector(pose.axle, tireCenterOffset);
+            tireCenter.x += side.sign * tireOutwardShift;
             const reach = tireSupport(pose.axle.dot(normal)).reach;
             const error =
               datumProjection - tireCenter.dot(normal) + reach - height;

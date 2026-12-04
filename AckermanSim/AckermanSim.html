@@ -597,7 +597,7 @@
           <div>
             <label for="leftToeRodLength" data-label="leftToeLength">
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >38.300 mm</output
+                >38.900 mm</output
               >
             </label>
             <input
@@ -606,13 +606,13 @@
               min="34"
               max="44"
               step="any"
-              value="38.3"
+              value="38.9"
             />
           </div>
           <div>
             <label for="rightToeRodLength" data-label="rightToeLength">
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >38.300 mm</output
+                >38.900 mm</output
               >
             </label>
             <input
@@ -621,7 +621,7 @@
               min="34"
               max="44"
               step="any"
-              value="38.3"
+              value="38.9"
             />
           </div>
         </div>
@@ -1225,22 +1225,26 @@
         const toePivotForwardOffset = 1;
         const upperJointBaseHeight = 14;
         const upperJointRearOffset = 3;
+        const upperJointInwardOffset = 1;
         const knuckleBasis = new THREE.Matrix4();
         const frameCenter = vector(0, 20, -10);
         const lineGeometry = new THREE.CylinderGeometry(1, 1, 1, 10);
         const jointGeometry = new THREE.SphereGeometry(1, 12, 8);
         const barrelBoreRadius = 5;
         const barrelOuterRadius = 7;
+        const toeEndSpacerRadius = 1.7;
         const barrelHalfWidth = 9.3 / 2;
         const barrelShoulder = barrelHalfWidth - 1.5;
+        const barrelInboardOffset = 1;
+        const barrelInboardFace = -barrelHalfWidth + barrelInboardOffset;
         const barrelProfile = [
-          [barrelBoreRadius, -barrelHalfWidth],
-          [5.5, -barrelHalfWidth],
-          [barrelOuterRadius, -barrelShoulder],
+          [barrelBoreRadius, barrelInboardFace],
+          [5.5, barrelInboardFace],
+          [barrelOuterRadius, -barrelShoulder + barrelInboardOffset],
           [barrelOuterRadius, barrelShoulder],
           [5.5, barrelHalfWidth],
           [barrelBoreRadius, barrelHalfWidth],
-          [barrelBoreRadius, -barrelHalfWidth],
+          [barrelBoreRadius, barrelInboardFace],
         ];
         const barrelGeometry = new THREE.LatheGeometry(
           barrelProfile.map(
@@ -1273,6 +1277,21 @@
           object.position.copy(from).addScaledVector(delta, 0.5);
           object.scale.set(radius, delta.length(), radius);
           object.quaternion.setFromUnitVectors(up, delta.normalize());
+        }
+
+        function drawKnuckleMount(base, tip, from, to, heightOffset) {
+          const length = from.distanceTo(to);
+          const tipLength = MathUtils.clamp(4 + heightOffset, 0, length);
+          base.visible = length > tipLength;
+          tip.visible = tipLength > 0;
+          const shoulder =
+            base.visible && tip.visible
+              ? to.clone().lerp(from, tipLength / length)
+              : base.visible
+                ? to
+                : from;
+          if (base.visible) segment(base, from, shoulder, 3.3);
+          if (tip.visible) segment(tip, shoulder, to, toeEndSpacerRadius);
         }
 
         function fixedLine(from, to, radius = 1) {
@@ -1309,6 +1328,7 @@
         const tireWidth = 26;
         const tireHalfWidth = tireWidth / 2;
         const tireCenterOffset = tireHalfWidth + 3;
+        const tireInwardShift = 1;
         const innerTireChamfer = 1.5;
         const outerTireChamfer = 3;
         const tireShoulderRadius = tireRadius - 0.25;
@@ -1332,7 +1352,7 @@
             tireHalfWidth,
           ),
         ];
-        const rackBaseHeight = 4;
+        const rackBaseHeight = 2;
         const rackTravel = document.getElementById("rackTravel");
         const rackTravelValue = document.getElementById("rackTravelValue");
         const rackHalfSpan = 75 / 2;
@@ -1347,7 +1367,7 @@
           rackBallProjection * rackForkScale + rackForkRearOffset;
         const rackForkDepth = 16 * rackForkScale;
         const rackForkWebExtension = rackForkRearOffset - 2;
-        const rackBaseDepth = 5;
+        const rackBaseDepth = 6;
         const rackBearingRadius = 3.5;
         const rackBulgeDirection = -1;
         const rackChordDepth =
@@ -1561,6 +1581,8 @@
           const toe = mesh(lineGeometry, "toe");
           const upperMount = mesh(lineGeometry, "hub");
           const lowerMount = mesh(lineGeometry, "hub");
+          const upperMountTip = mesh(lineGeometry, "hub");
+          const lowerMountTip = mesh(lineGeometry, "hub");
           const knuckle = new THREE.Group();
           const toeMount = new THREE.Mesh(lineGeometry, materials.hub);
           const toeEndOffsetLink = mesh(lineGeometry, "hub");
@@ -1619,6 +1641,8 @@
             toe,
             upperMount,
             lowerMount,
+            upperMountTip,
+            lowerMountTip,
             knuckle,
             joints,
           };
@@ -1651,7 +1675,11 @@
             upperKnuckleHeight +
             uprightLength / 2 +
             lowerKnuckleHeight;
-          const ballSpacing = Math.hypot(jointSpacing, upperJointRearOffset);
+          const lateralSpacing = Math.hypot(
+            jointSpacing,
+            upperJointInwardOffset,
+          );
+          const ballSpacing = Math.hypot(lateralSpacing, upperJointRearOffset);
           function jointGeometryAt(stroke) {
             const rise = (lowerRest.y + stroke - hingeCenter.y) / vertical.y;
             const lateralSquared = lowerLength ** 2 - rise ** 2;
@@ -1709,16 +1737,27 @@
             .clone()
             .addScaledVector(ballAxis, -rear.dot(ballAxis))
             .normalize();
-          const axis = ballAxis
+          const lateralAxis = ballAxis
             .clone()
-            .multiplyScalar(jointSpacing / ballSpacing)
+            .multiplyScalar(lateralSpacing / ballSpacing)
             .addScaledVector(
               rearReference,
               -upperJointRearOffset / ballSpacing,
             );
           const rearDirection = rearReference
-            .multiplyScalar(jointSpacing / ballSpacing)
+            .multiplyScalar(lateralSpacing / ballSpacing)
             .addScaledVector(ballAxis, upperJointRearOffset / ballSpacing);
+          const lateralOutside = lateralAxis
+            .clone()
+            .cross(rearDirection)
+            .multiplyScalar(sign);
+          const axis = lateralAxis
+            .clone()
+            .multiplyScalar(jointSpacing / lateralSpacing)
+            .addScaledVector(
+              lateralOutside,
+              upperJointInwardOffset / lateralSpacing,
+            );
           const outside = axis
             .clone()
             .cross(rearDirection)
@@ -1786,8 +1825,10 @@
             low,
             upperJoint,
             upperJointOffset: rearDirection
-              .applyAxisAngle(steeringAxis, angle)
-              .multiplyScalar(upperJointRearOffset),
+              .clone()
+              .multiplyScalar(upperJointRearOffset)
+              .addScaledVector(outside, -upperJointInwardOffset)
+              .applyAxisAngle(steeringAxis, angle),
             uprightAxis: axis.applyAxisAngle(steeringAxis, angle),
             hub: rotatePoint(hub),
             toeMountTip: rotatePoint(restToeMountTip),
@@ -1864,7 +1905,12 @@
           side.toeEndSpacer.visible =
             toeMountTip.distanceToSquared(toeSpacerEnd) > 0;
           if (side.toeEndSpacer.visible)
-            segment(side.toeEndSpacer, toeOffsetBase, toeEnd, 1.7);
+            segment(
+              side.toeEndSpacer,
+              toeOffsetBase,
+              toeEnd,
+              toeEndSpacerRadius,
+            );
           const [frontLow, rearLow] = mounts;
           const frontHigh = side.upperPivot.clone().setZ(side.upperPivot.z - 9);
           const rearHigh = side.upperPivot.clone().setZ(side.upperPivot.z + 11);
@@ -1872,20 +1918,23 @@
           drawArm(side.upper, frontHigh, rearHigh, upperJoint);
           segment(side.toe, side.toePivot, toeEnd, 1.5);
           side.toe.visible = reachable;
-          segment(
+          const [lowerHeight, upperHeight] = side.knuckleHeights;
+          drawKnuckleMount(
             side.upperMount,
+            side.upperMountTip,
             hub
               .clone()
               .addScaledVector(uprightAxis, barrelBoreRadius)
               .add(upperJointOffset),
             upperJoint,
-            3.3,
+            side.upperKnuckleHeight - Number(upperHeight.input.defaultValue),
           );
-          segment(
+          drawKnuckleMount(
             side.lowerMount,
-            low,
+            side.lowerMountTip,
             hub.clone().addScaledVector(uprightAxis, -barrelBoreRadius),
-            3.3,
+            low,
+            side.lowerKnuckleHeight - Number(lowerHeight.input.defaultValue),
           );
           [
             frontLow,
@@ -2043,10 +2092,8 @@
               return 0;
             }
             tireMaterial.opacity = showRollCenter.checked ? 0.27 : 0.24;
-            poses.forEach(({ hub, axle }, index) => {
-              tires[index].position
-                .copy(hub)
-                .addScaledVector(axle, tireCenterOffset);
+            poses.forEach(({ tireCenter, axle }, index) => {
+              tires[index].position.copy(tireCenter);
               tires[index].quaternion.setFromUnitVectors(up, axle);
             });
             if (!showRollCenter.checked) return 0;
@@ -2308,6 +2355,7 @@
             const tireCenter = pose.hub
               .clone()
               .addScaledVector(pose.axle, tireCenterOffset);
+            tireCenter.x -= side.sign * tireInwardShift;
             const reach = tireSupport(pose.axle.dot(normal)).reach;
             const error =
               datumProjection - tireCenter.dot(normal) + reach - height;
