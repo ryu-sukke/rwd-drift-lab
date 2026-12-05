@@ -611,7 +611,7 @@
           <div>
             <label for="leftToeRodLength" data-label="leftToeLength">
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >37.800 mm</output
+                >38.100 mm</output
               >
             </label>
             <input
@@ -620,13 +620,13 @@
               min="34"
               max="44"
               step="any"
-              value="37.8"
+              value="38.1"
             />
           </div>
           <div>
             <label for="rightToeRodLength" data-label="rightToeLength">
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >37.800 mm</output
+                >38.100 mm</output
               >
             </label>
             <input
@@ -635,7 +635,7 @@
               min="34"
               max="44"
               step="any"
-              value="37.8"
+              value="38.1"
             />
           </div>
         </div>
@@ -1235,7 +1235,7 @@
         const up = vector(0, 1, 0);
         const rear = vector(0, 0, 1);
         const toeEndBaseDepth = 18;
-        const toeEndBaseHeight = 8;
+        const toeEndBaseHeight = 6;
         const toePivotForwardOffset = 1;
         const upperJointBaseHeight = 14;
         const upperJointRearOffset = 3;
@@ -1246,6 +1246,7 @@
         const jointGeometry = new THREE.SphereGeometry(1, 12, 8);
         const barrelBoreRadius = 5;
         const barrelOuterRadius = 7;
+        const toeMountRadius = 2.8;
         const toeEndSpacerRadius = 1.7;
         const barrelHalfWidth = 9.3 / 2;
         const barrelShoulder = barrelHalfWidth - 1.5;
@@ -1906,8 +1907,15 @@
           );
           side.knuckle.position.copy(hub);
           side.knuckle.quaternion.setFromRotationMatrix(knuckleBasis);
-          const mountEnd = side.knuckle.worldToLocal(toeMountTip.clone());
-          segment(side.toeMount, vector(barrelBoreRadius, 0, 0), mountEnd, 2.8);
+          const mountEnd = side.knuckle.worldToLocal(
+            toeMountTip.clone().addScaledVector(uprightAxis, -toeMountRadius),
+          );
+          segment(
+            side.toeMount,
+            vector(barrelBoreRadius, 0, mountEnd.z),
+            mountEnd,
+            toeMountRadius,
+          );
           const toeOffsetBase = toeEnd
             .clone()
             .sub(toeSpacerEnd)
