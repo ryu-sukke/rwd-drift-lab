@@ -277,6 +277,13 @@
         padding: 4px clamp(16px, 4%, 48px) max(4px, env(safe-area-inset-bottom));
         border-block-start: 1px solid var(--edge);
       }
+      #labLink {
+        display: block;
+        width: fit-content;
+        margin: 8px auto 0;
+        color: #146451;
+        text-align: center;
+      }
       button {
         font: inherit;
         color: inherit;
@@ -299,7 +306,7 @@
         footer {
           grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         }
-        .buttons {
+        footer .buttons {
           grid-column: 1 / -1;
         }
         .toe-history {
@@ -1123,6 +1130,7 @@
           </div>
         </div>
       </details>
+      <a id="labLink" href="../index_en.html">RWD Drift Lab</a>
     </section>
     <div class="buttons adjustment-actions">
       <button id="resetSliders" type="button" data-label="reset"></button>

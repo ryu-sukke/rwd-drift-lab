@@ -136,6 +136,9 @@ const ACKERMANN_LABELS = (() => {
 
   document.documentElement.lang = isJapanese ? "ja" : "en";
   document.title = labels.pageTitle;
+  document.getElementById("labLink").href = isJapanese
+    ? "../index.html"
+    : "../index_en.html";
   for (const element of document.querySelectorAll("[data-label]")) {
     element.prepend(
       labels[element.dataset.label] + (element.childElementCount ? " " : ""),
