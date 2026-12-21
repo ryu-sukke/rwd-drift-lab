@@ -1,8 +1,8 @@
 const ACKERMANN_LABELS = (() => {
   const translations = {
     pageTitle: [
-      "AckermannSim | フロントスライドラック",
-      "AckermannSim | Front slide rack",
+      "ラジドリのアッカーマン調整 3Dシミュレーター | AckermannSim",
+      "RC Drift Ackermann Steering Simulator | AckermannSim",
     ],
     scene: [
       "左右のフロントアーム、タイロッド、ナックルの3D機構図",

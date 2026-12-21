@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      RC Drift Ackermann Tuning: Tie Rod Inner Extension | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="Compare 0 mm and 2 mm of tie rod inner extension in AckermannSim and see how the left and right front wheels turn on a rear-wheel-drive RC drift car."
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod_en.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .top-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .top-view-comparison figure {
+        margin: 0;
+      }
+      .top-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .tie-rod-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      .tie-rod-details svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index_en.html">RWD Drift Lab</a> |
+        <a href="./ackermann-tie-rod.html" hreflang="ja">Japanese</a>
+      </p>
+      <article>
+        <h1>
+          RC Drift Ackermann Tuning: 0 mm vs. 2 mm Tie Rod Inner Extension
+        </h1>
+        <p>
+          How much can moving the rack-side tie rod mount by just 2 mm change
+          the way the front wheels turn on a rear-wheel-drive RC drift car? We
+          compared 0 mm and 2 mm of inner extension in AckermannSim, with both
+          wheels set to 1.00&deg; of toe-out at neutral steering.
+        </p>
+        <p>
+          <strong
+            >With 0 mm, the wheels stay splayed apart. With 2 mm, they point
+            slightly inward around mid-travel, then splay apart again near full
+            lock, but stay closer to parallel than with 0 mm.</strong
+          >
+        </p>
+        <p>
+          The simulator calculates the steering motion in 3D using estimated
+          dimensions, including the rack's mounting height, position, curve
+          radius, and forward tilt. The exact angles may differ from those on
+          the car, but you can see how the two setups behave in the model.
+        </p>
+
+        <h2>How close do the wheels get to parallel?</h2>
+        <p>
+          The horizontal axis shows steering rack travel. The vertical axis adds
+          the signed left and right angles. At 0&deg; the wheels are parallel.
+          <strong
+            >Above the line they point out; below it they point in.</strong
+          >
+        </p>
+        <figure>
+          <a
+            href="./ackermann-tie-rod-graph.png"
+            aria-label="Open the graph at full size"
+          >
+            <img
+              src="./ackermann-tie-rod-graph.png"
+              width="826"
+              height="316"
+              alt="The 0 mm series stays above zero. The 2 mm series dips slightly below zero mid-travel, then rises above it near full lock."
+            />
+          </a>
+          <figcaption>
+            AckermannSim graph: teal is 0 mm and magenta is 2 mm. See the table
+            below for values outside the graph's &plusmn;10&deg; range.
+          </figcaption>
+        </figure>
+        <table>
+          <caption>
+            Sum of the left and right angles
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Rack travel</th>
+              <th scope="col">0 mm extension</th>
+              <th scope="col">2 mm extension</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>+2.00&deg;</td>
+              <td>+2.00&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">3 mm</th>
+              <td>+1.84&deg;</td>
+              <td>+1.70&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>+1.46&deg;</td>
+              <td>+0.87&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">9 mm</th>
+              <td>+1.29&deg;</td>
+              <td>&minus;0.09&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>+2.39&deg;</td>
+              <td>&minus;0.30&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">15 mm</th>
+              <td>+8.25&deg;</td>
+              <td>+2.95&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">16.1 mm</th>
+              <td>+18.51&deg;</td>
+              <td>+7.66&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Full lock in AckermannSim: top views</h3>
+        <p>
+          Unlike the table, these views show each setup at its own steering
+          limit: as far as the rack can travel while the tie rods still reach
+          their mounts. The arrow points toward the front of the car, and the
+          magenta bars are the tie rods.
+        </p>
+        <div class="top-view-comparison">
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-0mm.png"
+              aria-label="Open the 0 mm top view at full size"
+            >
+              <img
+                src="./ackermann-tie-rod-top-0mm.png"
+                width="850"
+                height="437"
+                alt="Top view at full lock with 0 mm extension. The left wheel turns farther than the right."
+              />
+            </a>
+            <figcaption>
+              <strong>0 mm extension: 16.1 mm of rack travel</strong><br />
+              Left +77.62&deg; / Right &minus;59.11&deg; (18.51&deg; difference)
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-2mm.png"
+              aria-label="Open the 2 mm top view at full size"
+            >
+              <img
+                src="./ackermann-tie-rod-top-2mm.png"
+                width="850"
+                height="437"
+                alt="Top view at full lock with 2 mm extension. The left wheel turns farther than the right."
+              />
+            </a>
+            <figcaption>
+              <strong>2 mm extension: 16.6 mm of rack travel</strong><br />
+              Left +79.31&deg; / Right &minus;65.25&deg; (14.06&deg; difference)
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>A closer look at the tie rod angles</h3>
+        <div class="top-view-comparison">
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="148"
+                height="104"
+                viewBox="228 224 148 104"
+                role="img"
+                aria-label="Left tie rod with 0 mm extension"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-0mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+              <svg
+                width="148"
+                height="104"
+                viewBox="565 224 148 104"
+                role="img"
+                aria-label="Right tie rod with 0 mm extension"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-0mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+            </div>
+            <figcaption>
+              0 mm extension at 16.1 mm of rack travel (left / right)
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="148"
+                height="104"
+                viewBox="228 224 148 104"
+                role="img"
+                aria-label="Left tie rod with 2 mm extension"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-2mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+              <svg
+                width="148"
+                height="104"
+                viewBox="565 224 148 104"
+                role="img"
+                aria-label="Right tie rod with 2 mm extension"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-2mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+            </div>
+            <figcaption>
+              2 mm extension at 16.6 mm of rack travel (left / right)
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          These same-scale close-ups show the magenta tie rods from the top
+          views above. With 2 mm of extension, the left tie rod sits closer to
+          horizontal in the image. Moving the inner mount changes the angle at
+          which the tie rod moves the knuckle. That difference offers a clue to
+          why the wheels turn differently. Each setup is shown at its own
+          steering limit.
+        </p>
+
+        <h2>Try it in AckermannSim</h2>
+        <p>
+          Start from the default settings and keep both ride heights at 12.0 mm.
+          After each tie rod adjustment, check that both wheel angle readouts
+          show +1.00&deg; with the Steering slider at 0 mm.
+        </p>
+        <ol>
+          <li>
+            <strong>0 mm extension:</strong> Under Adjustments &rarr; Tie rod,
+            set both inner extension controls to 0 mm. With Steering at 0 mm,
+            adjust the rod lengths until both wheel angles show +1&deg;.
+          </li>
+          <li>
+            Turn on the approximate Ackermann graph and clear it. Move the
+            Steering slider from 0 to +16.1 mm to record the first series, then
+            return it to 0 mm.
+          </li>
+          <li>
+            <strong>2 mm extension:</strong> Set both inner extension controls
+            to 2 mm. With Steering at 0 mm, adjust the rod lengths until both
+            wheel angles show +1&deg; again. Without clearing the graph, sweep
+            to +16.1 mm again to add a second series in a different color.
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html"
+            >Try this comparison in AckermannSim</a
+          >
+        </p>
+        <p>Other adjustments to try:</p>
+        <ul>
+          <li>
+            Set the tie rod inner height to +4 mm (equivalent to the upper hole
+            on the slide rack in this setup).
+          </li>
+          <li>Change the lower knuckle mount height.</li>
+        </ul>
+        <p>
+          These adjustments can change how the left and right wheels turn as the
+          suspension compresses. Even an adjustment aimed at caster can affect
+          Ackermann. Try comparing the wheel angles before and after each change
+          in the simulator.
+        </p>
+        <p>
+          The numbers are a guide based on a simplified model of the author's
+          setup. Different chassis, racks, or knuckles may give different
+          results.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

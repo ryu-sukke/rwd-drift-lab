@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      ラジドリのアッカーマン調整：タイロッド起点の突き出し比較 | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="ラジドリのアッカーマン調整例。初期トーを左右とも＋1°にそろえ、タイロッド起点の突き出し0 mmと2 mmで左右の切れ方を比べます。"
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .top-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .top-view-comparison figure {
+        margin: 0;
+      }
+      .top-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .tie-rod-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      .tie-rod-details svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index.html">RWD Drift Lab</a> |
+        <a href="./ackermann-tie-rod_en.html" lang="en" hreflang="en"
+          >English</a
+        >
+      </p>
+      <article>
+        <h1>ラジドリのアッカーマン調整：タイロッド起点の突き出し比較</h1>
+        <p>
+          RC二駆ドリフトのフロントで、タイロッドのラック側の取付点（起点）を突き出すと、左右のタイヤの切れ方はどう変わるのでしょうか。AckermannSimで、ハンドルを切っていないときのトー（初期トー）を左右それぞれ＋1.00°のトーアウトにそろえ、突き出し0
+          mmと2 mmを比べました。
+        </p>
+        <p>
+          <strong
+            >0 mmでは開き気味のまま。2
+            mmでは操舵の中ほどでわずかに閉じ気味になり、深く切ると再び開きますが、0
+            mmより左右の向きがそろいました。</strong
+          >
+        </p>
+        <p>
+          シミュレーターでは、ディメンジョンに推測値（ラックの取り付け高さや位置、ラックの湾曲半径、前傾角度など）を使っていますが、ステアリング機構の動きを3Dでなるべく正確に計算しています。
+          実際の車体と同じ角度になるとは限りませんが、傾向が正しく再現されていることが分かります。
+        </p>
+
+        <h2>どのくらいパラレルに近づく？</h2>
+        <p>
+          横軸はステアリングラックの移動量です。縦軸の「トー差分」は、左右のアングルを符号付きで足した値です。中央の横線（0°）がパラレルで、<strong>上なら開き気味、下なら閉じ気味</strong>です。
+        </p>
+        <figure>
+          <a
+            href="./ackermann-tie-rod-graph.png"
+            aria-label="グラフのスクリーンショットを原寸で開く"
+          >
+            <img
+              src="./ackermann-tie-rod-graph.png"
+              width="826"
+              height="316"
+              alt="突き出し0 mmの点は0°線より上。2 mmの点は操舵の中ほどでわずかに0°線を下回り、深く切ると再び上に戻る。"
+            />
+          </a>
+          <figcaption>
+            実機グラフ。青緑が突き出し0 mm、赤紫が2
+            mmです。縦軸の表示範囲（±10°）を超えた値は下の表で確認できます。
+          </figcaption>
+        </figure>
+        <table>
+          <caption>
+            左右アングルの合計
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">操舵量</th>
+              <th scope="col">突き出し0 mm</th>
+              <th scope="col">突き出し2 mm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>＋2.00°</td>
+              <td>＋2.00°</td>
+            </tr>
+            <tr>
+              <th scope="row">3 mm</th>
+              <td>＋1.84°</td>
+              <td>＋1.70°</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>＋1.46°</td>
+              <td>＋0.87°</td>
+            </tr>
+            <tr>
+              <th scope="row">9 mm</th>
+              <td>＋1.29°</td>
+              <td>−0.09°</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>＋2.39°</td>
+              <td>−0.30°</td>
+            </tr>
+            <tr>
+              <th scope="row">15 mm</th>
+              <td>＋8.25°</td>
+              <td>＋2.95°</td>
+            </tr>
+            <tr>
+              <th scope="row">16.1 mm</th>
+              <td>＋18.51°</td>
+              <td>＋7.66°</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>シミュレーターで見る最大切れ角（真上から）</h3>
+        <p>
+          上の表とは異なり、上面図は各設定でタイロッドが取付点に届く範囲いっぱいまで切った状態です。矢印は車体の前方、赤紫の棒はタイロッドです。
+        </p>
+        <div class="top-view-comparison">
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-0mm.png"
+              aria-label="突き出し0 mmの上面画像を原寸で開く"
+            >
+              <img
+                src="./ackermann-tie-rod-top-0mm.png"
+                width="850"
+                height="437"
+                alt="突き出し0 mm。上面から見ると、右より左のタイヤが大きく切れている。"
+              />
+            </a>
+            <figcaption>
+              <strong>突き出し0 mm：最大操舵16.1 mm</strong><br />左 ＋77.62° ／
+              右 −59.11°（切れ角の差 18.51°）
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-2mm.png"
+              aria-label="突き出し2 mmの上面画像を原寸で開く"
+            >
+              <img
+                src="./ackermann-tie-rod-top-2mm.png"
+                width="850"
+                height="437"
+                alt="突き出し2 mmで最大まで操舵した上面図。左のタイヤが右より大きく切れている。"
+              />
+            </a>
+            <figcaption>
+              <strong>突き出し2 mm：最大操舵16.6 mm</strong><br />左 ＋79.31° ／
+              右 −65.25°（切れ角の差 14.06°）
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>タイロッドの傾きを拡大して比べる</h3>
+        <div class="top-view-comparison">
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="148"
+                height="104"
+                viewBox="228 224 148 104"
+                role="img"
+                aria-label="突き出し0 mmの左タイロッド"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-0mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+              <svg
+                width="148"
+                height="104"
+                viewBox="565 224 148 104"
+                role="img"
+                aria-label="突き出し0 mmの右タイロッド"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-0mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+            </div>
+            <figcaption>突き出し0 mm：最大操舵16.1 mm（左／右）</figcaption>
+          </figure>
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="148"
+                height="104"
+                viewBox="228 224 148 104"
+                role="img"
+                aria-label="突き出し2 mmの左タイロッド"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-2mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+              <svg
+                width="148"
+                height="104"
+                viewBox="565 224 148 104"
+                role="img"
+                aria-label="突き出し2 mmの右タイロッド"
+              >
+                <image
+                  href="./ackermann-tie-rod-top-2mm.png"
+                  width="850"
+                  height="437"
+                />
+              </svg>
+            </div>
+            <figcaption>突き出し2 mm：最大操舵16.6 mm（左／右）</figcaption>
+          </figure>
+        </div>
+        <p>
+          上面図の赤紫のタイロッドを、同じ縮尺で拡大しました。2
+          mmでは、左のタイロッドが0
+          mmのときより水平に近づいています。起点の位置が変わると、ラックの動きがナックルに伝わる角度も変わります。この傾きの違いが、左右の切れ方が変わる理由を考える手がかりになります。なお、拡大図の操舵量は各設定の最大値です。
+        </p>
+
+        <h2>AckermannSimで試す</h2>
+        <p>
+          初期設定から始め、車高は左右とも12.0
+          mmに固定します。タイロッドの設定を変えたら、毎回、操舵0
+          mmで左右の「アングル」がそれぞれ＋1.00°になっていることを確認します。
+        </p>
+        <ol>
+          <li>
+            <strong>突き出し0 mm：</strong
+            >「調整」→「タイロッド」で、左右の「起点突き出し」を0
+            mmにします。操舵0
+            mmで左右の「アングル」がそれぞれ＋1°になるように、タイロッドの長さを調整します。
+          </li>
+          <li>
+            「アッカーマン（簡易）」をオンにし、「クリア」でグラフを空にします。操舵スライダーを0から＋16.1
+            mmまで動かして点を記録し、0 mmに戻します。
+          </li>
+          <li>
+            <strong>突き出し2 mm：</strong>左右の「起点突き出し」を2
+            mmにします。操舵0
+            mmで左右の「アングル」がそれぞれ＋1°になるように、タイロッドの長さを調整します。グラフを消さずにもう一度＋16.1
+            mmまで動かすと、別の色で点が重なります。
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html">AckermannSimで比較を試す</a>
+        </p>
+        <p>たとえば、</p>
+        <ul>
+          <li>
+            タイロッドの「起点高さ」を＋4 mmに（スライドラックの上穴に相当）
+          </li>
+          <li>ナックルの「ロア高さ」</li>
+        </ul>
+        <p>
+          などを調整するとバンプ時のアッカーマンが変わります（バンプ変化）。
+          ほかにも、意外な調整でアッカーマンは変化します（キャスターを変化させただけのつもりがアッカーマンに影響していた、など）。調整前後でどう変わるかをシミュレーターで見比べるのも面白いです。
+        </p>
+        <p>
+          数値は作者のセットアップをもとにした簡易モデルでの目安です。シャーシやラック、ナックルの形状が違えば、結果も変わります。
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

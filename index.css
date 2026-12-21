@@ -39,7 +39,7 @@ nav p {
 a {
   color: #146451;
 }
-nav a {
+nav h2 a {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   width: fit-content;

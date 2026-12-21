@@ -2,3 +2,5 @@ https://ryu-sukke.github.io/rwd-drift-lab/
 https://ryu-sukke.github.io/rwd-drift-lab/index_en.html
 https://ryu-sukke.github.io/rwd-drift-lab/AckermanSim/AckermanSim.html
 https://ryu-sukke.github.io/rwd-drift-lab/AArmSim/AArmSim.html
+https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod.html
+https://ryu-sukke.github.io/rwd-drift-lab/guides/ackermann-tie-rod_en.html

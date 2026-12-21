@@ -1,6 +1,9 @@
 const A_ARM_LABELS = (() => {
   const translations = {
-    pageTitle: ["AArmSim | リアAアーム", "AArmSim | Rear A-arm"],
+    pageTitle: [
+      "ラジドリのリアAアーム・サス 3Dシミュレーター | AArmSim",
+      "RC Drift Rear A-Arm Suspension Simulator | AArmSim",
+    ],
     scene: [
       "左右のリアアーム、トーリンク、ナックルの3D機構図",
       "3D rear arms, toe links, and knuckles",
