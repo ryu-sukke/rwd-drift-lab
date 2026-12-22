@@ -618,7 +618,7 @@
           <div>
             <label for="leftToeRodLength" data-label="leftToeLength">
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >38.054 mm</output
+                >38.052 mm</output
               >
             </label>
             <input
@@ -627,13 +627,13 @@
               min="34"
               max="44"
               step="any"
-              value="38.054"
+              value="38.052"
             />
           </div>
           <div>
             <label for="rightToeRodLength" data-label="rightToeLength">
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >38.054 mm</output
+                >38.052 mm</output
               >
             </label>
             <input
@@ -642,7 +642,7 @@
               min="34"
               max="44"
               step="any"
-              value="38.054"
+              value="38.052"
             />
           </div>
         </div>
@@ -1816,7 +1816,10 @@
           const restToeMountTip = hub
             .clone()
             .addScaledVector(rearDirection, side.toeEndDepth);
-          const restToeEnd = restToeMountTip
+          const restToeOffsetBase = restToeMountTip
+            .clone()
+            .addScaledVector(outside, side.toeEndOffset);
+          const restToeEnd = restToeOffsetBase
             .clone()
             .addScaledVector(axis, toeEndHeight);
           const orbitCenter = low
@@ -1830,8 +1833,7 @@
             .clone()
             .cross(radial)
             .multiplyScalar(sign);
-          const toeEndOffset = vector(sign * side.toeEndOffset, 0, 0);
-          const toPivot = toePivot.clone().sub(orbitCenter).sub(toeEndOffset);
+          const toPivot = toePivot.clone().sub(orbitCenter);
           const radialComponent = toPivot.dot(radial);
           const tangentComponent = toPivot.dot(tangent);
           const target =
@@ -1843,7 +1845,6 @@
             sign * (phase + Math.acos(MathUtils.clamp(ratio, -1, 1)));
           const rotatePoint = (point) =>
             point.clone().sub(low).applyAxisAngle(steeringAxis, angle).add(low);
-          const toeSpacerEnd = rotatePoint(restToeEnd);
           return {
             low,
             upperJoint,
@@ -1855,8 +1856,8 @@
             uprightAxis: axis.applyAxisAngle(steeringAxis, angle),
             hub: rotatePoint(hub),
             toeMountTip: rotatePoint(restToeMountTip),
-            toeSpacerEnd,
-            toeEnd: toeSpacerEnd.clone().add(toeEndOffset),
+            toeOffsetBase: rotatePoint(restToeOffsetBase),
+            toeEnd: rotatePoint(restToeEnd),
             axle: outside.applyAxisAngle(steeringAxis, angle),
             reachable,
             strokeLimited,
@@ -1899,7 +1900,7 @@
             uprightAxis,
             hub,
             toeMountTip,
-            toeSpacerEnd,
+            toeOffsetBase,
             toeEnd,
             axle,
             reachable,
@@ -1924,16 +1925,10 @@
             mountEnd,
             toeMountRadius,
           );
-          const toeOffsetBase = toeEnd
-            .clone()
-            .sub(toeSpacerEnd)
-            .add(toeMountTip);
-          side.toeEndOffsetLink.visible =
-            toeEnd.distanceToSquared(toeSpacerEnd) > 0;
+          side.toeEndOffsetLink.visible = side.toeEndOffset !== 0;
           if (side.toeEndOffsetLink.visible)
             segment(side.toeEndOffsetLink, toeMountTip, toeOffsetBase, 1.7);
-          side.toeEndSpacer.visible =
-            toeMountTip.distanceToSquared(toeSpacerEnd) > 0;
+          side.toeEndSpacer.visible = side.toeEndHeight !== 0;
           if (side.toeEndSpacer.visible)
             segment(
               side.toeEndSpacer,
