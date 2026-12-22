@@ -618,7 +618,7 @@
           <div>
             <label for="leftToeRodLength" data-label="leftToeLength">
               <output id="leftToeRodLengthValue" for="leftToeRodLength"
-                >38.052 mm</output
+                >38.048 mm</output
               >
             </label>
             <input
@@ -627,13 +627,13 @@
               min="34"
               max="44"
               step="any"
-              value="38.052"
+              value="38.048"
             />
           </div>
           <div>
             <label for="rightToeRodLength" data-label="rightToeLength">
               <output id="rightToeRodLengthValue" for="rightToeRodLength"
-                >38.052 mm</output
+                >38.048 mm</output
               >
             </label>
             <input
@@ -642,7 +642,7 @@
               min="34"
               max="44"
               step="any"
-              value="38.052"
+              value="38.048"
             />
           </div>
         </div>
@@ -2639,10 +2639,16 @@
                 rack.localToWorld(
                   side.toePivot
                     .copy(rackEndPoint(side.sign))
-                    .add(vector(0, 0, rackForkProjection)),
+                    .add(
+                      vector(
+                        0,
+                        toeHeightOffset,
+                        rackForkProjection -
+                          toeProjectionOffset -
+                          toePivotForwardOffset,
+                      ),
+                    ),
                 );
-                side.toePivot.z -= toeProjectionOffset + toePivotForwardOffset;
-                side.toePivot.y += toeHeightOffset;
                 return solveRideHeight(
                   side,
                   targetHeights[index],
