@@ -18,11 +18,11 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      RC Drift Ackermann Tuning: Tie Rod Inner Extension | RWD Drift Lab
+      RC Drift Ackermann Tuning: Moving the Inner Tie Rod Mounts | RWD Drift Lab
     </title>
     <meta
       name="description"
-      content="Compare 0 mm and 2 mm of tie rod inner extension in AckermannSim and see how the left and right front wheels turn on a rear-wheel-drive RC drift car."
+      content="See how moving the inner tie rod mounts by 2 mm changes how the front wheels steer on a rear-wheel-drive RC drift car. Compare both setups in AckermannSim."
     />
     <link
       rel="canonical"
@@ -92,58 +92,51 @@
         <a href="./ackermann-tie-rod.html" hreflang="ja">Japanese</a>
       </p>
       <article>
-        <h1>
-          RC Drift Ackermann Tuning: 0 mm vs. 2 mm Tie Rod Inner Extension
-        </h1>
+        <h1>RC Drift Ackermann Tuning: Moving the Inner Tie Rod Mounts</h1>
         <p>
-          How much can moving the rack-side tie rod mount by just 2 mm change
-          the way the front wheels turn on a rear-wheel-drive RC drift car? We
-          compared 0 mm and 2 mm of inner extension in AckermannSim, with both
-          wheels set to 1.00&deg; of toe-out at neutral steering.
+          What happens to the front wheels when you move the rack-side tie rod
+          mounts just 2 mm on a rear-wheel-drive RC drift car? In AckermannSim,
+          we set each wheel to 1.00&deg; of toe-out with the steering centered,
+          then plotted the 0 mm and 2 mm settings on the same graph.
         </p>
         <p>
           <strong
-            >With 0 mm, the wheels stay splayed apart. With 2 mm, they point
-            slightly inward around mid-travel, then splay apart again near full
-            lock, but stay closer to parallel than with 0 mm.</strong
+            >At 0 mm, the wheels stay angled apart. At 2 mm, they angle slightly
+            toward each other around mid-travel. They angle apart again as you
+            steer farther, but stay closer to parallel than at 0 mm.</strong
           >
         </p>
         <p>
-          The simulator calculates the steering motion in 3D using estimated
-          dimensions, including the rack's mounting height, position, curve
-          radius, and forward tilt. The exact angles may differ from those on
-          the car, but you can see how the two setups behave in the model.
+          Some details in the 3D model, including the rack's position and shape,
+          are estimated. The exact angles may differ on your car, but the model
+          shows what changes between the two setups.
         </p>
 
         <h2>How close do the wheels get to parallel?</h2>
         <p>
-          The horizontal axis shows steering rack travel. The vertical axis adds
-          the signed left and right angles. At 0&deg; the wheels are parallel.
+          The horizontal axis shows how far the steering rack moves. The
+          vertical axis shows the sum of the left and right wheel angles,
+          including their signs. The wheels are parallel at 0&deg;.
           <strong
-            >Above the line they point out; below it they point in.</strong
+            >Above the line they angle apart; below it they angle toward each
+            other.</strong
           >
         </p>
         <figure>
           <a
-            href="./ackermann-tie-rod-graph.png"
-            aria-label="Open the graph at full size"
+            href="./ackermann-tie-rod-steering_en.png"
+            aria-label="Open the AckermannSim screenshot at full size"
           >
             <img
-              src="./ackermann-tie-rod-graph.png"
-              width="826"
-              height="316"
-              alt="The 0 mm series stays above zero. The 2 mm series dips slightly below zero mid-travel, then rises above it near full lock."
+              src="./ackermann-tie-rod-steering_en.png"
+              width="1134"
+              height="332"
+              alt="Left: 3D view of the 2 mm setup at full lock. Right: the 0 mm curve stays above zero, while the 2 mm curve dips slightly below zero midway through the steering range."
             />
           </a>
-          <figcaption>
-            AckermannSim graph: teal is 0 mm and magenta is 2 mm. See the table
-            below for values outside the graph's &plusmn;10&deg; range.
-          </figcaption>
+          <figcaption>Magenta is 0 mm extension; green is 2 mm.</figcaption>
         </figure>
         <table>
-          <caption>
-            Sum of the left and right angles
-          </caption>
           <thead>
             <tr>
               <th scope="col">Rack travel</th>
@@ -158,29 +151,14 @@
               <td>+2.00&deg;</td>
             </tr>
             <tr>
-              <th scope="row">3 mm</th>
-              <td>+1.84&deg;</td>
-              <td>+1.70&deg;</td>
-            </tr>
-            <tr>
               <th scope="row">6 mm</th>
               <td>+1.46&deg;</td>
               <td>+0.87&deg;</td>
             </tr>
             <tr>
-              <th scope="row">9 mm</th>
-              <td>+1.29&deg;</td>
-              <td>&minus;0.09&deg;</td>
-            </tr>
-            <tr>
               <th scope="row">12 mm</th>
               <td>+2.39&deg;</td>
               <td>&minus;0.30&deg;</td>
-            </tr>
-            <tr>
-              <th scope="row">15 mm</th>
-              <td>+8.25&deg;</td>
-              <td>+2.95&deg;</td>
             </tr>
             <tr>
               <th scope="row">16.1 mm</th>
@@ -190,12 +168,12 @@
           </tbody>
         </table>
 
-        <h3>Full lock in AckermannSim: top views</h3>
+        <h3>Top views at full lock</h3>
         <p>
-          Unlike the table, these views show each setup at its own steering
-          limit: as far as the rack can travel while the tie rods still reach
-          their mounts. The arrow points toward the front of the car, and the
-          magenta bars are the tie rods.
+          The table compares the setups at matching rack positions. Here, each
+          setup is shown at its own limit: the farthest the rack can move while
+          the tie rods still reach their mounts. The arrow points forward, and
+          the magenta bars are the tie rods.
         </p>
         <div class="top-view-comparison">
           <figure>
@@ -265,9 +243,6 @@
                 />
               </svg>
             </div>
-            <figcaption>
-              0 mm extension at 16.1 mm of rack travel (left / right)
-            </figcaption>
           </figure>
           <figure>
             <div class="tie-rod-details">
@@ -298,25 +273,20 @@
                 />
               </svg>
             </div>
-            <figcaption>
-              2 mm extension at 16.6 mm of rack travel (left / right)
-            </figcaption>
           </figure>
         </div>
         <p>
-          These same-scale close-ups show the magenta tie rods from the top
-          views above. With 2 mm of extension, the left tie rod sits closer to
-          horizontal in the image. Moving the inner mount changes the angle at
-          which the tie rod moves the knuckle. That difference offers a clue to
-          why the wheels turn differently. Each setup is shown at its own
-          steering limit.
+          The close-ups show the magenta tie rods from the top views, all at the
+          same scale. Moving the inner mounts changes the angle at which the
+          rods push and pull on the knuckles. That helps explain why the wheels
+          turn differently.
         </p>
 
-        <h2>Try it in AckermannSim</h2>
+        <h2>Recreate the comparison in AckermannSim</h2>
         <p>
-          Start from the default settings and keep both ride heights at 12.0 mm.
-          After each tie rod adjustment, check that both wheel angle readouts
-          show +1.00&deg; with the Steering slider at 0 mm.
+          Start with the default settings and keep the ride height at 12.0 mm on
+          both sides. For each setup, the left and right wheel angle readouts
+          should both show +1.00&deg; when Steering is at 0 mm.
         </p>
         <ol>
           <li>
@@ -325,15 +295,14 @@
             adjust the rod lengths until both wheel angles show +1&deg;.
           </li>
           <li>
-            Turn on the approximate Ackermann graph and clear it. Move the
-            Steering slider from 0 to +16.1 mm to record the first series, then
-            return it to 0 mm.
+            Turn on Ackermann (approx.) and clear the graph. Move the Steering
+            slider to record the first set of points.
           </li>
           <li>
             <strong>2 mm extension:</strong> Set both inner extension controls
             to 2 mm. With Steering at 0 mm, adjust the rod lengths until both
-            wheel angles show +1&deg; again. Without clearing the graph, sweep
-            to +16.1 mm again to add a second series in a different color.
+            wheel angles show +1&deg; again. Move the Steering slider to add the
+            second set of points in a different color.
           </li>
         </ol>
         <p>
@@ -344,21 +313,20 @@
         <p>Other adjustments to try:</p>
         <ul>
           <li>
-            Set the tie rod inner height to +4 mm (equivalent to the upper hole
-            on the slide rack in this setup).
+            Set the tie rod's inner height to +4 mm. On this setup, that's like
+            using the upper hole on the slide rack.
           </li>
           <li>Change the lower knuckle mount height.</li>
         </ul>
         <p>
-          These adjustments can change how the left and right wheels turn as the
-          suspension compresses. Even an adjustment aimed at caster can affect
-          Ackermann. Try comparing the wheel angles before and after each change
-          in the simulator.
+          These changes can affect how the wheels steer as the suspension
+          compresses. Even a caster adjustment can change Ackermann. Try a
+          change in the simulator and compare the wheel angles before and after.
         </p>
         <p>
-          The numbers are a guide based on a simplified model of the author's
-          setup. Different chassis, racks, or knuckles may give different
-          results.
+          Treat these numbers as a guide. They come from a simplified model of
+          the author's setup, so your results may vary with the chassis, rack,
+          or knuckles you use.
         </p>
       </article>
     </main>
