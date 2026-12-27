@@ -38,8 +38,8 @@ const ACKERMANN_LABELS = (() => {
     caster: ["キャスター", "Caster"],
     leftCamber: ["左キャンバー", "Left camber"],
     rightCamber: ["右キャンバー", "Right camber"],
-    leftAngle: ["左アングル（正はトーアウト）", "Left angle (+ = toe-out)"],
-    rightAngle: ["右アングル（正はトーアウト）", "Right angle (+ = toe-out)"],
+    leftAngle: ["左アングル（正はトーイン）", "Left angle (+ = toe-in)"],
+    rightAngle: ["右アングル（正はトーイン）", "Right angle (+ = toe-in)"],
     leftCaster: [
       "左キャスター（正は上側が後方）",
       "Left caster (positive: top tilts back)",

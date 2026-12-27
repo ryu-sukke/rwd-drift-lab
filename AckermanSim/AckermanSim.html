@@ -1975,7 +1975,7 @@
             side.joints[index].scale.setScalar(2.5);
           });
           side.camberReadout.value = reachable ? formatAngle(camber) : "--";
-          side.toeReadout.value = reachable ? formatAngle(-toeAngle) : "--";
+          side.toeReadout.value = reachable ? formatAngle(toeAngle) : "--";
           side.casterReadout.value = formatAngle(
             Math.atan2(upperJoint.z - low.z, upperJoint.y - low.y),
           );
@@ -1984,7 +1984,7 @@
             upperJoint,
             hub,
             axle,
-            toe: reachable ? MathUtils.radToDeg(-toeAngle) : null,
+            toe: reachable ? MathUtils.radToDeg(toeAngle) : null,
             reachable,
             strokeLimited,
           };

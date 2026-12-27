@@ -26,8 +26,8 @@ const A_ARM_LABELS = (() => {
     caster: ["キャスター", "Caster"],
     leftCamber: ["左キャンバー", "Left camber"],
     rightCamber: ["右キャンバー", "Right camber"],
-    leftToe: ["左トー（正はトーアウト）", "Left toe (+ = toe-out)"],
-    rightToe: ["右トー（正はトーアウト）", "Right toe (+ = toe-out)"],
+    leftToe: ["左トー（正はトーイン）", "Left toe (+ = toe-in)"],
+    rightToe: ["右トー（正はトーイン）", "Right toe (+ = toe-in)"],
     leftCaster: [
       "左キャスター（正は上側が後方）",
       "Left caster (positive: top tilts back)",

@@ -1550,7 +1550,7 @@
             side.joints[index].scale.setScalar(2.5);
           });
           side.camberReadout.value = reachable ? formatAngle(camber) : "--";
-          side.toeReadout.value = reachable ? formatAngle(-toeAngle) : "--";
+          side.toeReadout.value = reachable ? formatAngle(toeAngle) : "--";
           side.casterReadout.value = formatAngle(
             Math.atan2(uprightAxis.z, uprightAxis.y),
           );
