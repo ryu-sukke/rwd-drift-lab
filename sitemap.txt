@@ -8,5 +8,7 @@ https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod.html
 https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod_en.html
 https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber.html
 https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber_en.html
+https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle.html
+https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle_en.html
 https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe.html
 https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe_en.html

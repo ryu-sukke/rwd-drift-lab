@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      RC Drift Kingpin Angle Tuning: How Does Ackermann Change? | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="See how changing the kingpin angle affects Ackermann on an RC drift car through the position of the tie rod ball relative to the kingpin axis, compared with moving the inner tie rod mounts."
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle_en.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .two-column {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .two-column figure {
+        margin: 0;
+      }
+      .two-column figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .kingpin-diagram {
+        display: block;
+        width: 100%;
+        max-width: 16rem;
+        height: auto;
+        margin-inline: auto;
+        font-size: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      @media (max-width: 480px) {
+        table {
+          font-size: 0.85rem;
+        }
+        th,
+        td {
+          padding: 0.45rem 0.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index_en.html">RWD Drift Lab</a> |
+        <a href="./kingpin-angle.html" hreflang="ja">Japanese</a>
+      </p>
+      <article>
+        <h1>RC Drift Kingpin Angle Tuning: How Does Ackermann Change?</h1>
+        <p>
+          It is often said that Ackermann depends on where the tie rod connects
+          relative to the kingpin axis (the position of the knuckle's tie rod
+          ball). The simulator models Yokomo knuckles (Y2-415CPFA), which do not
+          normally allow kingpin angle adjustment. To test the idea, we offset
+          the knuckle's upper mount 2 mm inward in AckermannSim, raising the
+          kingpin angle from about 11.8&deg; to about 15.5&deg;. Camber and
+          wheel angles (&minus;1.00&deg; per side) with the steering centered
+          match the original setup.
+        </p>
+        <p>
+          <strong
+            >Adding about 3.7&deg; of kingpin angle brought the wheels closer to
+            parallel at deep steering, but made them angle more toward each other
+            around mid-travel. Unlike moving the inner tie rod mounts, it mainly
+            reduces the inside wheel's angle at the same steering input, while
+            increasing the maximum angle of both wheels.</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;rackTravel=16.1&amp;view=top"
+            >▶ Try the original setup</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;knuckleUpperOffset=-2&amp;upperArmLength=48.5&amp;toeRodLength=38.036&amp;rackTravel=16.1&amp;view=top"
+            >▶ Try the adjusted setup</a
+          >
+          <small
+            >No install needed. Move the Steering slider to draw the graph.</small
+          >
+        </p>
+        <p>
+          <small
+            >Note: The starting settings in this guide, before any adjustment,
+            are the author's own setup, not the kit's stock settings.</small
+          >
+        </p>
+        <p>
+          Some details in the 3D model, including the rack's position and shape,
+          are estimated. Even the knuckle dimensions, measured from the actual
+          part, include reading errors. The exact angles may differ on your car,
+          but the model shows what changes between the setups.
+        </p>
+
+        <h2>What changed</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Original</th>
+              <th scope="col">Adjusted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Upper offset</th>
+              <td>0 mm</td>
+              <td>&minus;2.0 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">Upper arm length</th>
+              <td>50.5 mm</td>
+              <td>48.5 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">Kingpin angle*</th>
+              <td>About 11.8&deg;</td>
+              <td>About 15.5&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">Camber, steering centered</th>
+              <td>&minus;9.72&deg;</td>
+              <td>&minus;9.77&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Moving the upper mount inward alone barely changes the kingpin angle;
+          the wheel just stands more upright, with about &minus;6.0&deg; of
+          camber. Shortening the upper arm by 2 mm restores the camber, which
+          tilts the kingpin axis inward and increases the kingpin angle. Then
+          adjust the tie rod length so each wheel reads &minus;1.00&deg; with the
+          steering centered.
+        </p>
+        <p>
+          <small
+            >* Not shown in the simulator; calculated from the 3D model's
+            dimensions, as are the distances in the diagrams below.</small
+          >
+        </p>
+
+        <h2>The kingpin axis and the tie rod ball</h2>
+        <p>
+          These views from behind show the left wheel's kingpin axis (the line
+          through the upper and lower balls) and the ball where the tie rod
+          connects to the knuckle.
+        </p>
+        <div class="two-column">
+          <figure>
+            <svg
+              class="kingpin-diagram"
+              viewBox="0 0 210 420"
+              role="img"
+              aria-label="Original setup: the tie rod ball sits about 0.6 mm outboard of the kingpin axis."
+            >
+              <text x="0" y="14" fill="#425856">← Outboard</text>
+              <text x="210" y="14" fill="#425856" text-anchor="end">
+                Inboard →
+              </text>
+              <line
+                x1="41.8"
+                y1="413.3"
+                x2="125.4"
+                y2="11.9"
+                stroke="#1a7ba8"
+                stroke-width="2"
+                stroke-dasharray="7 4"
+              />
+              <circle cx="44.8" cy="398.8" r="6" fill="#b4541a" />
+              <circle cx="120.1" cy="37.2" r="6" fill="#1a7ba8" />
+              <line
+                x1="86.3"
+                y1="166.5"
+                x2="93.2"
+                y2="166.5"
+                stroke="#c62828"
+                stroke-width="3"
+              />
+              <circle cx="86.3" cy="166.5" r="3.5" fill="#9b3461" />
+              <text x="56" y="403" fill="#425856">Lower ball</text>
+              <text x="132" y="42" fill="#425856">Upper ball</text>
+              <text x="104" y="160" fill="#425856">Kingpin axis</text>
+              <text x="78" y="164" fill="#9b3461" text-anchor="end">
+                Tie rod
+              </text>
+              <text x="78" y="182" fill="#c62828" text-anchor="end">
+                0.6 mm out
+              </text>
+            </svg>
+            <figcaption><strong>Original</strong></figcaption>
+          </figure>
+          <figure>
+            <svg
+              class="kingpin-diagram"
+              viewBox="0 0 210 420"
+              role="img"
+              aria-label="Adjusted setup: the kingpin axis tilts inward, leaving the tie rod ball about 1.9 mm outboard of it."
+            >
+              <text x="0" y="14" fill="#425856">← Outboard</text>
+              <text x="210" y="14" fill="#425856" text-anchor="end">
+                Inboard →
+              </text>
+              <line
+                x1="40.8"
+                y1="413.1"
+                x2="150.9"
+                y2="16.4"
+                stroke="#1a7ba8"
+                stroke-width="2"
+                stroke-dasharray="7 4"
+              />
+              <circle cx="44.8" cy="398.8" r="6" fill="#b4541a" />
+              <circle cx="144" cy="41.4" r="6" fill="#1a7ba8" />
+              <line
+                x1="86.5"
+                y1="166.8"
+                x2="109.2"
+                y2="166.8"
+                stroke="#c62828"
+                stroke-width="3"
+              />
+              <circle cx="86.5" cy="166.8" r="3.5" fill="#9b3461" />
+              <text x="56" y="403" fill="#425856">Lower ball</text>
+              <text x="154" y="46" fill="#425856">Upper</text>
+              <text x="154" y="62" fill="#425856">ball</text>
+              <text x="118" y="160" fill="#425856">Kingpin axis</text>
+              <text x="78" y="164" fill="#9b3461" text-anchor="end">
+                Tie rod
+              </text>
+              <text x="78" y="182" fill="#c62828" text-anchor="end">
+                1.9 mm out
+              </text>
+            </svg>
+            <figcaption><strong>Adjusted</strong></figcaption>
+          </figure>
+        </div>
+        <p>
+          The ball barely moves, but because the kingpin axis tilts inward, the
+          ball ends up farther outboard relative to the axis.
+        </p>
+
+        <h2>How it differs from moving the inner tie rod mounts</h2>
+        <p>
+          In the
+          <a href="./ackermann-tie-rod_en.html"
+            >inner tie rod mount comparison</a
+          >, changing the mount extension from 0 mm to 2 mm brought the wheels
+          closer to parallel. Here we add the kingpin angle change to that
+          comparison. The vertical axis is the sum of the left and right wheel
+          angles. The wheels are parallel at 0&deg;;
+          <strong
+            >above the line they angle toward each other, and below it they angle
+            apart.</strong
+          >
+        </p>
+        <figure>
+          <a
+            href="./kingpin-angle-graph_en.png"
+            aria-label="Open the Ackermann graph at full size"
+          >
+            <img
+              src="./kingpin-angle-graph_en.png"
+              width="1134"
+              height="332"
+              alt="Left: 3D view of the adjusted setup steered 16.1 mm. Right: the kingpin-adjusted curve runs above the original, with the wheels angling more toward each other around mid-travel."
+            />
+          </a>
+          <figcaption>
+            Teal is the original setup (2 mm extension), magenta is the kingpin
+            angle adjustment, and light green is 0 mm extension. The graph shows
+            &plusmn;10&deg;.
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;rackTravel=16.1&amp;view=top"
+              >Try the original setup →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;knuckleUpperOffset=-2&amp;upperArmLength=48.5&amp;toeRodLength=38.036&amp;rackTravel=16.1&amp;view=top"
+              >Try the adjusted setup →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;rackTravel=16.1&amp;view=top"
+              >Try the 0 mm setup →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rack travel</th>
+              <th scope="col">0 mm extension</th>
+              <th scope="col">2 mm extension<br />(original)</th>
+              <th scope="col">Kingpin angle<br />adjusted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>&minus;2.00&deg;</td>
+              <td>&minus;2.00&deg;</td>
+              <td>&minus;2.00&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>&minus;1.35&deg;</td>
+              <td>&minus;0.72&deg;</td>
+              <td>+0.05&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>&minus;2.02&deg;</td>
+              <td>+0.75&deg;</td>
+              <td>+3.89&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">16.1 mm</th>
+              <td>&minus;16.62&deg;</td>
+              <td>&minus;9.26&deg;</td>
+              <td>+1.61&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Inside and outside wheels</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Comparison</th>
+              <th scope="col">Mount extension<br />0→2 mm</th>
+              <th scope="col">Kingpin angle<br />+3.7&deg;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Inside wheel angle (16.1 mm)</th>
+              <td>76.5&deg;→74.8&deg;</td>
+              <td>74.8&deg;→66.2&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">Outside wheel angle (16.1 mm)</th>
+              <td>59.9&deg;→65.6&deg;</td>
+              <td>65.6&deg;→67.8&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">Maximum rack travel</th>
+              <td>16.1→16.3 mm</td>
+              <td>16.3→17.7 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">Outside wheel camber (16.1 mm)</th>
+              <td>&minus;12.5&deg;→&minus;12.0&deg;</td>
+              <td>&minus;12.0&deg;→&minus;9.6&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>
+            <strong>Inner mount extension:</strong> mainly increases the outside
+            wheel's angle, bringing the wheels closer to parallel.
+          </li>
+          <li>
+            <strong>Kingpin angle:</strong> at the same steering input, mainly
+            reduces the inside wheel's angle to bring the wheels closer to
+            parallel.
+          </li>
+          <li>Changing the kingpin angle also changes camber while steering.</li>
+        </ul>
+
+        <h3>At maximum steering (top view)</h3>
+        <p>
+          These views show each setup steered as far as the tie rods can reach.
+          The adjusted setup has a wider steering range, with more maximum angle
+          on both wheels.
+        </p>
+        <div class="two-column">
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-2mm.png"
+              aria-label="Open the original setup top view at full size"
+            >
+              <img
+                src="./ackermann-tie-rod-top-2mm.png"
+                width="850"
+                height="437"
+                alt="Top view of the original setup at maximum steering. The left wheel is turned farther than the right."
+              />
+            </a>
+            <figcaption>
+              <strong>Original: 16.3 mm maximum</strong><br />Left
+              &minus;78.89&deg; / right +66.40&deg; (12.49&deg; difference)
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./kingpin-angle-top.png"
+              aria-label="Open the adjusted setup top view at full size"
+            >
+              <img
+                src="./kingpin-angle-top.png"
+                width="850"
+                height="437"
+                alt="Top view of the adjusted setup at maximum steering. Both wheels are turned farther than in the original."
+              />
+            </a>
+            <figcaption>
+              <strong>Adjusted: 17.7 mm maximum</strong><br />Left
+              &minus;83.26&deg; / right +74.26&deg; (9.00&deg; difference)
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          The simulator does not check for tire or arm interference, so your
+          car's usable steering angle may differ.
+        </p>
+
+        <h2>Reproduce the comparison in the simulator</h2>
+        <p>
+          Start from the default settings and keep both ride heights at 12.0 mm.
+          After each change, make sure each wheel reads &minus;1.00&deg; with the
+          steering centered.
+        </p>
+        <ol>
+          <li>
+            <strong>Original:</strong> turn on &ldquo;Ackermann (approx.)&rdquo;,
+            press &ldquo;Clear&rdquo;, and move the Steering slider to record
+            points.
+          </li>
+          <li>
+            <strong>Adjusted:</strong> under &ldquo;Adjustments&rdquo; &rarr;
+            &ldquo;Knuckles&rdquo;, set both upper offsets to &minus;2.0 mm, and
+            under &ldquo;Arms&rdquo;, set both upper arm lengths to 48.5 mm.
+            Adjust both tie rod lengths under &ldquo;Tie rod&rdquo; to
+            &minus;1.00&deg;, then steer.
+          </li>
+          <li>
+            <strong>0 mm extension:</strong> return the upper offsets and arm
+            lengths to their defaults (0 mm and 50.5 mm), set both inner
+            extensions to 0 mm, adjust the tie rod lengths again, and record.
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html?view=top"
+            >Try the comparison in AckermannSim</a
+          >
+        </p>
+        <p>
+          These values come from a simplified model based on the author's setup.
+          Other chassis, rack, and knuckle shapes will give different results.
+        </p>
+      </article>
+      <section>
+        <h2>Related tuning guides</h2>
+        <ul>
+          <li>
+            <a href="./ackermann-tie-rod_en.html"
+              >RC Drift Ackermann Tuning: Moving the Inner Tie Rod Mounts</a
+            >
+          </li>
+          <li>
+            <a href="./caster-camber_en.html"
+              >RC Drift Caster Tuning: How It Changes Camber at Full Lock</a
+            >
+          </li>
+          <li>
+            <a href="./bump-change-tie-rod_en.html"
+              >RC Drift Bump Steer Tuning: Adjusting the Tie Rod Angle</a
+            >
+          </li>
+          <li>
+            <a href="./rear-toe_en.html"
+              >RC Drift Rear Toe Tuning: How Much Toe-in Does Squat Add?</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

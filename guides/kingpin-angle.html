@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      ラジドリのキングピンアングル調整：アッカーマンはどう変わるか | RWD Drift
+      Lab
+    </title>
+    <meta
+      name="description"
+      content="ラジドリのキングピンアングルの調整例。キングピン軸とタイロッドのボール位置の関係から、アッカーマンがどう変わるかをシミュレーターで調べ、起点突き出しの調整と比べます。"
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/kingpin-angle_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .two-column {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .two-column figure {
+        margin: 0;
+      }
+      .two-column figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .kingpin-diagram {
+        display: block;
+        width: 100%;
+        max-width: 16rem;
+        height: auto;
+        margin-inline: auto;
+        font-size: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      @media (max-width: 480px) {
+        table {
+          font-size: 0.85rem;
+        }
+        th,
+        td {
+          padding: 0.45rem 0.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index.html">RWD Drift Lab</a> |
+        <a href="./kingpin-angle_en.html" lang="en" hreflang="en">English</a>
+      </p>
+      <article>
+        <h1>ラジドリのキングピンアングル調整：アッカーマンはどう変わるか</h1>
+        <p>
+          キングピン軸に対するタイロッドの接続位置（キングピンボール位置）によってアッカーマンが変わると言われています。
+          シミュレートしている「ヨコモ ナックル
+          (Y2-415CPFA)」では、本来キングピンアングルは調整できませんが、シミュレーター上でナックルのアッパー側の取付位置を内側に2
+          mmオフセットさせ、キングピンアングルを約11.8°から約15.5°に増やして確かめました。直進時のキャンバーとアングル（左右−1.00°）は、調整前とそろえています。
+        </p>
+        <p>
+          <strong
+            >キングピンアングルを約3.7°増やすと、深く切ったときはパラレルに近づき、操舵の中ほどでは閉じ気味が強くなりました。起点突き出しの調整と比べると、同じ操舵量では主に内輪の切れ角が減り、最大切れ角は増えるという違いがあります。</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;rackTravel=16.1&amp;view=top"
+            >▶ 調整前を動かしてみる</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;knuckleUpperOffset=-2&amp;upperArmLength=48.5&amp;toeRodLength=38.036&amp;rackTravel=16.1&amp;view=top"
+            >▶ 調整後を動かしてみる</a
+          >
+          <small
+            >インストール不要。操舵スライダーを動かすとグラフが描けます。</small
+          >
+        </p>
+        <p>
+          <small
+            >※
+            このガイドの調整前（初期設定）の値は、キットの初期値ではなく、筆者のセットアップの初期値です。</small
+          >
+        </p>
+        <p>
+          一部の寸法には推測値（※1）を使い、ステアリングの動きを3Dで計算しています。実車と同じ角度になるとは限りませんが、調整で切れ方がどう変わるかを確認できます。
+        </p>
+        <div>
+          <small
+            >※1
+            ラックの高さ・位置・湾曲半径、前傾角度などは推測値です。実測したナックル寸法にも、読み取り誤差があります。</small
+          >
+        </div>
+
+        <h2>調整内容</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">項目</th>
+              <th scope="col">調整前</th>
+              <th scope="col">調整後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">アッパーオフセット</th>
+              <td>0 mm</td>
+              <td>−2.0 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">アッパーアームの長さ</th>
+              <td>50.5 mm</td>
+              <td>48.5 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">キングピンアングル（※2）</th>
+              <td>約11.8°</td>
+              <td>約15.5°</td>
+            </tr>
+            <tr>
+              <th scope="row">直進時のキャンバー</th>
+              <td>−9.72°</td>
+              <td>−9.77°</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          アッパーオフセットを内側に移しただけでは、キングピンアングルはほとんど変わらず、タイヤが起きてキャンバーが約−6.0°になります。そこでアッパーアームを2
+          mm短くしてキャンバーを戻すと、キングピン軸が内側に傾き、キングピンアングルが増えます。タイロッドの長さは、操舵0
+          mmで左右の「アングル」がそれぞれ−1.00°になるように合わせ直します。
+        </p>
+        <div>
+          <small
+            >※2
+            シミュレーターの画面には表示されないため、3Dモデルの寸法から計算した値です。次の図の距離も同じです。</small
+          >
+        </div>
+
+        <h2>キングピン軸とボールの位置関係</h2>
+        <p>
+          左タイヤのキングピン軸（上下のボールを結ぶ線）と、タイロッドがナックルにつながるボールを、車体の後ろから見た図です。
+        </p>
+        <div class="two-column">
+          <figure>
+            <svg
+              class="kingpin-diagram"
+              viewBox="0 0 210 420"
+              role="img"
+              aria-label="調整前。タイロッドのボールはキングピン軸の約0.6 mm外側にある。"
+            >
+              <text x="0" y="14" fill="#425856">← 外側</text>
+              <text x="210" y="14" fill="#425856" text-anchor="end">
+                内側 →
+              </text>
+              <line
+                x1="41.8"
+                y1="413.3"
+                x2="125.4"
+                y2="11.9"
+                stroke="#1a7ba8"
+                stroke-width="2"
+                stroke-dasharray="7 4"
+              />
+              <circle cx="44.8" cy="398.8" r="6" fill="#b4541a" />
+              <circle cx="120.1" cy="37.2" r="6" fill="#1a7ba8" />
+              <line
+                x1="86.3"
+                y1="166.5"
+                x2="93.2"
+                y2="166.5"
+                stroke="#c62828"
+                stroke-width="3"
+              />
+              <circle cx="86.3" cy="166.5" r="3.5" fill="#9b3461" />
+              <text x="56" y="403" fill="#425856">下のボール</text>
+              <text x="132" y="42" fill="#425856">上のボール</text>
+              <text x="104" y="160" fill="#425856">キングピン軸</text>
+              <text x="78" y="164" fill="#9b3461" text-anchor="end">
+                タイロッド
+              </text>
+              <text x="78" y="182" fill="#c62828" text-anchor="end">
+                外側0.6 mm
+              </text>
+            </svg>
+            <figcaption><strong>調整前</strong></figcaption>
+          </figure>
+          <figure>
+            <svg
+              class="kingpin-diagram"
+              viewBox="0 0 210 420"
+              role="img"
+              aria-label="調整後。キングピン軸が内側に傾き、タイロッドのボールは軸の約1.9 mm外側になる。"
+            >
+              <text x="0" y="14" fill="#425856">← 外側</text>
+              <text x="210" y="14" fill="#425856" text-anchor="end">
+                内側 →
+              </text>
+              <line
+                x1="40.8"
+                y1="413.1"
+                x2="150.9"
+                y2="16.4"
+                stroke="#1a7ba8"
+                stroke-width="2"
+                stroke-dasharray="7 4"
+              />
+              <circle cx="44.8" cy="398.8" r="6" fill="#b4541a" />
+              <circle cx="144" cy="41.4" r="6" fill="#1a7ba8" />
+              <line
+                x1="86.5"
+                y1="166.8"
+                x2="109.2"
+                y2="166.8"
+                stroke="#c62828"
+                stroke-width="3"
+              />
+              <circle cx="86.5" cy="166.8" r="3.5" fill="#9b3461" />
+              <text x="56" y="403" fill="#425856">下のボール</text>
+              <text x="154" y="46" fill="#425856">上の</text>
+              <text x="154" y="62" fill="#425856">ボール</text>
+              <text x="118" y="160" fill="#425856">キングピン軸</text>
+              <text x="78" y="164" fill="#9b3461" text-anchor="end">
+                タイロッド
+              </text>
+              <text x="78" y="182" fill="#c62828" text-anchor="end">
+                外側1.9 mm
+              </text>
+            </svg>
+            <figcaption><strong>調整後</strong></figcaption>
+          </figure>
+        </div>
+        <p>
+          ボールの位置はほぼ同じですが、キングピン軸が内側に傾くことで、相対的にボールが軸の外側へ移動した形になります。
+        </p>
+
+        <h2>起点突き出しの調整との傾向の違い</h2>
+        <p>
+          <a href="./ackermann-tie-rod.html">タイロッド起点の突き出し比較</a
+          >では、起点突き出しを0 mmから2
+          mmにすると、切れ方がパラレルに近づきました。その結果に、今回のキングピンアングル調整を重ねて比べます。縦軸の「トー差分」は左右のアングルを足した値で、0°がパラレル、<strong
+            >上なら閉じ気味、下なら開き気味</strong
+          >です。
+        </p>
+        <figure>
+          <a
+            href="./kingpin-angle-graph.png"
+            aria-label="アッカーマンのグラフを原寸で開く"
+          >
+            <img
+              src="./kingpin-angle-graph.png"
+              width="1134"
+              height="332"
+              alt="左は調整後を16.1 mm切った状態の3D描画。右のグラフでは、キングピンアングル調整後の線が調整前より上にあり、操舵の中ほどで閉じ気味が強くなっている。"
+            />
+          </a>
+          <figcaption>
+            青緑が調整前（起点突き出し2
+            mm）、赤紫がキングピンアングル調整後、黄緑が起点突き出し0
+            mmです。グラフは±10°の範囲を表示しています。
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;rackTravel=16.1&amp;view=top"
+              >調整前を動かしてみる →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;knuckleUpperOffset=-2&amp;upperArmLength=48.5&amp;toeRodLength=38.036&amp;rackTravel=16.1&amp;view=top"
+              >調整後を動かしてみる →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;rackTravel=16.1&amp;view=top"
+              >突き出し0 mmを動かしてみる →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">操舵量</th>
+              <th scope="col">突き出し0 mm</th>
+              <th scope="col">突き出し2 mm<br />（調整前）</th>
+              <th scope="col">キングピン<br />アングル調整後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>−2.00°</td>
+              <td>−2.00°</td>
+              <td>−2.00°</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>−1.35°</td>
+              <td>−0.72°</td>
+              <td>＋0.05°</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>−2.02°</td>
+              <td>＋0.75°</td>
+              <td>＋3.89°</td>
+            </tr>
+            <tr>
+              <th scope="row">16.1 mm</th>
+              <td>−16.62°</td>
+              <td>−9.26°</td>
+              <td>＋1.61°</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>内輪と外輪の変わり方</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">比較項目</th>
+              <th scope="col">起点突き出し<br />0→2 mm</th>
+              <th scope="col">キングピンアングル<br />＋3.7°</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">内輪の切れ角（16.1 mm）</th>
+              <td>76.5°→74.8°</td>
+              <td>74.8°→66.2°</td>
+            </tr>
+            <tr>
+              <th scope="row">外輪の切れ角（16.1 mm）</th>
+              <td>59.9°→65.6°</td>
+              <td>65.6°→67.8°</td>
+            </tr>
+            <tr>
+              <th scope="row">最大操舵量</th>
+              <td>16.1→16.3 mm</td>
+              <td>16.3→17.7 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">外輪のキャンバー（16.1 mm）</th>
+              <td>−12.5°→−12.0°</td>
+              <td>−12.0°→−9.6°</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>
+            <strong>起点突き出し：</strong
+            >主に外輪の切れ角が増えて、パラレルに近づきます。
+          </li>
+          <li>
+            <strong>キングピンアングル：</strong
+            >同じ操舵量では、主に内輪の切れ角が減ってパラレルに近づきます。
+          </li>
+          <li>
+            キングピンアングルを変えると、切ったときのキャンバーも変わります。
+          </li>
+        </ul>
+
+        <h3>最大まで切ったとき（真上から）</h3>
+        <p>
+          上面図は、タイロッドが取付点に届く範囲いっぱいまで切った状態です。調整後は切れる範囲が広がり、内輪・外輪とも最大切れ角が増えました。
+        </p>
+        <div class="two-column">
+          <figure>
+            <a
+              href="./ackermann-tie-rod-top-2mm.png"
+              aria-label="調整前の上面画像を原寸で開く"
+            >
+              <img
+                src="./ackermann-tie-rod-top-2mm.png"
+                width="850"
+                height="437"
+                alt="調整前を最大まで操舵した上面図。左のタイヤが右より大きく切れている。"
+              />
+            </a>
+            <figcaption>
+              <strong>調整前：最大操舵16.3 mm</strong><br />左 −78.89° ／ 右
+              ＋66.40°（切れ角の差 12.49°）
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./kingpin-angle-top.png"
+              aria-label="調整後の上面画像を原寸で開く"
+            >
+              <img
+                src="./kingpin-angle-top.png"
+                width="850"
+                height="437"
+                alt="調整後を最大まで操舵した上面図。調整前より左右とも大きく切れている。"
+              />
+            </a>
+            <figcaption>
+              <strong>調整後：最大操舵17.7 mm</strong><br />左 −83.26° ／ 右
+              ＋74.26°（切れ角の差 9.00°）
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          シミュレーターはタイヤやアームの干渉を判定しないため、実車で切れる量とは異なる場合があります。
+        </p>
+
+        <h2>同じ比較をシミュレーターで再現する</h2>
+        <p>
+          初期設定から始め、車高は左右とも12.0
+          mmのまま比べます。設定を変えたら、毎回、操舵0
+          mmで左右の「アングル」がそれぞれ−1.00°になっていることを確認します。
+        </p>
+        <ol>
+          <li>
+            <strong>調整前：</strong
+            >「アッカーマン（簡易）」をオンにし、「クリア」でグラフを空にします。操舵スライダーを動かして点を記録します。
+          </li>
+          <li>
+            <strong>調整後：</strong
+            >「調整」→「ナックル」で左右の「アッパーオフセット」を−2.0
+            mm、「アーム」で左右の「アッパー長さ」を48.5
+            mmにします。「タイロッド」で左右の長さを調整して、左右の「アングル」を−1.00°に合わせてから、操舵スライダーを動かします。
+          </li>
+          <li>
+            <strong>突き出し0 mm：</strong
+            >「アッパーオフセット」と「アッパー長さ」を初期値（0 mm、50.5
+            mm）に戻し、「起点突き出し」を0
+            mmにして、同じようにタイロッドの長さを合わせて記録します。
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html?view=top"
+            >AckermannSim（シミュレーター）で比較を試す</a
+          >
+        </p>
+        <p>
+          数値は作者のセットアップをもとにした簡易モデルでの目安です。シャーシやラック、ナックルの形状が違えば、結果も変わります。
+        </p>
+      </article>
+      <section>
+        <h2>関連する調整例</h2>
+        <ul>
+          <li>
+            <a href="./ackermann-tie-rod.html"
+              >ラジドリのアッカーマン調整：タイロッド起点の突き出し比較</a
+            >
+          </li>
+          <li>
+            <a href="./caster-camber.html"
+              >ラジドリのキャスター調整：切ったときのキャンバーはどう変わる？</a
+            >
+          </li>
+          <li>
+            <a href="./bump-change-tie-rod.html"
+              >ラジドリのバンプステアの解消：タイロッドアングルの調整</a
+            >
+          </li>
+          <li>
+            <a href="./rear-toe.html"
+              >ラジドリのリアのトー調整：沈むとトーインはどれだけ増える？</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

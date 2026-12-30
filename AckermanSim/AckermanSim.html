@@ -995,6 +995,48 @@
         </div>
         <div class="adjustment-control">
           <div>
+            <label
+              for="leftKnuckleUpperOffset"
+              data-label="leftKnuckleUpperOffset"
+            >
+              <output
+                id="leftKnuckleUpperOffsetValue"
+                for="leftKnuckleUpperOffset"
+                >0.0 mm</output
+              >
+            </label>
+            <input
+              id="leftKnuckleUpperOffset"
+              type="range"
+              min="-4"
+              max="4"
+              step="0.1"
+              value="0"
+            />
+          </div>
+          <div>
+            <label
+              for="rightKnuckleUpperOffset"
+              data-label="rightKnuckleUpperOffset"
+            >
+              <output
+                id="rightKnuckleUpperOffsetValue"
+                for="rightKnuckleUpperOffset"
+                >0.0 mm</output
+              >
+            </label>
+            <input
+              id="rightKnuckleUpperOffset"
+              type="range"
+              min="-4"
+              max="4"
+              step="0.1"
+              value="0"
+            />
+          </div>
+        </div>
+        <div class="adjustment-control">
+          <div>
             <label for="leftKnuckleLowerHeight" data-label="leftLowerHeight">
               <output
                 id="leftKnuckleLowerHeightValue"
@@ -1024,6 +1066,48 @@
               type="range"
               min="-5"
               max="5"
+              step="0.1"
+              value="0"
+            />
+          </div>
+        </div>
+        <div class="adjustment-control">
+          <div>
+            <label
+              for="leftKnuckleLowerOffset"
+              data-label="leftKnuckleLowerOffset"
+            >
+              <output
+                id="leftKnuckleLowerOffsetValue"
+                for="leftKnuckleLowerOffset"
+                >0.0 mm</output
+              >
+            </label>
+            <input
+              id="leftKnuckleLowerOffset"
+              type="range"
+              min="-4"
+              max="4"
+              step="0.1"
+              value="0"
+            />
+          </div>
+          <div>
+            <label
+              for="rightKnuckleLowerOffset"
+              data-label="rightKnuckleLowerOffset"
+            >
+              <output
+                id="rightKnuckleLowerOffsetValue"
+                for="rightKnuckleLowerOffset"
+                >0.0 mm</output
+              >
+            </label>
+            <input
+              id="rightKnuckleLowerOffset"
+              type="range"
+              min="-4"
+              max="4"
               step="0.1"
               value="0"
             />
@@ -1105,7 +1189,7 @@
           <div>
             <label for="leftToeEndOffset" data-label="leftKnuckleToeOffset">
               <output id="leftToeEndOffsetValue" for="leftToeEndOffset"
-                >0.2 mm</output
+                >0.0 mm</output
               >
             </label>
             <input
@@ -1114,13 +1198,13 @@
               min="-4"
               max="4"
               step="0.1"
-              value="0.2"
+              value="0"
             />
           </div>
           <div>
             <label for="rightToeEndOffset" data-label="rightKnuckleToeOffset">
               <output id="rightToeEndOffsetValue" for="rightToeEndOffset"
-                >0.2 mm</output
+                >0.0 mm</output
               >
             </label>
             <input
@@ -1129,7 +1213,7 @@
               min="-4"
               max="4"
               step="0.1"
-              value="0.2"
+              value="0"
             />
           </div>
         </div>
@@ -1247,6 +1331,8 @@
         const up = vector(0, 1, 0);
         const rear = vector(0, 0, 1);
         const toeEndBaseDepth = 18;
+        // Geometry position shown as 0 mm toe offset.
+        const toeEndBaseOffset = 0.2;
         const toeEndBaseHeight = 6;
         const toePivotForwardOffset = 1;
         const upperJointBaseHeight = 14;
@@ -1528,6 +1614,13 @@
               readout: document.getElementById(controlId + "Value"),
             };
           });
+          const knuckleOffsets = ["Lower", "Upper"].map((end) => {
+            const controlId = id + "Knuckle" + end + "Offset";
+            return {
+              input: document.getElementById(controlId),
+              readout: document.getElementById(controlId + "Value"),
+            };
+          });
           const lowerArmLength = document.getElementById(id + "LowerArmLength");
           const lowerArmLengthValue = document.getElementById(
             id + "LowerArmLengthValue",
@@ -1590,6 +1683,8 @@
             uprightLength,
             lowerKnuckleHeight: 0,
             upperKnuckleHeight: 0,
+            lowerKnuckleOffset: 0,
+            upperKnuckleOffset: 0,
           };
           const toeLength = Number(toeRodLength.defaultValue);
           const toePivot = vector(0, 0, 0);
@@ -1610,6 +1705,8 @@
           const lowerMount = mesh(lineGeometry, "hub");
           const upperMountTip = mesh(lineGeometry, "hub");
           const lowerMountTip = mesh(lineGeometry, "hub");
+          const upperOffsetLink = mesh(lineGeometry, "hub");
+          const lowerOffsetLink = mesh(lineGeometry, "hub");
           const knuckle = new THREE.Group();
           const toeMount = new THREE.Mesh(lineGeometry, materials.hub);
           const toeEndOffsetLink = mesh(lineGeometry, "hub");
@@ -1632,6 +1729,9 @@
             upperMountControls,
             upperMountBase,
             knuckleHeights,
+            knuckleOffsets,
+            upperOffsetLink,
+            lowerOffsetLink,
             toePivot,
             rackBallPin,
             toeLength,
@@ -1686,6 +1786,8 @@
             uprightLength,
             lowerKnuckleHeight,
             upperKnuckleHeight,
+            lowerKnuckleOffset,
+            upperKnuckleOffset,
           } = side;
           const hinge = rearLow.clone().sub(frontLow);
           const hingeCenter = frontLow
@@ -1702,10 +1804,11 @@
             upperKnuckleHeight +
             uprightLength / 2 +
             lowerKnuckleHeight;
-          const lateralSpacing = Math.hypot(
-            jointSpacing,
-            upperJointInwardOffset,
-          );
+          // Offsets move a ball joint outward on the rigid knuckle (+ = outward),
+          // which changes how far the upper joint sits inboard of the lower one.
+          const upperInset =
+            upperJointInwardOffset + lowerKnuckleOffset - upperKnuckleOffset;
+          const lateralSpacing = Math.hypot(jointSpacing, upperInset);
           const ballSpacing = Math.hypot(lateralSpacing, upperJointRearOffset);
           function jointGeometryAt(stroke) {
             const rise = (lowerRest.y + stroke - hingeCenter.y) / vertical.y;
@@ -1781,17 +1884,15 @@
           const axis = lateralAxis
             .clone()
             .multiplyScalar(jointSpacing / lateralSpacing)
-            .addScaledVector(
-              lateralOutside,
-              upperJointInwardOffset / lateralSpacing,
-            );
+            .addScaledVector(lateralOutside, upperInset / lateralSpacing);
           const outside = axis
             .clone()
             .cross(rearDirection)
             .multiplyScalar(sign);
           const hub = low
             .clone()
-            .addScaledVector(axis, uprightLength / 2 + lowerKnuckleHeight);
+            .addScaledVector(axis, uprightLength / 2 + lowerKnuckleHeight)
+            .addScaledVector(outside, -lowerKnuckleOffset);
           return {
             low,
             upperJoint,
@@ -1946,6 +2047,13 @@
           segment(side.toe, side.toePivot, toeEnd, 1.5);
           side.toe.visible = reachable;
           const [lowerHeight, upperHeight] = side.knuckleHeights;
+          // The stems end at the unoffset positions; links reach the joints.
+          const upperStemEnd = upperJoint
+            .clone()
+            .addScaledVector(axle, -side.upperKnuckleOffset);
+          const lowerStemEnd = low
+            .clone()
+            .addScaledVector(axle, -side.lowerKnuckleOffset);
           drawKnuckleMount(
             side.upperMount,
             side.upperMountTip,
@@ -1953,16 +2061,22 @@
               .clone()
               .addScaledVector(uprightAxis, barrelBoreRadius)
               .add(upperJointOffset),
-            upperJoint,
+            upperStemEnd,
             side.upperKnuckleHeight - Number(upperHeight.input.defaultValue),
           );
           drawKnuckleMount(
             side.lowerMount,
             side.lowerMountTip,
             hub.clone().addScaledVector(uprightAxis, -barrelBoreRadius),
-            low,
+            lowerStemEnd,
             side.lowerKnuckleHeight - Number(lowerHeight.input.defaultValue),
           );
+          side.upperOffsetLink.visible = side.upperKnuckleOffset !== 0;
+          if (side.upperOffsetLink.visible)
+            segment(side.upperOffsetLink, upperStemEnd, upperJoint, 1.7);
+          side.lowerOffsetLink.visible = side.lowerKnuckleOffset !== 0;
+          if (side.lowerOffsetLink.visible)
+            segment(side.lowerOffsetLink, lowerStemEnd, low, 1.7);
           [
             frontLow,
             rearLow,
@@ -2586,6 +2700,12 @@
                 readout.value = `${offset.toFixed(1)} mm`;
                 return offset;
               });
+            [side.lowerKnuckleOffset, side.upperKnuckleOffset] =
+              side.knuckleOffsets.map(({ input, readout }) => {
+                const offset = Number(input.value);
+                readout.value = `${offset.toFixed(1)} mm`;
+                return offset;
+              });
             side.toeLength = Number(side.toeRodLength.value);
             side.toeRodLengthValue.value = `${side.toeLength.toFixed(3)} mm`;
             side.lowerLength = Number(side.lowerArmLength.value);
@@ -2606,8 +2726,9 @@
             const toeEndProjection = Number(side.toeEndProjectionInput.value);
             side.toeEndProjectionValue.value = `${toeEndProjection.toFixed(1)} mm`;
             side.toeEndDepth = toeEndBaseDepth + toeEndProjection;
-            side.toeEndOffset = Number(side.toeEndOffsetInput.value);
-            side.toeEndOffsetValue.value = `${side.toeEndOffset.toFixed(1)} mm`;
+            const toeEndOffset = Number(side.toeEndOffsetInput.value);
+            side.toeEndOffsetValue.value = `${toeEndOffset.toFixed(1)} mm`;
+            side.toeEndOffset = toeEndBaseOffset + toeEndOffset;
             const [upperWidth, upperHeightOffset] = side.upperMountControls.map(
               ({ input, readout }) => {
                 const value = Number(input.value);
@@ -2928,9 +3049,15 @@
 
         function loadSliders() {
           try {
-            applySliderValues(
-              JSON.parse(localStorage.getItem(sliderStorageKey)),
-            );
+            const saved = JSON.parse(localStorage.getItem(sliderStorageKey));
+            // Settings saved before 0 mm meant the base toe offset stored the
+            // absolute position.
+            if (saved && saved.toeOffsetBase === undefined)
+              for (const id of ["leftToeEndOffset", "rightToeEndOffset"])
+                if (Number.isFinite(saved[id]))
+                  saved[id] =
+                    Math.round((saved[id] - toeEndBaseOffset) * 10) / 10;
+            applySliderValues(saved);
           } catch {
             // Use the HTML defaults if storage is unavailable or unreadable.
           }
@@ -2967,6 +3094,7 @@
             const values = Object.fromEntries(
               sliders.map((input) => [input.id, Number(input.value)]),
             );
+            values.toeOffsetBase = toeEndBaseOffset;
             localStorage.setItem(sliderStorageKey, JSON.stringify(values));
             if (showStatus)
               sliderSaveStatus.textContent = ACKERMANN_LABELS.saved;
@@ -3090,6 +3218,9 @@
             input.addEventListener("input", render),
           );
           side.knuckleHeights.forEach(({ input }) =>
+            input.addEventListener("input", render),
+          );
+          side.knuckleOffsets.forEach(({ input }) =>
             input.addEventListener("input", render),
           );
           side.lowerArmLength.addEventListener("input", render);
