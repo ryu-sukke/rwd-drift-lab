@@ -1447,7 +1447,6 @@
 
         function drawSide(side, pose, pivots, mounts) {
           if (!pose) {
-            side.camberReadout.value = "--";
             side.toeReadout.value = "--";
             side.casterReadout.value = "--";
             return null;
@@ -1463,10 +1462,10 @@
             reachable,
             strokeLimited,
           } = pose;
-          const camber = Math.atan2(-axle.y, Math.hypot(axle.x, axle.z));
           const toeAngle = Math.atan2(-axle.z, side.sign * axle.x);
           let displayAxle = axle;
           if (emphasis.checked) {
+            const camber = Math.atan2(-axle.y, Math.hypot(axle.x, axle.z));
             const displayCamber = 3 * camber;
             const displayToe = 3 * toeAngle;
             const horizontal = Math.cos(displayCamber);
@@ -1549,7 +1548,6 @@
             side.joints[index].position.copy(position);
             side.joints[index].scale.setScalar(2.5);
           });
-          side.camberReadout.value = reachable ? formatAngle(camber) : "--";
           side.toeReadout.value = reachable ? formatAngle(toeAngle) : "--";
           side.casterReadout.value = formatAngle(
             Math.atan2(uprightAxis.z, uprightAxis.y),
@@ -2010,6 +2008,7 @@
           });
           vehicle.visible = poses.every(Boolean);
           if (!vehicle.visible) {
+            sides.forEach((side) => (side.camberReadout.value = "--"));
             bodyWidthDisplay.hidden = true;
             drawRollCenter([], null, false);
             poseWarning.textContent = A_ARM_LABELS.cannotAssemble;
@@ -2019,8 +2018,15 @@
             return;
           }
           const roadNormal = tireRoadNormal(poses);
-          poses.forEach((pose) => {
+          poses.forEach((pose, index) => {
             pose.contact = tireContact(pose, roadNormal);
+            const camber = Math.atan2(
+              -pose.axle.dot(roadNormal),
+              pose.axle.clone().cross(roadNormal).length(),
+            );
+            sides[index].camberReadout.value = pose.reachable
+              ? formatAngle(camber)
+              : "--";
           });
           const [leftContact, rightContact] = poses.map(
             ({ contact }) => contact,
