@@ -96,8 +96,8 @@
       <article>
         <h1>ラジドリのアッカーマン調整：タイロッド起点の突き出し比較</h1>
         <p>
-          ラジドリで、タイロッドのラック側の取付点（起点）を2
-          mmずらすと、左右のタイヤの切れ方はどう変わるのでしょうか。
+          私の経験では、ラジドリは左右の切れ方をパラレルに近づけると、深いアングルを維持しやすくなります。では、タイロッドのラック側の取付点（起点）を2
+          mmずらすと、切れ方はどのくらいパラレルに近づくのでしょうか。
           シミュレーターで初期トーを左右とも−1.00°のトーアウトにそろえ、「起点突き出し」を0
           mmと2
           mmに設定して、それぞれ操舵スライダーを動かした結果をグラフに重ねました。
@@ -107,6 +107,21 @@
             >0 mmでは開き気味のまま。2
             mmでは操舵の中ほどでわずかに閉じ気味になり、深く切ると再び開きますが、0
             mmより左右の向きがそろいました。</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;view=top"
+            >▶ 突き出し0 mmを動かしてみる</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;view=top"
+            >▶ 突き出し2 mmを動かしてみる</a
+          >
+          <small
+            >インストール不要。操舵スライダーを動かすとグラフが描けます。</small
           >
         </p>
         <p>
@@ -135,7 +150,19 @@
               alt="左は突き出し2 mmで最大まで切った状態の3D描画。右のグラフでは突き出し0 mmは0°線より下、2 mmは操舵の中ほどでわずかに0°線を上回る。"
             />
           </a>
-          <figcaption>赤紫が突き出し0 mm、緑が2 mmです。</figcaption>
+          <figcaption>
+            赤紫が突き出し0 mm、緑が2 mmです。
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;view=top"
+              >突き出し0 mmを動かしてみる →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;view=top"
+              >突き出し2 mmを動かしてみる →</a
+            >
+          </figcaption>
         </figure>
         <table>
           <thead>
@@ -300,7 +327,7 @@
           </li>
         </ol>
         <p>
-          <a href="../AckermanSim/AckermanSim.html"
+          <a href="../AckermanSim/AckermanSim.html?view=top"
             >AckermannSim（シミュレーター）で比較を試す</a
           >
         </p>
@@ -312,7 +339,7 @@
           <li>ナックルの「ロア高さ」を変える</li>
         </ul>
         <p>
-          こうした調整でも、サスが沈んだときの左右の切れ方が変わります（バンプ変化）。
+          こうした調整でも、サスが沈んだときの左右の切れ方が変わります（バンプステア）。
           ほかにも、意外な調整でアッカーマンは変化します（キャスターを変化させただけのつもりがアッカーマンに影響していた、など）。調整前後でどう変わるかをシミュレーターで見比べるのも面白いです。
         </p>
         <p>

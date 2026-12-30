@@ -9,6 +9,7 @@ A 3D simulator for rear A-arm suspension. It shows how camber, toe, and caster c
 The baseline geometry is based on my own setup. Use the readings to compare trends, not as exact values.
 
 - [Open in browser](https://ryu-sukke.github.io/rwd-drift-lab/AArmSim/AArmSim.html)
+- To link to a specific setup, add slider values to the URL, such as `AArmSim.html?toeHeight=4&toeRodLength=37.2`. Names work as in AckermannSim below; saved settings aren't loaded or overwritten.
 - To run locally, download the `AArmSim` folder and open [AArmSim.html](AArmSim/AArmSim.html). Three.js is bundled, so no external CDN is needed.
 - On a smartphone, open the hosted page and add it to your home screen from the browser menu. The hosted page does not support offline launch.
 
@@ -21,6 +22,7 @@ A 3D simulator for front slide-rack steering and suspension. Change steering inp
 The baseline geometry is based on my own setup. Use the readings to compare trends, not as exact values.
 
 - [Open in browser](https://ryu-sukke.github.io/rwd-drift-lab/AckermanSim/AckermanSim.html)
+- To link to a specific setup, add slider values to the URL, such as `AckermanSim.html?graph=1&toeHeight=4&toeRodLength=37.84`. Names are slider IDs; drop `left`/`right` to set both sides. `graph=1` shows the Ackermann graph, and `view=top` or `view=rear` picks the view (also in AArmSim). Saved settings aren't loaded or overwritten.
 - To run locally, download the `AckermanSim` folder and open [AckermanSim.html](AckermanSim/AckermanSim.html). Three.js is bundled, so no external CDN is needed.
 - On a smartphone, open the hosted page and add it to your home screen from the browser menu. The hosted page does not support offline launch.
 
@@ -40,6 +42,7 @@ RC二駆ドリフト向けのツール置き場です。
 ※ 絶対的な数値は信用しないでください（傾向を予測できる程度です）
 
 - [ブラウザーで開く](https://ryu-sukke.github.io/rwd-drift-lab/AArmSim/AArmSim.html)
+- `AArmSim.html?toeHeight=4&toeRodLength=37.2` のようにURLへスライダーの値を付けると、その設定で開けます。名前の付け方は下のAckermannSimと同じです。保存した設定は読み込まず、上書きもしません。
 - ローカルでは、`AArmSim` フォルダをまとめて取得し、[AArmSim.html](AArmSim/AArmSim.html) を開きます。Three.jsは同梱されているため、外部CDNは不要です。
 - スマホでは公開ページを開き、ブラウザーのメニューからホーム画面に追加できます。公開ページのオフライン起動には対応していません。
 
@@ -53,6 +56,7 @@ RC二駆ドリフト向けのツール置き場です。
 ※ 絶対的な数値は信用しないでください（傾向を予測できる程度です）
 
 - [ブラウザーで開く](https://ryu-sukke.github.io/rwd-drift-lab/AckermanSim/AckermanSim.html)
+- `AckermanSim.html?graph=1&toeHeight=4&toeRodLength=37.84` のようにURLへスライダーの値を付けると、その設定で開けます。名前はスライダーのIDで、`left`/`right` を省くと左右両方に反映されます。`graph=1` でアッカーマンのグラフを表示し、`view=top`（上面）や `view=rear`（後面）で視点を選べます（AArmSimも同じです）。保存した設定は読み込まず、上書きもしません。
 - ローカルでは、`AckermanSim` フォルダをまとめて取得し、[AckermanSim.html](AckermanSim/AckermanSim.html) を開きます。Three.jsは同梱されているため、外部CDNは不要です。
 - スマホでは公開ページを開き、ブラウザーのメニューからホーム画面に追加できます。公開ページのオフライン起動には対応していません。
 

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      ラジドリのキャスター調整：切ったときのキャンバーはどう変わる？ | RWD
+      Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="ラジドリのキャスター角の調整例。キャスター約10°と約14°で、ハンドルを切ったときのキャンバーとアッカーマンの変化をシミュレーターで比べます。"
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .side-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .side-view-comparison figure {
+        margin: 0;
+      }
+      .side-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index.html">RWD Drift Lab</a> |
+        <a href="./caster-camber_en.html" lang="en" hreflang="en">English</a>
+      </p>
+      <article>
+        <h1>ラジドリのキャスター調整：切ったときのキャンバーはどう変わる？</h1>
+        <p>
+          キャスター角（ステアリング軸を横から見た傾き）は、増やすとドリフト中の安定感が増し、減らすとコーナーへの進入が鋭くなると言われています。では、キャスターを変えると、ハンドルを切ったときのタイヤの傾きはどう変わるのでしょうか。
+          シミュレーターで、アッパーアームを2
+          mm後ろにずらしてキャスターを約10°から約14°に増やし、比べました。どちらも直進時のアングルは左右−1.00°にそろえています。
+        </p>
+        <p>
+          <strong
+            >キャスターを増やすと、切ったときのキャンバー変化が大きくなりました。16
+            mm切ったとき、内輪側は＋7.93°から＋10.26°、外輪側は−12.04°から−14.93°になります。直進時はほとんど変わりません。</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=1&amp;toeRodLength=38.048"
+            >▶ 調整前（約10°）を動かしてみる</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=3&amp;toeRodLength=38.417"
+            >▶ 調整後（約14°）を動かしてみる</a
+          >
+          <small
+            >インストール不要。操舵スライダーを動かして、左右の「キャンバー」の数字を見比べてください。</small
+          >
+        </p>
+        <p>
+          一部の寸法には推測値（※1）を使い、ステアリングの動きを3Dで計算しています。実車と同じ角度になるとは限りませんが、キャスターで傾き方がどう変わるかを確認できます。
+        </p>
+        <div>
+          <small
+            >※1
+            ラックの取り付け高さや位置、ラックの湾曲半径、前傾角度など</small
+          >
+        </div>
+
+        <h2>切ったときのキャンバーはどう変わる？</h2>
+        <p>
+          グラフは左タイヤのキャンバー（路面に対する傾き）です。<strong
+            >−はタイヤの上側が車体の内側へ、＋は外側へ傾いた状態</strong
+          >です。横軸の右側は左に切った状態（左タイヤが内輪）、左側は右に切った状態（左タイヤが外輪）です。
+        </p>
+        <figure>
+          <a
+            href="./caster-camber-chart.png"
+            aria-label="キャンバーのグラフを原寸で開く"
+          >
+            <img
+              src="./caster-camber-chart.png"
+              width="1134"
+              height="400"
+              alt="キャスター約10°と約14°の左タイヤのキャンバー。直進時は重なり、内輪側では約14°のほうがプラス寄り、外輪側ではマイナス寄りになる。"
+            />
+          </a>
+          <figcaption>
+            緑がキャスター約10°（初期設定）、赤紫が約14°です。
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=1&amp;toeRodLength=38.048"
+              >約10°を動かしてみる →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=3&amp;toeRodLength=38.417"
+              >約14°を動かしてみる →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">操舵量</th>
+              <th scope="col">内輪側<br />約10°</th>
+              <th scope="col">内輪側<br />約14°</th>
+              <th scope="col">外輪側<br />約10°</th>
+              <th scope="col">外輪側<br />約14°</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>−9.72°</td>
+              <td>−9.79°</td>
+              <td>−9.72°</td>
+              <td>−9.79°</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>−5.18°</td>
+              <td>−3.85°</td>
+              <td>−12.65°</td>
+              <td>−14.25°</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>＋1.00°</td>
+              <td>＋3.34°</td>
+              <td>−13.25°</td>
+              <td>−16.04°</td>
+            </tr>
+            <tr>
+              <th scope="row">16 mm</th>
+              <td>＋7.93°</td>
+              <td>＋10.26°</td>
+              <td>−12.04°</td>
+              <td>−14.93°</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          ドリフトのカウンターステア中は、ハンドルを切った側のタイヤ（内輪側）がコーナーの外側になります。キャスターを増やすと、深く切ったときにこのタイヤがより＋側へ傾きます。どの値がよいかは、タイヤや路面で変わります。
+        </p>
+
+        <h3>アッカーマンも大きく変わる</h3>
+        <p>
+          キャスターを変えると、左右の切れ方も変わります。下のグラフの縦軸「トー差分」は左右のアングルを足した値で、上なら閉じ気味、下なら開き気味です。16
+          mm切ると−8.18°（開き気味）から＋2.20°（閉じ気味）になりました。左の3D描画は、約14°で16
+          mm切った状態を上面から見たものです。
+        </p>
+        <figure>
+          <a
+            href="./caster-camber-toe-graph.png"
+            aria-label="アッカーマンのグラフを原寸で開く"
+          >
+            <img
+              src="./caster-camber-toe-graph.png"
+              width="1134"
+              height="332"
+              alt="左は約14°で16 mm切った状態の上面図。右のグラフでは、約14°の赤紫の線が操舵の深いところで約10°の緑の線より上になる。"
+            />
+          </a>
+          <figcaption>緑が約10°、赤紫が約14°です。</figcaption>
+        </figure>
+        <p>
+          これは、アームが後ろに移動したことで、相対的にタイロッドの突き出しが多くなったことが主な原因です。このようにアッカーマンは様々な要因で変化します。
+        </p>
+        <p>
+          また、タイロッドが取付点に届く最大の操舵量は16.3 mmから16.8
+          mmに増えました。シミュレーターはタイヤやアームの干渉を判定しないため、実車で切れる量とは異なる場合があります。
+        </p>
+
+        <h3>横から見たキャスター</h3>
+        <p>
+          左側から直進状態を見た図で、左が車体の前です。アッパーアームを後ろにずらすと、ナックルの傾き（キャスター）が大きくなります。
+        </p>
+        <div class="side-view-comparison">
+          <figure>
+            <a
+              href="./caster-camber-side-default.png"
+              aria-label="約10°の側面画像を原寸で開く"
+            >
+              <img
+                src="./caster-camber-side-default.png"
+                width="750"
+                height="425"
+                alt="キャスター約10°の側面図。ナックルは上側が少し後ろに傾いている。"
+              />
+            </a>
+            <figcaption>
+              <strong>約10°（初期設定）</strong><br />アッパー前後＋1 mm
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./caster-camber-side-adjusted.png"
+              aria-label="約14°の側面画像を原寸で開く"
+            >
+              <img
+                src="./caster-camber-side-adjusted.png"
+                width="750"
+                height="425"
+                alt="キャスター約14°の側面図。約10°よりもナックルの上側が後ろに傾いている。"
+              />
+            </a>
+            <figcaption>
+              <strong>約14°</strong><br />アッパー前後＋3 mm
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2>同じ比較をシミュレーターで再現する</h2>
+        <p>
+          初期設定から始め、車高は左右とも12.0
+          mmのまま比べます。設定を変えたら、操舵0
+          mmで左右の「アングル」がそれぞれ−1.00°になっていることを確認します。
+        </p>
+        <ol>
+          <li>
+            <strong>約10°：</strong
+            >「アッカーマン（簡易）」をオンにし、「クリア」でグラフを空にします。操舵スライダーを動かしながら「キャンバー」の値を確認します。
+          </li>
+          <li>
+            <strong>約14°：</strong
+            >「調整」→「アーム」で左右の「アッパー前後」を＋3
+            mmにし、「タイロッド」で左右の長さを調整して、左右の「アングル」を−1.00°に合わせます。
+          </li>
+          <li>
+            同じように操舵スライダーを動かすと、グラフに別の色で点が記録されます。同じ操舵量で「キャンバー」を比べます。
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html"
+            >AckermannSim（シミュレーター）で比較を試す</a
+          >
+        </p>
+        <p>
+          数値は作者のセットアップをもとにした簡易モデルでの目安です。シャーシやラック、ナックルの形状が違えば、結果も変わります。
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

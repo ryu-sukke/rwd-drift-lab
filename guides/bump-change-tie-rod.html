@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>バンプステアの解消：タイロッドアングルの調整 | RWD Drift Lab</title>
+    <meta
+      name="description"
+      content="ラジドリのバンプステアの調整例。初期設定と、タイロッド起点をラックの上穴（＋4 mm）にしてナックルのトー高さを2 mm上げた設定で、車高を下げたときの左右の角度の変化を比べます。"
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .rear-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .rear-view-comparison figure {
+        margin: 0;
+      }
+      .rear-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .tie-rod-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      .tie-rod-details svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index.html">RWD Drift Lab</a> |
+        <a href="./bump-change-tie-rod_en.html" lang="en" hreflang="en"
+          >English</a
+        >
+      </p>
+      <article>
+        <h1>バンプステアの解消：タイロッドアングルの調整</h1>
+        <p>
+          ラジドリで車高が下がると、ハンドルの切れ角が同じでも左右のタイヤの向きが変わることがあります（バンプステア）。私の経験では、これを抑えると、スロットルのオン・オフによる挙動の変化がおだやかになります。
+          そこでシミュレーターで、初期設定と調整後の2つを比べました。調整後は、タイロッドのラック側の取り付け点（起点、ラックの上穴に相当）を4
+          mm上げ、ナックル側の「トー高さ」を2
+          mmにしています。それぞれ車高12.0 mmと4.0
+          mmの切れ方をグラフに重ねました。
+        </p>
+        <p>
+          <strong
+            >初期設定では、車高を下げると開き気味に変化し、深く切ると差が大きく広がりました。調整後は、深く切ったところではほぼそろいました。</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=0&amp;toeEndHeight=0&amp;toeRodLength=38.048&amp;view=top"
+            >▶ 調整前を動かしてみる</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=4&amp;toeEndHeight=2&amp;toeRodLength=37.84&amp;view=top"
+            >▶ 調整後を動かしてみる</a
+          >
+          <small
+            >インストール不要。操舵スライダーを動かすとグラフが描けます。車高を4.0
+            mmに下げると2本目の線になります。</small
+          >
+        </p>
+        <p>
+          一部の寸法には推測値（※1）を使い、ステアリングの動きを3Dで計算しています。実車と同じ角度になるとは限りませんが、調整でバンプステアがどう変わるかを確認できます。
+        </p>
+        <div>
+          <small
+            >※1
+            ラックの取り付け高さや位置、ラックの湾曲半径、前傾角度など</small
+          >
+        </div>
+
+        <h2>どのくらいバンプステアが減る？</h2>
+        <p>
+          横軸はステアリングラックの移動量です。縦軸の「トー差分」は、左右のアングルを符号付きで足した値で、<strong>上なら閉じ気味、下なら開き気味</strong>です。
+          緑が車高12.0 mm、赤紫が4.0
+          mmで、<strong>2本の線が近いほどバンプステアが小さい</strong>ことを示します。
+          左の3D描画は、車高12.0 mmで操舵16 mmまで切った状態を上面から見たものです。
+        </p>
+        <figure>
+          <a
+            href="./bump-change-tie-rod-graph-default.png"
+            aria-label="初期設定のグラフを原寸で開く"
+          >
+            <img
+              src="./bump-change-tie-rod-graph-default.png"
+              width="1134"
+              height="332"
+              alt="初期設定。左は操舵16 mmを上面から見た3D描画。右のグラフでは、車高4 mmの赤紫の線が車高12 mmの緑の線より全体に下にある。"
+            />
+          </a>
+          <figcaption>
+            初期設定
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=0&amp;toeEndHeight=0&amp;toeRodLength=38.048&amp;view=top"
+              >この状態を動かしてみる →</a
+            >
+          </figcaption>
+        </figure>
+        <figure>
+          <a
+            href="./bump-change-tie-rod-graph-adjusted.png"
+            aria-label="調整後のグラフを原寸で開く"
+          >
+            <img
+              src="./bump-change-tie-rod-graph-adjusted.png"
+              width="1134"
+              height="332"
+              alt="調整後。左は操舵16 mmを上面から見た3D描画。右のグラフでは、車高12 mmと4 mmの線が操舵の深いところでほぼ重なり、中央付近には差が残る。"
+            />
+          </a>
+          <figcaption>
+            調整後（起点：上穴、トー高さ2 mm）
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=4&amp;toeEndHeight=2&amp;toeRodLength=37.84&amp;view=top"
+              >この状態を動かしてみる →</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          次の表は、車高を12.0 mmから4.0
+          mmに下げたときのトー差分の変化量です。＋は閉じる方向、−は開く方向で、0°に近いほどバンプステアが小さくなります。「初期設定」は起点高さもトー高さも0
+          mm、「調整後」は起点高さ＋4 mm（上穴）・トー高さ＋2 mmです。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">操舵量</th>
+              <th scope="col">初期設定</th>
+              <th scope="col">調整後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>−1.71°</td>
+              <td>＋1.62°</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>−2.15°</td>
+              <td>＋1.30°</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>−3.71°</td>
+              <td>＋0.16°</td>
+            </tr>
+            <tr>
+              <th scope="row">16 mm</th>
+              <td>−8.83°</td>
+              <td>−0.57°</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          調整後も、直進付近の変化は残ります。車高12.0
+          mmで左右−1.00°に合わせた直進時のアングルは、4.0
+          mmでは初期設定が左右それぞれ−1.85°、調整後が−0.19°です。変化の向きは逆になりますが、大きさはあまり変わりません。
+        </p>
+        <p>
+          起点を上穴にしたまま操舵16
+          mmの変化だけを見ると、トー高さ＋1.8
+          mmが最小（−0.07°）です。ただし直進時の変化は＋1.89°と少し大きくなります。ここでは、きりのよい＋2
+          mmで比較しています。
+        </p>
+
+        <h3>タイロッドの傾きを拡大して比べる</h3>
+        <p>
+          車高12.0 mm、操舵0
+          mmの状態を後ろから見た図です。赤紫の棒がタイロッドです。
+        </p>
+        <div class="rear-view-comparison">
+          <figure>
+            <a
+              href="./bump-change-tie-rod-rear-default.png"
+              aria-label="初期設定の後面画像を原寸で開く"
+            >
+              <img
+                src="./bump-change-tie-rod-rear-default.png"
+                width="850"
+                height="425"
+                alt="初期設定の後面図。タイロッドはほぼ水平になっている。"
+              />
+            </a>
+            <figcaption>
+              <strong>初期設定</strong>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./bump-change-tie-rod-rear-adjusted.png"
+              aria-label="調整後の後面画像を原寸で開く"
+            >
+              <img
+                src="./bump-change-tie-rod-rear-adjusted.png"
+                width="850"
+                height="425"
+                alt="調整後の後面図。タイロッドはラック側が上がり、ナックル側へ向かって少し下がっている。"
+              />
+            </a>
+            <figcaption>
+              <strong>調整後</strong>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="rear-view-comparison">
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="170"
+                height="56"
+                viewBox="127 128 170 56"
+                role="img"
+                aria-label="初期設定の左タイロッド"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-default.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+              <svg
+                width="170"
+                height="56"
+                viewBox="553 128 170 56"
+                role="img"
+                aria-label="初期設定の右タイロッド"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-default.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+            </div>
+            <figcaption>初期設定</figcaption>
+          </figure>
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="170"
+                height="56"
+                viewBox="127 128 170 56"
+                role="img"
+                aria-label="調整後の左タイロッド"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-adjusted.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+              <svg
+                width="170"
+                height="56"
+                viewBox="553 128 170 56"
+                role="img"
+                aria-label="調整後の右タイロッド"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-adjusted.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+            </div>
+            <figcaption>調整後</figcaption>
+          </figure>
+        </div>
+        <p>
+          調整後は、ラック側の取り付け点が4 mm、ナックル側が2
+          mm高くなり、タイロッドの高さと傾きが変わります。サスが沈むときにタイロッドがナックルを押し引きする量が変わるため、バンプステアも変わります。
+        </p>
+
+        <h2>同じ比較をシミュレーターで再現する</h2>
+        <p>
+          初期設定から始めます。タイロッドやナックルの設定を変えたら、毎回、車高12.0
+          mm・操舵0
+          mmで左右の「アングル」がそれぞれ−1.00°になっていることを確認します。
+        </p>
+        <ol>
+          <li>
+            <strong>初期設定：</strong
+            >「アッカーマン（簡易）」をオンにし、「クリア」でグラフを空にします。車高12.0
+            mmで操舵スライダーを動かして点を記録し、車高を左右とも4.0
+            mmに下げて、もう一度操舵スライダーを動かします。
+          </li>
+          <li>
+            <strong>調整後：</strong>車高を12.0
+            mmに戻し、「調整」→「タイロッド」で左右の「起点高さ」を＋4
+            mm（スライドラックの上穴に相当）にします。
+          </li>
+          <li>
+            「ナックル」の左右の「トー高さ」を＋2
+            mmにし、「タイロッド」の左右の長さを調整して、左右の「アングル」を−1.00°に合わせます。
+          </li>
+          <li>「クリア」でグラフを空にして、同じ操作で比べます。</li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html?view=top"
+            >AckermannSim（シミュレーター）で比較を試す</a
+          >
+        </p>
+        <p>
+          バンプステアを調整すると、アッカーマンも一緒に変化します。車高をそろえた状態のグラフも、調整の前後で見比べてみてください。
+        </p>
+        <p>
+          数値は作者のセットアップをもとにした簡易モデルでの目安です。シャーシやラック、ナックルの形状が違えば、結果も変わります。
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

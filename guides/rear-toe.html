@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      ラジドリのリアのトー調整：沈むとトーインはどれだけ増える？ | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="ラジドリのリアのトーの調整例。トーロッドの車体側の取付点を上げて、車高が下がったときのリアのトーインの増え方をシミュレーターで比べます。"
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .rear-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .rear-view-comparison figure {
+        margin: 0;
+      }
+      .rear-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index.html">RWD Drift Lab</a> |
+        <a href="./rear-toe_en.html" lang="en" hreflang="en">English</a>
+      </p>
+      <article>
+        <h1>ラジドリのリアのトー調整：沈むとトーインはどれだけ増える？</h1>
+        <p>
+          加速でリアが沈むと、タイヤの向き（トー）も変化します。私の経験では、このときのトーインの増え方を抑えると、トラクションは下がる傾向にありますが、角度を保ったまま旋回しやすくなります。
+          そこでシミュレーターで、トーロッドの車体側の取付点（起点）を2
+          mm上げて（起点高さ2 mm→4
+          mm）、沈んだときのトーの変化を比べました。どちらも車高8.0
+          mmでのトーは、片側＋0.28°のトーインにそろえています。
+        </p>
+        <p>
+          <strong
+            >車高を8 mmから2
+            mmに下げると、初期設定では片側のトーインが＋0.28°から＋3.74°まで増えました。調整後は＋2.90°までで、増え方は約4分の1小さくなりました。</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AArmSim/AArmSim.html?toeHeight=2&amp;toeEndHeight=0&amp;toeRodLength=37.9"
+            >▶ 調整前を動かしてみる</a
+          >
+          <a
+            class="sim-button"
+            href="../AArmSim/AArmSim.html?toeHeight=4&amp;toeEndHeight=0&amp;toeRodLength=37.425"
+            >▶ 調整後を動かしてみる</a
+          >
+          <small
+            >インストール不要。車高スライダーを下げて、「トー」の数字の変化を見てください。</small
+          >
+        </p>
+        <p>
+          一部の寸法には推測値を使った簡易モデルです。実車と同じ角度になるとは限りませんが、調整でトーの変化がどう変わるかを確認できます。
+        </p>
+
+        <h2>車高を下げるとトーはどう変わる？</h2>
+        <p>
+          グラフの縦軸は片側のトーで、<strong>＋はトーイン、−はトーアウト</strong>です。右へ行くほど車高が低く、<strong>線の傾きが緩やかなほどトーの変化が小さい</strong>ことを示します。
+          左の3D描画は、初期設定で車高2
+          mmまで下げた状態を上面から見たものです（角度を3倍に強調）。
+        </p>
+        <figure>
+          <a
+            href="./rear-toe-graph.png"
+            aria-label="車高とトーのグラフを原寸で開く"
+          >
+            <img
+              src="./rear-toe-graph.png"
+              width="1134"
+              height="332"
+              alt="左はリアを上から見た3D描画。右のグラフでは、車高が下がるとトーインが増える。調整後の赤紫の線は、初期設定の緑の線より傾きが緩やか。"
+            />
+          </a>
+          <figcaption>
+            緑が初期設定、赤紫が調整後です。
+            <a
+              class="sim-link"
+              href="../AArmSim/AArmSim.html?toeHeight=2&amp;toeEndHeight=0&amp;toeRodLength=37.9"
+              >初期設定を動かしてみる →</a
+            >
+            <a
+              class="sim-link"
+              href="../AArmSim/AArmSim.html?toeHeight=4&amp;toeEndHeight=0&amp;toeRodLength=37.425"
+              >調整後を動かしてみる →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">車高</th>
+              <th scope="col">初期設定</th>
+              <th scope="col">調整後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>−1.77°</td>
+              <td>−1.22°</td>
+            </tr>
+            <tr>
+              <th scope="row">10 mm</th>
+              <td>−0.77°</td>
+              <td>−0.49°</td>
+            </tr>
+            <tr>
+              <th scope="row">8 mm</th>
+              <td>＋0.28°</td>
+              <td>＋0.28°</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>＋1.37°</td>
+              <td>＋1.10°</td>
+            </tr>
+            <tr>
+              <th scope="row">4 mm</th>
+              <td>＋2.52°</td>
+              <td>＋1.97°</td>
+            </tr>
+            <tr>
+              <th scope="row">2 mm</th>
+              <td>＋3.74°</td>
+              <td>＋2.90°</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          表は片側の値です。左右が同じだけ沈むと、左右を合わせたトーインはこの2倍になります。車高を上げる側の変化も小さくなりました。
+          キャンバーの変化はほとんど同じです（車高2
+          mmで、初期設定−5.12°、調整後−5.09°）。
+        </p>
+
+        <h3>トーロッドの傾きを比べる</h3>
+        <p>
+          車高8.0
+          mmの状態を後ろから見た図です。赤紫の棒がトーロッドです。車体側の取付点を上げると、傾きが緩やかになります。
+        </p>
+        <div class="rear-view-comparison">
+          <figure>
+            <a
+              href="./rear-toe-rear-default.png"
+              aria-label="初期設定の後面画像を原寸で開く"
+            >
+              <img
+                src="./rear-toe-rear-default.png"
+                width="850"
+                height="320"
+                alt="初期設定の後面図。トーロッドは車体側からナックル側へ向かって上がっている。"
+              />
+            </a>
+            <figcaption>
+              <strong>初期設定</strong><br />起点高さ2 mm・トー高さ0 mm
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./rear-toe-rear-adjusted.png"
+              aria-label="調整後の後面画像を原寸で開く"
+            >
+              <img
+                src="./rear-toe-rear-adjusted.png"
+                width="850"
+                height="320"
+                alt="調整後の後面図。トーロッドの傾きが初期設定より緩やかになっている。"
+              />
+            </a>
+            <figcaption>
+              <strong>調整後</strong><br />起点高さ4 mm・トー高さ0 mm
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2>同じ比較をシミュレーターで再現する</h2>
+        <p>
+          初期設定から始めます。AArmSimの調整項目は、左右それぞれ同じ値にします。
+        </p>
+        <ol>
+          <li>
+            <strong>初期設定：</strong
+            >車高を8.0 mmから2.0 mmへ下げながら、「トー」の値を確認します。
+          </li>
+          <li>
+            <strong>調整後：</strong>車高を8.0
+            mmに戻し、「調整」→「トーロッド」で左右の「起点高さ」を4
+            mmにします。「長さ」を調整して、車高8.0
+            mmのトーを＋0.28°に合わせます。
+          </li>
+          <li>もう一度車高を下げて、同じ車高のトーを比べます。</li>
+        </ol>
+        <p>
+          <a href="../AArmSim/AArmSim.html"
+            >AArmSim（シミュレーター）で比較を試す</a
+          >
+        </p>
+        <p>
+          数値は作者のセットアップをもとにした簡易モデルでの目安です。どのくらいのトー変化が合うかは、タイヤや路面、走り方で変わります。
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

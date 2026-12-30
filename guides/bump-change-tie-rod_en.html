@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      RC Drift Bump Steer Tuning: Adjusting the Tie Rod Angle | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="Reduce bump steer on a rear-wheel-drive RC drift car by changing the tie rod angle. Compare the default and adjusted setups at two ride heights in AckermannSim."
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod_en.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/bump-change-tie-rod_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .rear-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .rear-view-comparison figure {
+        margin: 0;
+      }
+      .rear-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      .tie-rod-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      .tie-rod-details svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index_en.html">RWD Drift Lab</a> |
+        <a href="./bump-change-tie-rod.html" hreflang="ja">Japanese</a>
+      </p>
+      <article>
+        <h1>RC Drift Bump Steer Tuning: Adjusting the Tie Rod Angle</h1>
+        <p>
+          When an RC drift car's suspension compresses, the front wheels can
+          change direction even though the steering hasn't moved. This is bump
+          steer. In my experience, reducing it makes the car behave more gently
+          as you get on and off the throttle. So in AckermannSim, we compared the
+          default setup with an adjusted one. The adjusted setup raises the
+          rack-side (inner) tie rod mounts by 4 mm, which is like using the upper
+          hole on the rack, and sets the knuckle &ldquo;toe height&rdquo; to 2
+          mm. For each setup, we plotted the wheel angles at ride heights of 12.0
+          mm and 4.0 mm on the same graph.
+        </p>
+        <p>
+          <strong
+            >With the default setup, lowering the car made the wheels angle
+            farther apart, and the gap grew quickly near full lock. After the
+            adjustment, the two ride heights nearly matched at larger steering
+            angles.</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=0&amp;toeEndHeight=0&amp;toeRodLength=38.048&amp;view=top"
+            >▶ Try the default setup</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=4&amp;toeEndHeight=2&amp;toeRodLength=37.84&amp;view=top"
+            >▶ Try the adjusted setup</a
+          >
+          <small
+            >No install needed. Move the Steering slider to draw the graph, then
+            lower the ride height to 4.0 mm for the second curve.</small
+          >
+        </p>
+        <p>
+          Some dimensions in the 3D model are estimated, including the rack's
+          mounting height and position, curve radius, and forward tilt. The exact
+          angles may differ on your car, but the model shows how the adjustment
+          changes bump steer.
+        </p>
+
+        <h2>How much does bump steer improve?</h2>
+        <p>
+          The horizontal axis shows how far the steering rack moves. The
+          vertical axis shows the sum of the left and right wheel angles,
+          including their signs.
+          <strong
+            >Above zero, the wheels angle toward each other; below zero, they
+            angle apart.</strong
+          >
+          Green is the 12.0 mm ride height, and magenta is 4.0 mm.
+          <strong>The closer the two curves, the less bump steer.</strong> The 3D
+          view on the left shows the car from above at a 12.0 mm ride height with
+          16 mm of rack travel.
+        </p>
+        <figure>
+          <a
+            href="./bump-change-tie-rod-graph-default_en.png"
+            aria-label="Open the default setup graph at full size"
+          >
+            <img
+              src="./bump-change-tie-rod-graph-default_en.png"
+              width="1134"
+              height="332"
+              alt="Default setup. Left: top view at 16 mm of rack travel. Right: the magenta 4 mm curve stays below the green 12 mm curve across the steering range."
+            />
+          </a>
+          <figcaption>
+            Default setup
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=0&amp;toeEndHeight=0&amp;toeRodLength=38.048&amp;view=top"
+              >Try this setup →</a
+            >
+          </figcaption>
+        </figure>
+        <figure>
+          <a
+            href="./bump-change-tie-rod-graph-adjusted_en.png"
+            aria-label="Open the adjusted setup graph at full size"
+          >
+            <img
+              src="./bump-change-tie-rod-graph-adjusted_en.png"
+              width="1134"
+              height="332"
+              alt="Adjusted setup. Left: top view at 16 mm of rack travel. Right: the 12 mm and 4 mm curves nearly overlap at larger steering angles but still differ near center."
+            />
+          </a>
+          <figcaption>
+            Adjusted setup (inner mounts in the upper position, 2 mm toe height)
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeHeight=4&amp;toeEndHeight=2&amp;toeRodLength=37.84&amp;view=top"
+              >Try this setup →</a
+            >
+          </figcaption>
+        </figure>
+        <p>
+          The table shows how much the sum of the wheel angles changes when the
+          ride height drops from 12.0 mm to 4.0 mm. Positive values mean the
+          wheels angle more toward each other; negative values mean they angle
+          farther apart. The closer to 0&deg;, the less bump steer. The default
+          setup has 0 mm inner height and 0 mm toe height. The adjusted setup has
+          +4 mm inner height and +2 mm toe height.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rack travel</th>
+              <th scope="col">Default</th>
+              <th scope="col">Adjusted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>&minus;1.71&deg;</td>
+              <td>+1.62&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>&minus;2.15&deg;</td>
+              <td>+1.30&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>&minus;3.71&deg;</td>
+              <td>+0.16&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">16 mm</th>
+              <td>&minus;8.83&deg;</td>
+              <td>&minus;0.57&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The adjustment doesn't remove bump steer near center. Both setups start
+          with each wheel at &minus;1.00&deg; (1&deg; of toe-out) at a 12.0 mm
+          ride height. At 4.0 mm with the steering centered, each wheel reads
+          &minus;1.85&deg; with the default setup and &minus;0.19&deg; after
+          adjustment. The change goes in the opposite direction, but is about the
+          same size.
+        </p>
+        <p>
+          If you look only at 16 mm of rack travel, a +1.8 mm toe height with the
+          raised inner mounts gives the smallest change (&minus;0.07&deg;).
+          However, it leaves slightly more change at center (+1.89&deg;). We use
+          +2 mm here as a convenient round number.
+        </p>
+
+        <h3>A closer look at the tie rod angle</h3>
+        <p>
+          These rear views show both setups at a 12.0 mm ride height with the
+          steering centered. The tie rods are shown in magenta.
+        </p>
+        <div class="rear-view-comparison">
+          <figure>
+            <a
+              href="./bump-change-tie-rod-rear-default.png"
+              aria-label="Open the default setup rear view at full size"
+            >
+              <img
+                src="./bump-change-tie-rod-rear-default.png"
+                width="850"
+                height="425"
+                alt="Rear view of the default setup. The tie rods are nearly level."
+              />
+            </a>
+            <figcaption>
+              <strong>Default</strong>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./bump-change-tie-rod-rear-adjusted.png"
+              aria-label="Open the adjusted setup rear view at full size"
+            >
+              <img
+                src="./bump-change-tie-rod-rear-adjusted.png"
+                width="850"
+                height="425"
+                alt="Rear view of the adjusted setup. The tie rods sit higher at the rack and slope slightly down toward the knuckles."
+              />
+            </a>
+            <figcaption>
+              <strong>Adjusted</strong>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="rear-view-comparison">
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="170"
+                height="56"
+                viewBox="127 128 170 56"
+                role="img"
+                aria-label="Left tie rod, default setup"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-default.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+              <svg
+                width="170"
+                height="56"
+                viewBox="553 128 170 56"
+                role="img"
+                aria-label="Right tie rod, default setup"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-default.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+            </div>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure>
+            <div class="tie-rod-details">
+              <svg
+                width="170"
+                height="56"
+                viewBox="127 128 170 56"
+                role="img"
+                aria-label="Left tie rod, adjusted setup"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-adjusted.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+              <svg
+                width="170"
+                height="56"
+                viewBox="553 128 170 56"
+                role="img"
+                aria-label="Right tie rod, adjusted setup"
+              >
+                <image
+                  href="./bump-change-tie-rod-rear-adjusted.png"
+                  width="850"
+                  height="425"
+                />
+              </svg>
+            </div>
+            <figcaption>Adjusted</figcaption>
+          </figure>
+        </div>
+        <p>
+          The adjusted setup raises the rack end of each tie rod by 4 mm and the
+          knuckle end by 2 mm, changing both its height and angle. That changes
+          how much the tie rod pushes or pulls the knuckle as the suspension
+          compresses, which changes the bump steer.
+        </p>
+
+        <h2>Recreate the comparison in AckermannSim</h2>
+        <p>
+          Start with the default settings. Whenever you change the tie rod or
+          knuckle settings, check that both wheel angle readouts show
+          &minus;1.00&deg; at a 12.0 mm ride height with Steering at 0 mm.
+        </p>
+        <ol>
+          <li>
+            <strong>Default setup:</strong> Turn on Ackermann (approx.) and click
+            Clear to empty the graph. Move the Steering slider through its range
+            at a 12.0 mm ride height. Then lower both sides to 4.0 mm and move the
+            slider through its range again.
+          </li>
+          <li>
+            <strong>Adjusted setup:</strong> Return both sides to 12.0 mm. Under
+            Adjustments &rarr; Tie rod, set both inner height controls to +4 mm.
+            On this setup, that's like using the upper hole on the slide rack.
+          </li>
+          <li>
+            Under Knuckles, set both toe height controls to +2 mm. Under Tie rod,
+            adjust both rod lengths until each wheel reads &minus;1.00&deg;.
+          </li>
+          <li>Click Clear, then repeat the same two steering sweeps.</li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html?view=top"
+            >Try this comparison in AckermannSim</a
+          >
+        </p>
+        <p>
+          Changing the setup to reduce bump steer also changes Ackermann. Compare
+          the before-and-after curves at your normal ride height, too.
+        </p>
+        <p>
+          Treat these numbers as a guide. They come from a simplified model of
+          the author's setup, so your results may vary with the chassis, rack,
+          or knuckles you use.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

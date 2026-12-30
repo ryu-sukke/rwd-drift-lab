@@ -94,17 +94,34 @@
       <article>
         <h1>RC Drift Ackermann Tuning: Moving the Inner Tie Rod Mounts</h1>
         <p>
-          What happens to the front wheels when you move the rack-side tie rod
-          mounts just 2 mm on a rear-wheel-drive RC drift car? In AckermannSim,
-          we set each wheel to 1.00&deg; of toe-out (&minus;1.00&deg; on the
-          readout) with the steering centered, then plotted the 0 mm and 2 mm
-          settings on the same graph.
+          In my experience, bringing the front wheels closer to parallel makes it
+          easier to hold a deep drift angle on a rear-wheel-drive RC drift car.
+          So how much closer to parallel do they get if you move the rack-side
+          tie rod mounts just 2 mm? In AckermannSim, we set each wheel to
+          1.00&deg; of toe-out (&minus;1.00&deg; on the readout) with the
+          steering centered, then plotted the 0 mm and 2 mm settings on the same
+          graph.
         </p>
         <p>
           <strong
             >At 0 mm, the wheels stay angled apart. At 2 mm, they angle slightly
             toward each other around mid-travel. They angle apart again as you
             steer farther, but stay closer to parallel than at 0 mm.</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;view=top"
+            >▶ Try the 0 mm setup</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;view=top"
+            >▶ Try the 2 mm setup</a
+          >
+          <small
+            >No install needed. Move the Steering slider to draw the graph.</small
           >
         </p>
         <p>
@@ -135,7 +152,19 @@
               alt="Left: 3D view of the 2 mm setup at full lock. Right: the 0 mm curve stays below zero, while the 2 mm curve rises slightly above zero midway through the steering range."
             />
           </a>
-          <figcaption>Magenta is 0 mm extension; green is 2 mm.</figcaption>
+          <figcaption>
+            Magenta is 0 mm extension; green is 2 mm.
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=0&amp;toeRodLength=37.879&amp;view=top"
+              >Try the 0 mm setup →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;toeProjection=2&amp;toeRodLength=38.046&amp;view=top"
+              >Try the 2 mm setup →</a
+            >
+          </figcaption>
         </figure>
         <table>
           <thead>
@@ -309,7 +338,7 @@
           </li>
         </ol>
         <p>
-          <a href="../AckermanSim/AckermanSim.html"
+          <a href="../AckermanSim/AckermanSim.html?view=top"
             >Try this comparison in AckermannSim</a
           >
         </p>

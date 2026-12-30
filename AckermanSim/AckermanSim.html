@@ -2229,6 +2229,13 @@
         const toeHistoryResize = document.getElementById("toeHistoryResize");
         const clearToeHistory = document.getElementById("clearToeHistory");
         const toeHistory = [];
+        // Set when a guide link opens the graph; narrow screens then keep it
+        // from covering the model.
+        let linkedGraph = false;
+        const narrowScreen = matchMedia(
+          "(max-width: 760px) and (orientation: portrait)",
+        );
+        const drawingToggles = document.querySelector(".drawing-toggles");
         let lastToeSettings;
         let toeHistoryHue = 184;
         let toeHistoryColor = "#147d85";
@@ -2496,10 +2503,19 @@
           const height = canvas.clientHeight;
           const aspect = width / Math.max(height, 1);
           const halfHeight = Math.max(72, 115 / aspect) / zoom;
+          // Center the model between the graph and the checkboxes below it.
+          const coveredHeight =
+            linkedGraph && !toeHistoryPanel.hidden && narrowScreen.matches
+              ? toeHistoryPanel.offsetTop +
+                toeHistoryPanel.offsetHeight +
+                drawingToggles.offsetTop -
+                height
+              : 0;
+          const frameShift = (halfHeight * coveredHeight) / Math.max(height, 1);
           camera.left = -halfHeight * aspect;
           camera.right = halfHeight * aspect;
-          camera.top = halfHeight;
-          camera.bottom = -halfHeight;
+          camera.top = halfHeight + frameShift;
+          camera.bottom = -halfHeight + frameShift;
           camera.position.copy(frameCenter);
           if (elevation === Math.PI / 2) {
             camera.position.y += 330;
@@ -2889,30 +2905,57 @@
           });
         }
 
+        function applySliderValues(values) {
+          for (const input of sliders) {
+            const value = values?.[input.id];
+            if (Number.isFinite(value)) input.value = String(value);
+          }
+          for (const { button, left, right } of adjustmentLinks) {
+            const hasValue =
+              Number.isFinite(values?.[left.id]) ||
+              Number.isFinite(values?.[right.id]);
+            const matchesDefaults =
+              left.value === left.defaultValue &&
+              right.value === right.defaultValue;
+            if (hasValue && !matchesDefaults && left.value !== right.value)
+              button.setAttribute("aria-pressed", "false");
+          }
+        }
+
         function loadSliders() {
           try {
-            const values = JSON.parse(localStorage.getItem(sliderStorageKey));
-            for (const input of sliders) {
-              const value = values?.[input.id];
-              if (Number.isFinite(value)) input.value = String(value);
-            }
-            for (const { button, left, right } of adjustmentLinks) {
-              const hasSavedValue =
-                Number.isFinite(values?.[left.id]) ||
-                Number.isFinite(values?.[right.id]);
-              const matchesDefaults =
-                left.value === left.defaultValue &&
-                right.value === right.defaultValue;
-              if (
-                hasSavedValue &&
-                !matchesDefaults &&
-                left.value !== right.value
-              )
-                button.setAttribute("aria-pressed", "false");
-            }
+            applySliderValues(
+              JSON.parse(localStorage.getItem(sliderStorageKey)),
+            );
           } catch {
             // Use the HTML defaults if storage is unavailable or unreadable.
           }
+        }
+
+        // Guide links such as ?graph=1&toeHeight=4 open a setup without reading
+        // saved values. A name without "left"/"right" applies to both sides.
+        function loadLinkedSetup() {
+          const params = new URLSearchParams(location.search);
+          const values = {};
+          for (const input of sliders) {
+            const shared = input.id.replace(
+              /^(?:left|right)([A-Z])/,
+              (_, first) => first.toLowerCase(),
+            );
+            const value = params.get(input.id) ?? params.get(shared);
+            if (value?.trim()) values[input.id] = Number(value);
+          }
+          const showGraph = params.get("graph") === "1";
+          if (!showGraph && !Object.values(values).some(Number.isFinite))
+            return false;
+          for (const input of sliders) input.value = input.defaultValue;
+          applySliderValues(values);
+          showAckermann.checked = showGraph;
+          toeHistoryPanel.hidden = !showGraph;
+          linkedGraph = showGraph;
+          if (showGraph && narrowScreen.matches)
+            updateDrawingHeight(maxDrawingHeight);
+          return true;
         }
 
         function saveSliders(showStatus = true) {
@@ -2969,6 +3012,7 @@
         });
         showAckermann.addEventListener("change", () => {
           toeHistoryPanel.hidden = !showAckermann.checked;
+          if (linkedGraph) render();
         });
         new ResizeObserver(drawToeHistory).observe(toeHistoryCanvas);
 
@@ -3145,7 +3189,9 @@
           drawToeHistory();
         }
 
-        loadSliders();
+        if (!loadLinkedSetup()) loadSliders();
+        const linkedView = new URLSearchParams(location.search).get("view");
+        viewButtons.find((button) => button.dataset.view === linkedView)?.click();
         resize();
         new ResizeObserver(resize).observe(canvas);
         status.hidden = true;

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      RC Drift Caster Tuning: How It Changes Camber at Full Lock | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="See how raising caster from about 10° to 14° changes front camber and Ackermann on an RWD RC drift car as you steer. Compare both setups in AckermannSim."
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber_en.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/caster-camber_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .side-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .side-view-comparison figure {
+        margin: 0;
+      }
+      .side-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index_en.html">RWD Drift Lab</a> |
+        <a href="./caster-camber.html" hreflang="ja">Japanese</a>
+      </p>
+      <article>
+        <h1>RC Drift Caster Tuning: How It Changes Camber at Full Lock</h1>
+        <p>
+          Caster is the tilt of the steering axis when viewed from the side. More
+          caster is often said to make a drift feel more stable, while less
+          caster gives sharper turn-in. So how does changing it affect the way
+          your front tires lean as you steer? In AckermannSim, we moved the upper
+          arms 2 mm rearward to raise caster from about 10&deg; to 14&deg;, then
+          compared the two. Both setups have 1&deg; of toe-out on each wheel
+          (&minus;1.00&deg; on the readout) with the steering centered.
+        </p>
+        <p>
+          <strong
+            >More caster means camber changes more as you steer. At 16 mm of rack
+            travel, the inside wheel goes from +7.93&deg; to +10.26&deg;, and the
+            outside wheel from &minus;12.04&deg; to &minus;14.93&deg;. With the
+            steering centered, there's almost no difference.</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=1&amp;toeRodLength=38.048"
+            >▶ Try 10&deg; caster</a
+          >
+          <a
+            class="sim-button"
+            href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=3&amp;toeRodLength=38.417"
+            >▶ Try 14&deg; caster</a
+          >
+          <small
+            >No install needed. Move the Steering slider and compare the camber
+            readouts.</small
+          >
+        </p>
+        <p>
+          Some dimensions in the 3D model are estimated, including the rack's
+          mounting height and position, curve radius, and forward tilt. The exact
+          angles may differ on your car, but the model shows what caster changes.
+        </p>
+
+        <h2>How does camber change as you steer?</h2>
+        <p>
+          The graph shows the left wheel's camber relative to the road.
+          <strong
+            >Negative means the top of the tire leans inward; positive means it
+            leans outward.</strong
+          >
+          The right half is a left turn, where the left wheel is on the inside.
+          The left half is a right turn, where it's on the outside.
+        </p>
+        <figure>
+          <a
+            href="./caster-camber-chart_en.png"
+            aria-label="Open the camber graph at full size"
+          >
+            <img
+              src="./caster-camber-chart_en.png"
+              width="1134"
+              height="400"
+              alt="Left wheel camber with about 10 and 14 degrees of caster. The curves meet at center; with more caster, the inside wheel is more positive and the outside wheel more negative."
+            />
+          </a>
+          <figcaption>
+            Green is about 10&deg; of caster (default); magenta is about 14&deg;.
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=1&amp;toeRodLength=38.048"
+              >Try 10&deg; caster →</a
+            >
+            <a
+              class="sim-link"
+              href="../AckermanSim/AckermanSim.html?graph=1&amp;upperArmDepth=3&amp;toeRodLength=38.417"
+              >Try 14&deg; caster →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rack travel</th>
+              <th scope="col">Inside<br />10&deg;</th>
+              <th scope="col">Inside<br />14&deg;</th>
+              <th scope="col">Outside<br />10&deg;</th>
+              <th scope="col">Outside<br />14&deg;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0 mm</th>
+              <td>&minus;9.72&deg;</td>
+              <td>&minus;9.79&deg;</td>
+              <td>&minus;9.72&deg;</td>
+              <td>&minus;9.79&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>&minus;5.18&deg;</td>
+              <td>&minus;3.85&deg;</td>
+              <td>&minus;12.65&deg;</td>
+              <td>&minus;14.25&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>+1.00&deg;</td>
+              <td>+3.34&deg;</td>
+              <td>&minus;13.25&deg;</td>
+              <td>&minus;16.04&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">16 mm</th>
+              <td>+7.93&deg;</td>
+              <td>+10.26&deg;</td>
+              <td>&minus;12.04&deg;</td>
+              <td>&minus;14.93&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          When you countersteer in a drift, the wheel on the inside of your
+          steering input is on the outside of the corner. With more caster, it
+          leans farther positive at large steering angles. Which value works best
+          depends on your tires and surface.
+        </p>
+
+        <h3>Caster also changes Ackermann a lot</h3>
+        <p>
+          Caster changes how the two front wheels steer relative to each other,
+          too. In the graph below, the vertical axis is the sum of the left and
+          right wheel angles: above zero they angle toward each other, below zero
+          they angle apart. At 16 mm, it goes from &minus;8.18&deg; to
+          +2.20&deg;. The 3D view on the left shows the 14&deg; setup from above
+          at 16 mm of rack travel.
+        </p>
+        <figure>
+          <a
+            href="./caster-camber-toe-graph_en.png"
+            aria-label="Open the Ackermann graph at full size"
+          >
+            <img
+              src="./caster-camber-toe-graph_en.png"
+              width="1134"
+              height="332"
+              alt="Left: top view of the 14 degree setup at 16 mm of rack travel. Right: the magenta 14 degree curve sits above the green 10 degree curve at large steering angles."
+            />
+          </a>
+          <figcaption>Green is about 10&deg;; magenta is about 14&deg;.</figcaption>
+        </figure>
+        <p>
+          The main reason is that moving the arms rearward effectively gives the
+          tie rods more inner extension. As this shows, many different things can
+          change Ackermann.
+        </p>
+        <p>
+          The maximum rack travel the tie rods can reach also grows from 16.3 mm
+          to 16.8 mm. The simulator doesn't check for tire or arm interference,
+          so your car may not steer that far.
+        </p>
+
+        <h3>Caster from the side</h3>
+        <p>
+          These views look at the car from the left with the steering centered;
+          the front is to the left. Moving the upper arm rearward tilts the
+          knuckle more, which increases caster.
+        </p>
+        <div class="side-view-comparison">
+          <figure>
+            <a
+              href="./caster-camber-side-default.png"
+              aria-label="Open the 10 degree side view at full size"
+            >
+              <img
+                src="./caster-camber-side-default.png"
+                width="750"
+                height="425"
+                alt="Side view with about 10 degrees of caster. The top of the knuckle tilts slightly rearward."
+              />
+            </a>
+            <figcaption>
+              <strong>About 10&deg; (default)</strong><br />Upper fore/aft: +1 mm
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./caster-camber-side-adjusted.png"
+              aria-label="Open the 14 degree side view at full size"
+            >
+              <img
+                src="./caster-camber-side-adjusted.png"
+                width="750"
+                height="425"
+                alt="Side view with about 14 degrees of caster. The knuckle tilts farther rearward."
+              />
+            </a>
+            <figcaption>
+              <strong>About 14&deg;</strong><br />Upper fore/aft: +3 mm
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2>Recreate the comparison in AckermannSim</h2>
+        <p>
+          Start with the default settings and keep the ride height at 12.0 mm on
+          both sides. After changing a setting, check that both wheel angle
+          readouts show &minus;1.00&deg; with Steering at 0 mm.
+        </p>
+        <ol>
+          <li>
+            <strong>10&deg; caster:</strong> Turn on Ackermann (approx.) and
+            click Clear to empty the graph. Move the Steering slider and note the
+            camber readouts.
+          </li>
+          <li>
+            <strong>14&deg; caster:</strong> Under Adjustments &rarr; Arms, set
+            both upper fore/aft controls to +3 mm. Under Tie rod, adjust both rod
+            lengths until each wheel reads &minus;1.00&deg;.
+          </li>
+          <li>
+            Move the Steering slider again; the graph records these points in a
+            different color. Compare camber at the same rack travel.
+          </li>
+        </ol>
+        <p>
+          <a href="../AckermanSim/AckermanSim.html"
+            >Try this comparison in AckermannSim</a
+          >
+        </p>
+        <p>
+          Treat these numbers as a guide. They come from a simplified model of
+          the author's setup, so your results may vary with the chassis, rack,
+          or knuckles you use.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

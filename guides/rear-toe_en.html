@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "znor2uynk6");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      RC Drift Rear Toe Tuning: How Much Toe-in Does Squat Add? | RWD Drift Lab
+    </title>
+    <meta
+      name="description"
+      content="Tune rear toe on an RC drift car by raising the inner toe rod mounts. Compare how rear toe-in builds as the car squats in AArmSim."
+    />
+    <link
+      rel="canonical"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe_en.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ryu-sukke.github.io/rwd-drift-lab/guides/rear-toe_en.html"
+    />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      figure {
+        margin: 1.5rem 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .rear-view-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .rear-view-comparison figure {
+        margin: 0;
+      }
+      .rear-view-comparison figcaption {
+        margin-block-start: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d6dfd9;
+        padding: 0.45rem;
+      }
+      th:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <a href="../index_en.html">RWD Drift Lab</a> |
+        <a href="./rear-toe.html" hreflang="ja">Japanese</a>
+      </p>
+      <article>
+        <h1>RC Drift Rear Toe Tuning: How Much Toe-in Does Squat Add?</h1>
+        <p>
+          When the rear squats under acceleration, rear toe changes too. In my
+          experience, limiting the toe-in it adds tends to reduce traction, but
+          makes it easier to hold your angle through a corner. So in AArmSim, we
+          raised the inner (chassis-side) toe rod mounts by 2 mm (inner height 2
+          mm to 4 mm), then compared how toe changes. Both setups have
+          +0.28&deg; of toe-in per wheel at an 8.0 mm ride height.
+        </p>
+        <p>
+          <strong
+            >Lowering the ride height from 8 mm to 2 mm increases toe-in per
+            wheel from +0.28&deg; to +3.74&deg; with the default setup. After the
+            adjustment it only reaches +2.90&deg;, about a quarter less
+            increase.</strong
+          >
+        </p>
+        <p class="sim-start">
+          <a
+            class="sim-button sim-button-secondary"
+            href="../AArmSim/AArmSim.html?toeHeight=2&amp;toeEndHeight=0&amp;toeRodLength=37.9"
+            >▶ Try the default setup</a
+          >
+          <a
+            class="sim-button"
+            href="../AArmSim/AArmSim.html?toeHeight=4&amp;toeEndHeight=0&amp;toeRodLength=37.425"
+            >▶ Try the adjusted setup</a
+          >
+          <small
+            >No install needed. Lower the ride height and watch the Toe
+            readouts.</small
+          >
+        </p>
+        <p>
+          This is a simplified model with some estimated dimensions. The exact
+          angles may differ on your car, but it shows how the adjustment changes
+          rear toe.
+        </p>
+
+        <h2>How does toe change as the car squats?</h2>
+        <p>
+          The graph shows toe for one wheel.
+          <strong>Positive is toe-in; negative is toe-out.</strong> Ride height
+          drops from left to right, and
+          <strong>a flatter line means less toe change.</strong> The 3D view on
+          the left shows the default setup from above at a 2 mm ride height, with
+          angles exaggerated 3x.
+        </p>
+        <figure>
+          <a
+            href="./rear-toe-graph_en.png"
+            aria-label="Open the ride height and toe graph at full size"
+          >
+            <img
+              src="./rear-toe-graph_en.png"
+              width="1134"
+              height="332"
+              alt="Left: top view of the rear suspension. Right: toe-in increases as ride height drops; the magenta adjusted line is flatter than the green default line."
+            />
+          </a>
+          <figcaption>
+            Green is the default setup; magenta is adjusted.
+            <a
+              class="sim-link"
+              href="../AArmSim/AArmSim.html?toeHeight=2&amp;toeEndHeight=0&amp;toeRodLength=37.9"
+              >Try the default setup →</a
+            >
+            <a
+              class="sim-link"
+              href="../AArmSim/AArmSim.html?toeHeight=4&amp;toeEndHeight=0&amp;toeRodLength=37.425"
+              >Try the adjusted setup →</a
+            >
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ride height</th>
+              <th scope="col">Default</th>
+              <th scope="col">Adjusted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12 mm</th>
+              <td>&minus;1.77&deg;</td>
+              <td>&minus;1.22&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">10 mm</th>
+              <td>&minus;0.77&deg;</td>
+              <td>&minus;0.49&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">8 mm</th>
+              <td>+0.28&deg;</td>
+              <td>+0.28&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">6 mm</th>
+              <td>+1.37&deg;</td>
+              <td>+1.10&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">4 mm</th>
+              <td>+2.52&deg;</td>
+              <td>+1.97&deg;</td>
+            </tr>
+            <tr>
+              <th scope="row">2 mm</th>
+              <td>+3.74&deg;</td>
+              <td>+2.90&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          These are per-wheel values. If both sides squat equally, total toe-in
+          is twice as large. The adjusted setup also changes less as the rear
+          lifts. Camber change stays about the same: at a 2 mm ride height, it's
+          &minus;5.12&deg; with the default setup and &minus;5.09&deg; after
+          adjustment.
+        </p>
+
+        <h3>A closer look at the toe rod angle</h3>
+        <p>
+          These rear views show both setups at an 8.0 mm ride height. The toe
+          rods are shown in magenta. Raising the chassis-side mounts makes the
+          rods flatter.
+        </p>
+        <div class="rear-view-comparison">
+          <figure>
+            <a
+              href="./rear-toe-rear-default.png"
+              aria-label="Open the default setup rear view at full size"
+            >
+              <img
+                src="./rear-toe-rear-default.png"
+                width="850"
+                height="320"
+                alt="Rear view of the default setup. The toe rods rise from the chassis toward the knuckles."
+              />
+            </a>
+            <figcaption>
+              <strong>Default</strong><br />Inner height 2 mm, toe height 0 mm
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./rear-toe-rear-adjusted.png"
+              aria-label="Open the adjusted setup rear view at full size"
+            >
+              <img
+                src="./rear-toe-rear-adjusted.png"
+                width="850"
+                height="320"
+                alt="Rear view of the adjusted setup. The toe rods are flatter than in the default setup."
+              />
+            </a>
+            <figcaption>
+              <strong>Adjusted</strong><br />Inner height 4 mm, toe height 0 mm
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2>Recreate the comparison in AArmSim</h2>
+        <p>
+          Start with the default settings. In AArmSim, set both sides of each
+          adjustment to the same value.
+        </p>
+        <ol>
+          <li>
+            <strong>Default setup:</strong> Lower the ride height from 8.0 mm to
+            2.0 mm and watch the Toe readouts.
+          </li>
+          <li>
+            <strong>Adjusted setup:</strong> Return to 8.0 mm. Under Adjustments
+            &rarr; Toe rod, set both inner height controls to 4 mm. Then adjust
+            both rod lengths until toe reads +0.28&deg; at 8.0 mm.
+          </li>
+          <li>Lower the car again and compare toe at the same ride heights.</li>
+        </ol>
+        <p>
+          <a href="../AArmSim/AArmSim.html">Try this comparison in AArmSim</a>
+        </p>
+        <p>
+          Treat these numbers as a guide. They come from a simplified model of
+          the author's setup, and the right amount of toe change depends on your
+          tires, surface, and driving style.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

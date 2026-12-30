@@ -2161,30 +2161,50 @@
           });
         }
 
+        function applySliderValues(values) {
+          for (const input of sliders) {
+            const value = values?.[input.id];
+            if (Number.isFinite(value)) input.value = String(value);
+          }
+          for (const { button, left, right } of adjustmentLinks) {
+            const hasValue =
+              Number.isFinite(values?.[left.id]) ||
+              Number.isFinite(values?.[right.id]);
+            const matchesDefaults =
+              left.value === left.defaultValue &&
+              right.value === right.defaultValue;
+            if (hasValue && !matchesDefaults && left.value !== right.value)
+              button.setAttribute("aria-pressed", "false");
+          }
+        }
+
         function loadSliders() {
           try {
-            const values = JSON.parse(localStorage.getItem(sliderStorageKey));
-            for (const input of sliders) {
-              const value = values?.[input.id];
-              if (Number.isFinite(value)) input.value = String(value);
-            }
-            for (const { button, left, right } of adjustmentLinks) {
-              const hasSavedValue =
-                Number.isFinite(values?.[left.id]) ||
-                Number.isFinite(values?.[right.id]);
-              const matchesDefaults =
-                left.value === left.defaultValue &&
-                right.value === right.defaultValue;
-              if (
-                hasSavedValue &&
-                !matchesDefaults &&
-                left.value !== right.value
-              )
-                button.setAttribute("aria-pressed", "false");
-            }
+            applySliderValues(
+              JSON.parse(localStorage.getItem(sliderStorageKey)),
+            );
           } catch {
             return;
           }
+        }
+
+        // Guide links such as ?toeHeight=4 open a setup without reading saved
+        // values. A name without "left"/"right" applies to both sides.
+        function loadLinkedSetup() {
+          const params = new URLSearchParams(location.search);
+          const values = {};
+          for (const input of sliders) {
+            const shared = input.id.replace(
+              /^(?:left|right)([A-Z])/,
+              (_, first) => first.toLowerCase(),
+            );
+            const value = params.get(input.id) ?? params.get(shared);
+            if (value?.trim()) values[input.id] = Number(value);
+          }
+          if (!Object.values(values).some(Number.isFinite)) return false;
+          for (const input of sliders) input.value = input.defaultValue;
+          applySliderValues(values);
+          return true;
         }
 
         function saveSliders(showStatus = true) {
@@ -2344,7 +2364,9 @@
           render();
         }
 
-        loadSliders();
+        if (!loadLinkedSetup()) loadSliders();
+        const linkedView = new URLSearchParams(location.search).get("view");
+        viewButtons.find((button) => button.dataset.view === linkedView)?.click();
         resize();
         new ResizeObserver(resize).observe(canvas);
         status.hidden = true;
