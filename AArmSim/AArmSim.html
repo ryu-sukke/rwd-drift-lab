@@ -26,6 +26,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="../value-wheel.css" />
+    <link rel="stylesheet" href="../saved-setups.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -872,6 +873,7 @@
     <script src="./labels.js"></script>
     <script src="./three.min.js"></script>
     <script src="../value-wheel.js"></script>
+    <script src="../saved-setups.js"></script>
     <script>
       const canvas = document.getElementById("scene");
       const status = document.getElementById("status");
@@ -2211,16 +2213,20 @@
           return true;
         }
 
-        function saveSliders(showStatus = true) {
+        function captureSliders() {
+          return Object.fromEntries(
+            sliders.map((input) => [input.id, Number(input.value)]),
+          );
+        }
+
+        function saveSliders() {
           try {
-            const values = Object.fromEntries(
-              sliders.map((input) => [input.id, Number(input.value)]),
+            localStorage.setItem(
+              sliderStorageKey,
+              JSON.stringify(captureSliders()),
             );
-            localStorage.setItem(sliderStorageKey, JSON.stringify(values));
-            if (showStatus) sliderSaveStatus.textContent = A_ARM_LABELS.saved;
           } catch {
-            if (showStatus)
-              sliderSaveStatus.textContent = A_ARM_LABELS.saveFailed;
+            // Restoring defaults still works without storage.
           }
         }
 
@@ -2241,14 +2247,28 @@
         document
           .getElementById("resetSliders")
           .addEventListener("click", () => resetSliders(true));
+        const savedSetups = createSavedSetups({
+          before: document.getElementById("labLink"),
+          listKey: "AArmSim.savedSetups",
+          currentKey: sliderStorageKey,
+          labels: A_ARM_LABELS,
+          status: sliderSaveStatus,
+          sliders,
+          capture: captureSliders,
+          apply: (values) => {
+            resetSliders(false);
+            applySliderValues(values);
+            render();
+          },
+        });
         document
           .getElementById("saveSliders")
-          .addEventListener("click", saveSliders);
+          .addEventListener("click", savedSetups.openSaveDialog);
         document
           .getElementById("initializeSliders")
           .addEventListener("click", () => {
             resetSliders(false);
-            saveSliders(false);
+            saveSliders();
           });
         emphasis.addEventListener("change", render);
         showRollCenter.addEventListener("change", render);

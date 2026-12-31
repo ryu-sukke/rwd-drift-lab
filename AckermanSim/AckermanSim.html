@@ -26,6 +26,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="../value-wheel.css" />
+    <link rel="stylesheet" href="../saved-setups.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -1233,6 +1234,7 @@
     <script src="./labels.js"></script>
     <script src="./three.min.js"></script>
     <script src="../value-wheel.js"></script>
+    <script src="../saved-setups.js"></script>
     <script>
       const canvas = document.getElementById("scene");
       const status = document.getElementById("status");
@@ -3047,17 +3049,26 @@
           }
         }
 
+        // Settings saved before 0 mm meant the base toe offset stored the
+        // absolute position.
+        function normalizeSaved(saved) {
+          if (saved && saved.toeOffsetBase === undefined) {
+            for (const id of ["leftToeEndOffset", "rightToeEndOffset"])
+              if (Number.isFinite(saved[id]))
+                saved[id] =
+                  Math.round((saved[id] - toeEndBaseOffset) * 10) / 10;
+            saved.toeOffsetBase = toeEndBaseOffset;
+          }
+          return saved;
+        }
+
         function loadSliders() {
           try {
-            const saved = JSON.parse(localStorage.getItem(sliderStorageKey));
-            // Settings saved before 0 mm meant the base toe offset stored the
-            // absolute position.
-            if (saved && saved.toeOffsetBase === undefined)
-              for (const id of ["leftToeEndOffset", "rightToeEndOffset"])
-                if (Number.isFinite(saved[id]))
-                  saved[id] =
-                    Math.round((saved[id] - toeEndBaseOffset) * 10) / 10;
-            applySliderValues(saved);
+            applySliderValues(
+              normalizeSaved(
+                JSON.parse(localStorage.getItem(sliderStorageKey)),
+              ),
+            );
           } catch {
             // Use the HTML defaults if storage is unavailable or unreadable.
           }
@@ -3089,18 +3100,22 @@
           return true;
         }
 
-        function saveSliders(showStatus = true) {
+        function captureSliders() {
+          const values = Object.fromEntries(
+            sliders.map((input) => [input.id, Number(input.value)]),
+          );
+          values.toeOffsetBase = toeEndBaseOffset;
+          return values;
+        }
+
+        function saveSliders() {
           try {
-            const values = Object.fromEntries(
-              sliders.map((input) => [input.id, Number(input.value)]),
+            localStorage.setItem(
+              sliderStorageKey,
+              JSON.stringify(captureSliders()),
             );
-            values.toeOffsetBase = toeEndBaseOffset;
-            localStorage.setItem(sliderStorageKey, JSON.stringify(values));
-            if (showStatus)
-              sliderSaveStatus.textContent = ACKERMANN_LABELS.saved;
           } catch {
-            if (showStatus)
-              sliderSaveStatus.textContent = ACKERMANN_LABELS.saveFailed;
+            // Restoring defaults still works without storage.
           }
         }
 
@@ -3121,14 +3136,29 @@
         document
           .getElementById("resetSliders")
           .addEventListener("click", () => resetSliders(true));
+        const savedSetups = createSavedSetups({
+          before: document.getElementById("labLink"),
+          listKey: "AckermanSim.savedSetups",
+          currentKey: sliderStorageKey,
+          labels: ACKERMANN_LABELS,
+          status: sliderSaveStatus,
+          sliders,
+          capture: captureSliders,
+          normalize: normalizeSaved,
+          apply: (values) => {
+            resetSliders(false);
+            applySliderValues(values);
+            render();
+          },
+        });
         document
           .getElementById("saveSliders")
-          .addEventListener("click", saveSliders);
+          .addEventListener("click", savedSetups.openSaveDialog);
         document
           .getElementById("initializeSliders")
           .addEventListener("click", () => {
             resetSliders(false);
-            saveSliders(false);
+            saveSliders();
           });
         rackTravel.addEventListener("input", () => {
           setSteeringAnimating(false);
