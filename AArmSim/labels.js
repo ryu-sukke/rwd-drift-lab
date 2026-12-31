@@ -6,7 +6,7 @@ const A_ARM_LABELS = (() => {
     ],
     scene: [
       "左右のリアアーム、トーリンク、ナックルの3D機構図",
-      "3D rear arms, toe links, and knuckles",
+      "3D rear arms, toe rods, and knuckles",
     ],
     preparing: ["3D描画を準備中", "Preparing 3D view"],
     toeUnreachable: [
@@ -82,7 +82,7 @@ const A_ARM_LABELS = (() => {
     initialize: ["初期化", "Restore defaults"],
     cannotAssemble: [
       "この設定と車高ではアームを組み付けられません",
-      "Arms won't fit at this setup and height.",
+      "Arms won't fit with this setup and ride height.",
     ],
     rideHeightUnreachable: [
       "この設定では指定の車高に届きません",

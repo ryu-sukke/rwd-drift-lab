@@ -106,7 +106,7 @@ const ACKERMANN_LABELS = (() => {
     initialize: ["初期化", "Restore defaults"],
     cannotAssemble: [
       "この設定と車高ではアームを組み付けられません",
-      "Arms won't fit at this setup and height.",
+      "Arms won't fit with this setup and ride height.",
     ],
     rideHeightUnreachable: [
       "この設定では指定の車高に届きません",
